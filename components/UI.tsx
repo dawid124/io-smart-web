@@ -1,0 +1,28 @@
+import {Text, View} from "./Themed";
+import * as React from "react";
+import {StatusBar, StyleSheet} from "react-native";
+
+const styles = StyleSheet.create({
+    title: {
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
+    separator: {
+        marginVertical: 20,
+        height: 1,
+        width: '80%',
+    },
+});
+
+
+export const SeparatorLine = () => {
+    return <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)"/>
+}
+
+interface ITitleTextProps {
+    title: string;
+}
+
+export const TitleText = (props: ITitleTextProps) => {
+    return <Text style={styles.title}>{props.title}</Text>
+}
