@@ -8,7 +8,7 @@ import {SeparatorLine} from "../UI";
 interface IColorModalProps {
     visible: boolean;
     hideModal: Function;
-    apply: Function;
+    apply: (color: string) => void;
 }
 
 export const ColorModal = ({visible, hideModal, apply}: IColorModalProps) => {
@@ -40,7 +40,7 @@ export const ColorModal = ({visible, hideModal, apply}: IColorModalProps) => {
                     <View style={styles.bts}>
                         <Pressable
                             style={[styles.button, styles.buttonOpen]}
-                            onPress={() => apply(color)}
+                            onPress={() => { apply(color); hideModal() } }
                         >
                             <Text style={styles.textStyle}>Zmień</Text>
                         </Pressable>

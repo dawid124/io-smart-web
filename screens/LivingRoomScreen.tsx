@@ -1,5 +1,5 @@
 import {Text, View} from '../components/Themed';
-import {StyleSheet, StatusBar, ScrollView, SafeAreaView} from 'react-native';
+import {StyleSheet, StatusBar, ScrollView, SafeAreaView, Pressable} from 'react-native';
 import {RootTabScreenProps} from '../types';
 import * as React from "react";
 import {
@@ -19,6 +19,8 @@ import {LightGroup} from "../components/light/LightGroup";
 import {LightColor, LightState} from "../model/Light";
 import styled from "styled-components";
 import {SeparatorLine, TitleText} from "../components/UI";
+import {IoType} from "../model/Action";
+import {useAppSelector} from "../redux/hooks";
 
 interface ITabProps {
     children?: React.ReactFragment,
@@ -67,22 +69,7 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
         };
     }
 
-    const lightInitial: LightState[] = [{
-        id: 'f0-kitchen-1',
-        name: 'Kuchnia główna',
-        brightness: 255,
-        color: {
-            R: 0, G: 0, B: 0, W: 255
-        }
-    }, {
-        id: 'f0-dinning-1',
-        name: 'Jadalnia',
-        brightness: 100,
-        color: {
-            R: 0, G: 0, B: 0, W: 255
-        }
-    }]
-
+    const lights = useAppSelector((state) => state.home.lights)
 
     return (
         <SafeAreaView style={styles.container}>
@@ -99,16 +86,16 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
                         </Tabs>
                     </Box>
                     <TabPanel value={value} index={0}>
-                        <LightGroup initialState={lightInitial}/>
+                        <LightGroup initialState={lights}/>
                     </TabPanel>
                     <TabPanel value={value} index={1}>
-                        <LightGroup initialState={lightInitial}/>
+                        <LightGroup initialState={lights}/>
                     </TabPanel>
                     <TabPanel value={value} index={2}>
-                        <LightGroup initialState={lightInitial}/>
+                        <LightGroup initialState={lights}/>
                     </TabPanel>
                     <TabPanel value={value} index={2}>
-                        <LightGroup initialState={lightInitial}/>
+                        <LightGroup initialState={lights}/>
                     </TabPanel>
                     {/*<Accordion>*/}
                     {/*    <AccordionSummary*/}

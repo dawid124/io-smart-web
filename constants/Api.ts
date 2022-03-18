@@ -1,0 +1,86 @@
+const DEV_MODE = process.env.NODE_ENV === 'development';
+
+export const API = {
+  baseUrl: 'http://localhost:8080/smart/',
+  baseHeaders: {
+    'content-type': 'application/json;charset=UTF-8',
+  },
+
+  apiPath: 'api',
+
+  ioActions: 'io-actions',
+
+  version: 'v1',
+
+  apiPrefix: 'rest',
+};
+
+/**
+ * post
+ * Function used to make valid post request with base headers based on body object passed by user
+ * @property body {object} - request body object
+ * @return {RequestInit}
+ * @category API
+ */
+export const post = (body: object): RequestInit => {
+  return {
+    method: 'post',
+    headers: API.baseHeaders,
+    body: JSON.stringify(body),
+  };
+};
+export const postWithFormData = (body: FormData): RequestInit => {
+  return {
+    method: 'post',
+    body: body,
+  };
+};
+
+/**
+ * delete
+ * Function used to make valid delete request with base headers
+ * @return {RequestInit}
+ * @category API
+ */
+export const delete_ = _baseNoBodyRequest('delete');
+
+/**
+ * get
+ * Function used to make valid get request with base headers
+ * @return {RequestInit}
+ * @category API
+ */
+export const get = _baseNoBodyRequest('get');
+
+function _baseNoBodyRequest(method: string) {
+  return (options?: any): RequestInit => {
+    return Object.assign(
+      {
+        method: method,
+        headers: API.baseHeaders,
+      },
+      options,
+    );
+  };
+}
+
+export class RestErrorContainer extends Error {
+  customMessage?: string;
+  errorGuid?: string;
+
+  constructor(error: string, errorGuid?: string, customMessage?: string) {
+    super(error);
+    this.errorGuid = errorGuid;
+    this.customMessage = customMessage;
+
+    Object.setPrototypeOf(this, RestErrorContainer.prototype);
+  }
+}
+
+export const handleError = async (response: Response) => {
+  if (!response.ok) {
+    const { guid } = (await response.json());
+    throw new RestErrorContainer('Server side error', guid);
+  }
+  return response;
+};

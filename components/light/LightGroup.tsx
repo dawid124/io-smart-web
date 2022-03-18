@@ -2,6 +2,7 @@ import {LightState} from "../../model/Light";
 import {ELightType, LightSlider} from "./LightSlider";
 import * as React from "react";
 import styled from "styled-components";
+import {IoType} from "../../model/Action";
 
 
 interface ILightGroupProps {
@@ -19,7 +20,7 @@ export const LightGroup = (props: ILightGroupProps) => {
     return (
         <LightGroupDiv>
             {props.initialState.map((item, index) => (
-                    <LightSlider type={ELightType.RGBW} key={item.id} initialState={item}/>
+                    <LightSlider key={item.ioId} initialState={item}/>
             ))}
         </LightGroupDiv>
     );

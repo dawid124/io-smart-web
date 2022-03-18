@@ -1,4 +1,4 @@
-import {LightState} from "../../model/Light";
+import {hexToRgb, LightColor, LightState} from "../../model/Light";
 import styled from "styled-components";
 import {Animated, ImageBackground, Pressable, TouchableHighlight, TouchableOpacity} from "react-native";
 import {styled as styledMui} from '@mui/material/styles';
@@ -6,6 +6,9 @@ import {Image, StyleSheet} from 'react-native';
 import Slider from '@mui/material/Slider';
 import {useState} from "react";
 import {ColorModal} from "./ColorModal";
+import {useAppDispatch} from "../../redux/hooks";
+import {pushAction, sendAction} from '../../redux/home/homeSlice'
+import {IoAction, IoActionType} from "../../model/Action";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -51,7 +54,6 @@ const PrettoSlider = styledMui(Slider)({
 });
 
 interface ILightSlider {
-    type: ELightType,
     initialState: LightState,
 }
 
@@ -80,8 +82,27 @@ const styles = StyleSheet.create({
     },
 });
 
-export const LightSlider = ({type, initialState}: ILightSlider) => {
+export const LightSlider = ({initialState}: ILightSlider) => {
     const [modalVisible, setModalVisible] = useState(false);
+    const dispatch = useAppDispatch();
+
+    const {ioId, ioType} = initialState;
+    const send = (color: string) => {
+        const action: IoAction = {
+            ioId, ioType, type: IoActionType.CHANGE, brightness: initialState.brightness, color: hexToRgb(color)
+        }
+
+        dispatch(sendAction(action));
+        dispatch(pushAction(action));
+    }
+
+    const sendB = (brightness: number) => {
+        const action: IoAction = {
+            ioId, ioType, type: IoActionType.CHANGE, brightness, color: initialState.color
+        }
+        dispatch(sendAction(action))
+        dispatch(pushAction(action));
+    }
 
     return (
 
@@ -99,11 +120,13 @@ export const LightSlider = ({type, initialState}: ILightSlider) => {
                     aria-label="pretto slider"
                     min={0}
                     max={255}
+                    onChange={(e, v: any) => sendB(v)}
+                    value={initialState.brightness}
                     defaultValue={255}
                 />
 
                 <ColorModal hideModal={() => setModalVisible(false)}
-                            apply={() => {}}
+                            apply={(color) => {send(color)}}
                             visible={modalVisible}/>
             </SliderContainer>
 
