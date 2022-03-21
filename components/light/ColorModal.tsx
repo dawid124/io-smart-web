@@ -1,4 +1,4 @@
-import {Modal, Picker, Pressable, StyleSheet} from "react-native";
+import {Modal, Picker, Pressable, SafeAreaView, ScrollView, StyleSheet} from "react-native";
 import {Text, View} from "../Themed";
 import ColorPicker from 'react-native-wheel-color-picker';
 import {SeparatorLine} from "../UI";
@@ -8,6 +8,8 @@ import {hexToRgb, LightState, RGBToHex} from "../../model/Light";
 import {IoType} from "../../model/Action";
 import {FormControl, InputLabel, MenuItem, Select} from "@mui/material";
 import {AnimationId, AnimationIdList, AnimationList} from "../../model/Neo";
+import * as React from "react";
+import {styles as styless} from "../../screens/LivingRoomScreen";
 
 interface IColorModalProps {
     visible: boolean;
@@ -22,7 +24,7 @@ const ModalContent = styled.div`
 
 const StyledSelect = styled(Select)`
     width: 100%;
-`
+`;
 
 export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModalProps) => {
 
@@ -35,9 +37,11 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
         >
             <View style={styles.centeredView}>
                 { visible &&
+                <SafeAreaView style={styless.container}>
+                    <ScrollView style={styless.scrollView}>
                     <View style={styles.modalView}>
                         <ColorPicker
-                            color={RGBToHex(initialState.color.R, initialState.color.G, initialState.color.B)}
+                            color={RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b)}
                             swatchesOnly={false}
                             onColorChange={() => {}}
                             onColorChangeComplete={(value) => {
@@ -54,9 +58,9 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
                         <SeparatorLine/>
                         <Text>White</Text>
                         <Slider min={0} max={255} defaultValue={255}
-                                value={initialState.color.W}
+                                value={initialState.color.w}
                                 onChange={(e, v: any) => {
-                                    apply({...initialState, color: {...initialState.color, W: v} })
+                                    apply({...initialState, color: {...initialState.color, w: v} })
                                 }}
                                 aria-label="Default" valueLabelDisplay="auto" />
 
@@ -107,10 +111,10 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
                                 <Text style={styles.textStyle}>Anuluj</Text>
                             </Pressable>
                         </View>
-
                     </View>
+                    </ScrollView>
+                </SafeAreaView>
                 }
-
             </View>
         </Modal>
     )

@@ -4,31 +4,68 @@ import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, post} from "../../constants/Api";
 
 interface HomeState {
-    lights: LightState[],
+    lights: LightState[]
 }
 
 // const dispatch = useDispatch();
 
 const initialState: HomeState = {
     lights: [{
-        ioId: 'f0-kitchen-1',
-        ioType: IoType.NEO,
-        animationId: 0,
-        name: 'Kuchnia główna',
-        brightness: 255,
+        ioId: 'rgbw-tv',
+        ioType: IoType.RGBW,
+        name: 'TV',
+        brightness: 0,
         color: {
-            R: 0, G: 0, B: 0, W: 255
+            r: 0, g: 0, b: 0, w: 255
         }
     }, {
-        ioId: 'f0-dinning-1',
+        ioId: 'rgbw-dinner',
         ioType: IoType.RGBW,
         name: 'Jadalnia',
-        brightness: 100,
+        brightness: 0,
         color: {
-            R: 0, G: 0, B: 0, W: 255
+            r: 0, g: 0, b: 0, w: 255
         }
-    }]
-}
+    }, {
+        ioId: 'rgbw-kitchen',
+        ioType: IoType.RGBW,
+        name: 'Jadalnia 2',
+        brightness: 0,
+        color: {
+            r: 0, g: 0, b: 0, w: 255
+        }
+    }, {
+        ioId: 'neo-kitchen',
+        ioType: IoType.NEO,
+        name: 'Kuchnia',
+        brightness: 0,
+        animationId: 0,
+        speed: 1,
+        color: {
+            r: 0, g: 0, b: 0, w: 255
+        }
+    }, {
+        ioId: 'neo-test',
+        ioType: IoType.NEO,
+        name: 'Test',
+        brightness: 0,
+        animationId: 0,
+        speed: 1,
+        color: {
+            r: 0, g: 0, b: 0, w: 255
+        }
+    }, {
+        ioId: 'rgbw-office',
+        ioType: IoType.RGBW,
+        name: 'Biuro',
+        brightness: 0,
+        color: {
+            r: 0, g: 0, b: 0, w: 255
+        }
+    }
+
+    ]
+};
 
 
 export const homeSlice = createSlice({
@@ -65,7 +102,7 @@ export const homeSlice = createSlice({
                 // state.status = 'loading'
             })
             .addCase(pushAction.fulfilled, (state, action) => {
-
+                // debugger
                 // state.status = 'succeeded'
                 // // Add any fetched posts to the array
                 // state.posts = state.posts.concat(action.payload)
@@ -80,7 +117,10 @@ export const homeSlice = createSlice({
 export const pushAction = createAsyncThunk('action/push', async (action: IoAction | undefined) => {
     const {baseUrl, apiPath, ioActions} = API;
     const URL = `${baseUrl}/${apiPath}/${ioActions}`;
-    const response = await fetch(URL, post(action))
+    const req = {
+        actions: [action]
+    };
+    const response = await fetch(URL, post(req))
     return response.body;
 })
 

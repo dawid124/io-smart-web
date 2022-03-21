@@ -168,7 +168,7 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
     );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: 'white',

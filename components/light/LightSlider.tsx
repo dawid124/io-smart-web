@@ -50,7 +50,7 @@ export const LightSlider = ({initialState}: ILightSlider) => {
 
     const send = (state: LightState) => {
         const action: IoAction = {
-            ...state, type: IoActionType.CHANGE
+            ...state, action: IoActionType.CHANGE
         }
 
         dispatch(sendAction(action))
@@ -64,7 +64,7 @@ export const LightSlider = ({initialState}: ILightSlider) => {
             console.log("push action");
             // @ts-ignore
             pushActionTimeOut.current = undefined;
-        },500)
+        },10)
     }
 
     return (

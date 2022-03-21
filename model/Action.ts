@@ -1,15 +1,15 @@
 import {LightColor} from "./Light";
 
 export enum IoActionType {
-    ON, OFF, CHANGE
+    ON = 'ON', OFF = 'OFF', CHANGE= 'CHANGE'
 }
 
 export enum IoActionState {
-    ON, OFF
+    ON = 'ON', OFF = 'OFF'
 }
 
 export enum IoType {
-    LED, CCT, RGB, RGBW, RGBWW, NEO, BLIND
+    LED = 'LED', CCT = 'CCT', RGB = 'RGB', RGBW = 'RGBW', RGBWW = 'RGBWW', NEO = 'NEO', BLIND = 'BLIND'
 }
 
 export interface IoState {
@@ -29,7 +29,7 @@ export interface IoState {
 export interface IoAction {
     ioId: string;
     ioType: IoType;
-    type: IoActionType;
+    action: IoActionType;
     color?: LightColor;
     animationId?: number;
     speed?: number;
