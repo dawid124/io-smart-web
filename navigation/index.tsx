@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
 
 function MyTabBar({ state, descriptors, navigation, position } : any) {
     return (
-        <View style={{ flexDirection: 'row', paddingTop: 20 }}>
+        <View style={{ flexDirection: 'row', paddingTop: 20, paddingBottom: 20 }}>
             {state.routes.map((route: any, index: number) => {
                 const { options } = descriptors[route.key];
                 const label =
@@ -104,7 +104,9 @@ function RootNavigator() {
 
 function TabNavigator() {
     return (
-        <Tab.Navigator tabBar={(props) => <MyTabBar {...props} />}>
+        <Tab.Navigator
+            screenOptions={{swipeEnabled: true}}
+            tabBar={(props) => <MyTabBar {...props} />}>
             <Tab.Screen name="living-room" options={{tabBarLabel: 'Salon'}} component={LivingRoomScreen} />
             <Tab.Screen name="floor1" options={{tabBarLabel: 'Piętro'}} component={Floor1Screen} />
             <Tab.Screen name="office" options={{tabBarLabel: 'Biuro'}} component={OfficeScreen} />

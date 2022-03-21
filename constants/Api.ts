@@ -22,7 +22,7 @@ export const API = {
  * @return {RequestInit}
  * @category API
  */
-export const post = (body: object): RequestInit => {
+export const post = (body: object | undefined): RequestInit => {
   return {
     method: 'post',
     headers: API.baseHeaders,

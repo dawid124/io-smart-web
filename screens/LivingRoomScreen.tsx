@@ -69,6 +69,7 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
         };
     }
 
+
     const lights = useAppSelector((state) => state.home.lights)
 
     return (
@@ -171,8 +172,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: 'white',
-        marginTop: 40,
-        paddingTop: StatusBar.currentHeight,
+        // marginTop: 40,
+        paddingTop: 20,
         alignItems: 'center',
         justifyContent: 'center',
     },

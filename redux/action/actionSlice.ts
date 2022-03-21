@@ -1,6 +1,5 @@
 import {createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {IoAction} from "../../model/Action";
-import ActionService from "../../services/ActionService";
 import {counterSlice} from "../counter/counterSlice";
 
 interface ActionState {

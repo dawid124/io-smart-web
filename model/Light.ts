@@ -32,3 +32,28 @@ export function hexToRgb(hex: string) : LightColor {
         B: parseInt(result[3], 16)
     }
 }
+
+export function RGBToHex(r: number | undefined, g: number | undefined, b: number | undefined): string {
+    let R: string | undefined = r?.toString(16);
+    let G: string | undefined = g?.toString(16);
+    let B: string | undefined = b?.toString(16);
+
+    if (!R) {
+        R = "00";
+    } else if (R.length == 1) {
+        R = "0" + R;
+    }
+
+    if (!G) {
+        G = "00";
+    } else if (G.length == 1) {
+        G = "0" + G;
+    }
+
+    if (!B) {
+        B = "00";
+    } else if (B.length == 1) {
+        B = "0" + B;
+    }
+    return "#" + R + G + B;
+}

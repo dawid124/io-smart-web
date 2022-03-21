@@ -1,18 +1,31 @@
-import {Modal, Pressable, StyleSheet} from "react-native";
-import {View, Text} from "../Themed";
-import {useState} from "react";
+import {Modal, Picker, Pressable, StyleSheet} from "react-native";
+import {Text, View} from "../Themed";
 import ColorPicker from 'react-native-wheel-color-picker';
 import {SeparatorLine} from "../UI";
-
+import styled from "styled-components";
+import Slider from '@mui/material/Slider';
+import {hexToRgb, LightState, RGBToHex} from "../../model/Light";
+import {IoType} from "../../model/Action";
+import {FormControl, InputLabel, MenuItem, Select} from "@mui/material";
+import {AnimationId, AnimationIdList, AnimationList} from "../../model/Neo";
 
 interface IColorModalProps {
     visible: boolean;
+    initialState: LightState,
     hideModal: Function;
-    apply: (color: string) => void;
+    apply: (newState: LightState) => void;
 }
 
-export const ColorModal = ({visible, hideModal, apply}: IColorModalProps) => {
-    const [color, setColor] = useState('#FFFF00');
+const ModalContent = styled.div`
+    max-height: 1024px;
+`;
+
+const StyledSelect = styled(Select)`
+    width: 100%;
+`
+
+export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModalProps) => {
+
     return (
         <Modal
             animationType="slide"
@@ -21,44 +34,92 @@ export const ColorModal = ({visible, hideModal, apply}: IColorModalProps) => {
             onRequestClose={() => hideModal()}
         >
             <View style={styles.centeredView}>
-                <View style={styles.modalView}>
-                    <ColorPicker
-                        color={color}
-                        swatchesOnly={false}
-                        onColorChange={setColor}
-                        onColorChangeComplete={() => {}}
-                        thumbSize={30}
-                        sliderSize={20}
-                        noSnap={true}
-                        row={false}
-                        swatchesLast={true}
-                        swatches={true}
-                        discrete={false}
-                    />
-                    <SeparatorLine/>
+                { visible &&
+                    <View style={styles.modalView}>
+                        <ColorPicker
+                            color={RGBToHex(initialState.color.R, initialState.color.G, initialState.color.B)}
+                            swatchesOnly={false}
+                            onColorChange={() => {}}
+                            onColorChangeComplete={(value) => {
+                                apply({...initialState, color: {...initialState.color, ...hexToRgb(value)} });
+                            }}
+                            thumbSize={30}
+                            sliderSize={20}
+                            noSnap={true}
+                            row={false}
+                            swatchesLast={true}
+                            swatches={true}
+                            discrete={false}
+                        />
+                        <SeparatorLine/>
+                        <Text>White</Text>
+                        <Slider min={0} max={255} defaultValue={255}
+                                value={initialState.color.W}
+                                onChange={(e, v: any) => {
+                                    apply({...initialState, color: {...initialState.color, W: v} })
+                                }}
+                                aria-label="Default" valueLabelDisplay="auto" />
 
-                    <View style={styles.bts}>
-                        <Pressable
-                            style={[styles.button, styles.buttonOpen]}
-                            onPress={() => { apply(color); hideModal() } }
-                        >
-                            <Text style={styles.textStyle}>Zmień</Text>
-                        </Pressable>
-                        <Pressable
-                            style={[styles.button, styles.buttonClose]}
-                            onPress={() => hideModal()}
-                        >
-                            <Text style={styles.textStyle}>Anuluj</Text>
-                        </Pressable>
+                        <SeparatorLine/>
+
+                        {initialState.ioType === IoType.NEO &&
+                            <View style={styles.w100}>
+                                <Picker
+                                    selectedValue={initialState.animationId + ''}
+                                    style={{ height: 50, width: '100%' }}
+                                    onValueChange={(itemValue, itemIndex) => {
+                                        apply({...initialState, animationId: Number(itemValue) })
+                                    }}
+                                >
+                                    {AnimationList.map((a) => <Picker.Item key={a.id} label={a.label} value={a.id} />)}
+                                </Picker>
+                                <SeparatorLine/>
+
+                                <Text>delay</Text>
+                                <Slider min={1} max={10000} defaultValue={255}
+                                        value={initialState.speed}
+                                        onChange={(e, v: any) => {
+                                            apply({...initialState, speed: v })
+                                        }}
+                                        aria-label="Default" valueLabelDisplay="auto" />
+
+                                <SeparatorLine/>
+                            </View>
+                        }
+
+
+                        {/*<AlphaPicker />*/}
+                        {/*<HuePicker     />*/}
+                        {/*<MaterialPicker      />*/}
+                        {/*<SliderPicker         />*/}
+
+                        <View style={styles.bts}>
+                            <Pressable
+                                style={[styles.button, styles.buttonOpen]}
+                                onPress={() => { hideModal() } }
+                            >
+                                <Text style={styles.textStyle}>Zmień</Text>
+                            </Pressable>
+                            <Pressable
+                                style={[styles.button, styles.buttonClose]}
+                                onPress={() => hideModal()}
+                            >
+                                <Text style={styles.textStyle}>Anuluj</Text>
+                            </Pressable>
+                        </View>
+
                     </View>
+                }
 
-                </View>
             </View>
         </Modal>
     )
 }
 
 const styles = StyleSheet.create({
+    w100: {
+      width: '100%'
+    },
     centeredView: {
         flex: 1,
         justifyContent: "center",
