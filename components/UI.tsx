@@ -4,7 +4,7 @@ import {StatusBar, StyleSheet} from "react-native";
 
 const styles = StyleSheet.create({
     title: {
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: 'bold',
     },
     separator: {
@@ -23,6 +23,6 @@ interface ITitleTextProps {
     title: string;
 }
 
-export const TitleText = (props: ITitleTextProps) => {
+export const MiddleText = (props: ITitleTextProps) => {
     return <Text style={styles.title}>{props.title}</Text>
 }

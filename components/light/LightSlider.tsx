@@ -1,19 +1,27 @@
-import {hexToRgb, LightState} from "../../model/Light";
+import {GroupLightState, LightState} from "../../model/Light";
 import styled from "styled-components";
 import {Image, StyleSheet, TouchableOpacity} from "react-native";
 import Slider from '@mui/material/Slider';
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {ColorModal} from "./ColorModal";
 import {useAppDispatch} from "../../redux/hooks";
-import {pushAction, sendAction} from '../../redux/home/homeSlice'
-import {IoAction, IoActionType} from "../../model/Action";
+import {
+    pushActions,
+    pushActiveScene,
+    updateBrightness,
+    updateGroupBrightness, updateState, updateStates
+} from '../../redux/home/homeSlice'
+import {EIoActionType, IoActionType, IoLedAction, IoNeoAction} from "../../model/Action";
+import {Scene} from "../../model/State";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
 }
 
 interface ILightSlider {
-    initialState: LightState,
+    zoneId: string,
+    scene: Scene,
+    initialState: LightState | GroupLightState,
 }
 
 const SliderContainer = styled.div`
@@ -41,30 +49,76 @@ const styles = StyleSheet.create({
     },
 });
 
-export const LightSlider = ({initialState}: ILightSlider) => {
+export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
+    const isGroup = (initialState as GroupLightState).lightIds;
     const [modalVisible, setModalVisible] = useState(false);
-    // @ts-ignore
-    const pushActionTimeOut = useRef<NodeJS.Timeout>(undefined);
+    const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
 
+    const sendOnlyBrightnessStandard = (brightness: number) => {
+        dispatch(updateBrightness({zoneId, ioId: initialState.ioId, brightness}))
+
+        dispatch(pushActions([{...initialState, action: EIoActionType.CHANGE}]));
+    }
+
+    const sendOnlyBrightnessGroup = (brightness: number) => {
+        dispatch(updateGroupBrightness({zoneId, ioId: initialState.ioId, brightness}))
+
+        dispatch(pushActiveScene(zoneId))
+    }
+
+    const sendOnlyBrightness = (brightness: number) => {
+        if (isGroup) {
+            sendOnlyBrightnessGroup(brightness);
+        } else {
+            sendOnlyBrightnessStandard(brightness);
+        }
+    }
 
     const send = (state: LightState) => {
-        const action: IoAction = {
-            ...state, action: IoActionType.CHANGE
+        if (isGroup) {
+            sendGroup((state as GroupLightState));
+        } else {
+            sendStandard(state);
+        }
+    }
+
+    const sendStandard = (state: LightState) => {
+        const action: IoNeoAction & IoLedAction = {
+            ...state, action: EIoActionType.CHANGE
         }
 
-        dispatch(sendAction(action))
+        dispatch(updateState({zoneId, action}))
 
-        if (pushActionTimeOut.current) {
-            clearTimeout(pushActionTimeOut?.current);
-        }
+        if (pushActionTimeOut.current) clearTimeout(pushActionTimeOut?.current);
 
         pushActionTimeOut.current = setTimeout(() => {
-            dispatch(pushAction(action));
-            console.log("push action");
-            // @ts-ignore
+            dispatch(pushActions([action]));
             pushActionTimeOut.current = undefined;
-        },10)
+        },100)
+    }
+
+    const sendGroup = (state: GroupLightState) => {
+        const action: IoNeoAction & IoLedAction = {
+            ...state, action: EIoActionType.CHANGE
+        }
+
+        const actions: IoActionType[] = [];
+        state.lightIds.forEach(id => {
+            const baseLight = scene.lights.find(bl => bl.ioId === id);
+            if (baseLight) {
+                actions.push({...state, ioType: baseLight.ioType, ioId: id, action: EIoActionType.CHANGE})
+            }
+        })
+
+        dispatch(updateStates({zoneId, actions, groupAction: action}))
+
+        if (pushActionTimeOut.current) clearTimeout(pushActionTimeOut?.current);
+
+        pushActionTimeOut.current = setTimeout(() => {
+            dispatch(pushActiveScene(zoneId));
+            pushActionTimeOut.current = undefined;
+        },100)
     }
 
     return (
@@ -82,16 +136,14 @@ export const LightSlider = ({initialState}: ILightSlider) => {
                     valueLabelDisplay="auto"
                     min={0}
                     max={255}
-                    onChange={(e, v: any) => {
-                        send({...initialState, brightness: v});
-                    }}
+                    onChange={(e, v: any) => { sendOnlyBrightness(v) }}
                     value={initialState.brightness}
                     defaultValue={255}
                 />
 
                 <ColorModal hideModal={() => setModalVisible(false)}
                             initialState={initialState}
-                            apply={(state) => {send(state)}}
+                            apply={(state) => { send(state) }}
                             visible={modalVisible}/>
             </SliderContainer>
 

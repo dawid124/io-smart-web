@@ -1,26 +1,15 @@
-import {Text, View} from '../components/Themed';
-import {StyleSheet, StatusBar, ScrollView, SafeAreaView, Pressable} from 'react-native';
+import {View} from '../components/Themed';
+import {SafeAreaView, ScrollView, StyleSheet} from 'react-native';
 import {RootTabScreenProps} from '../types';
 import * as React from "react";
-import {
-    Accordion,
-    AccordionDetails,
-    AccordionSummary,
-    Box,
-    ButtonGroup,
-    Checkbox,
-    Tabs,
-    Typography
-} from '@mui/material';
+import {Box, ButtonGroup, Checkbox, Tabs} from '@mui/material';
 import Tab from '@mui/material/Tab';
 import Button from '@mui/material/Button';
-import {ELightType, LightSlider} from "../components/light/LightSlider";
 import {LightGroup} from "../components/light/LightGroup";
-import {LightColor, LightState} from "../model/Light";
 import styled from "styled-components";
-import {SeparatorLine, TitleText} from "../components/UI";
-import {IoType} from "../model/Action";
+import {SeparatorLine, MiddleText} from "../components/UI";
 import {useAppSelector} from "../redux/hooks";
+import {BaseUiStyles} from "../components/ui/BaseUi";
 
 interface ITabProps {
     children?: React.ReactFragment,
@@ -54,7 +43,7 @@ function TabPanel(props: ITabProps) {
 }
 
 
-export default function LivingRoomScreen({navigation}: RootTabScreenProps<'LivingRoom'>) {
+export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Zone'>) {
 
     const [value, setValue] = React.useState(0);
 
@@ -73,10 +62,10 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
     const lights = useAppSelector((state) => state.home.lights)
 
     return (
-        <SafeAreaView style={styles.container}>
-            <ScrollView style={styles.scrollView}>
-                <View style={styles.container}>
-                    <TitleText title="Sceny"/>
+        <SafeAreaView style={BaseUiStyles.container}>
+            <ScrollView style={BaseUiStyles.scrollView}>
+                <View style={BaseUiStyles.container}>
+                    <MiddleText title="Sceny"/>
                     <SeparatorLine/>
                     <Box sx={{borderBottom: 1, borderColor: 'divider'}}>
                         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
@@ -86,18 +75,18 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
                             <Tab label="Hard" {...a11yProps(3)} />
                         </Tabs>
                     </Box>
-                    <TabPanel value={value} index={0}>
-                        <LightGroup initialState={lights}/>
-                    </TabPanel>
-                    <TabPanel value={value} index={1}>
-                        <LightGroup initialState={lights}/>
-                    </TabPanel>
-                    <TabPanel value={value} index={2}>
-                        <LightGroup initialState={lights}/>
-                    </TabPanel>
-                    <TabPanel value={value} index={2}>
-                        <LightGroup initialState={lights}/>
-                    </TabPanel>
+                    {/*<TabPanel value={value} index={0}>*/}
+                    {/*    <LightGroup initialState={lights}/>*/}
+                    {/*</TabPanel>*/}
+                    {/*<TabPanel value={value} index={1}>*/}
+                    {/*    <LightGroup initialState={lights}/>*/}
+                    {/*</TabPanel>*/}
+                    {/*<TabPanel value={value} index={2}>*/}
+                    {/*    <LightGroup initialState={lights}/>*/}
+                    {/*</TabPanel>*/}
+                    {/*<TabPanel value={value} index={2}>*/}
+                    {/*    <LightGroup initialState={lights}/>*/}
+                    {/*</TabPanel>*/}
                     {/*<Accordion>*/}
                     {/*    <AccordionSummary*/}
                     {/*        aria-controls="panel1a-content"*/}
@@ -108,7 +97,7 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
                     {/*        <LightGroup initialState={lightInitial}/>*/}
                     {/*    </AccordionDetails>*/}
                     {/*</Accordion>*/}
-                    <TitleText title="Rolety"/>
+                    <MiddleText title="Rolety"/>
                     <SeparatorLine/>
                     <Box sx={{
                         display: 'flex',
@@ -119,25 +108,25 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
                         <Checkbox
                             // checked={checked}
                             // onChange={handleChange}
-                            size="large"
+                            size="medium"
                             inputProps={{'aria-label': 'controlled'}}
                         />
                         <Checkbox
                             // checked={checked}
                             // onChange={handleChange}
-                            size="large"
+                            size="medium"
                             inputProps={{'aria-label': 'controlled'}}
                         />
                         <Checkbox
                             // checked={checked}
                             // onChange={handleChange}
-                            size="large"
+                            size="medium"
                             inputProps={{'aria-label': 'controlled'}}
                         />
                         <Checkbox
                             // checked={checked}
                             // onChange={handleChange}
-                            size="large"
+                            size="medium"
                             inputProps={{'aria-label': 'controlled'}}
                         />
                     </Box>
@@ -167,20 +156,3 @@ export default function LivingRoomScreen({navigation}: RootTabScreenProps<'Livin
         </SafeAreaView>
     );
 }
-
-export const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: 'white',
-        // marginTop: 40,
-        paddingTop: 20,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    scrollView: {
-        marginHorizontal: 20,
-    },
-    blindBox: {
-        display: 'flex',
-    }
-});

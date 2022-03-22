@@ -1,0 +1,27 @@
+import {StyleSheet} from "react-native";
+
+export const BaseUiStyles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: 'white',
+        paddingTop: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    scrollView: {
+        width: '100%',
+        paddingHorizontal: 25,
+    },
+    footerView: {
+        width: '100%',
+        padding: 15,
+    },
+    box: {
+        display: "flex",
+        width: '100%',
+        flex: 1
+    },
+    blindBox: {
+        display: 'flex',
+    }
+});

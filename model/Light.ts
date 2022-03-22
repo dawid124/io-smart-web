@@ -21,6 +21,10 @@ export interface LightState {
     stepTime?: number;
 }
 
+export interface GroupLightState extends LightState {
+    lightIds: string[];
+}
+
 export function hexToRgb(hex: string) : LightColor {
     var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return {

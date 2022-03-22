@@ -9,7 +9,7 @@ import {IoType} from "../../model/Action";
 import {FormControl, InputLabel, MenuItem, Select} from "@mui/material";
 import {AnimationId, AnimationIdList, AnimationList} from "../../model/Neo";
 import * as React from "react";
-import {styles as styless} from "../../screens/LivingRoomScreen";
+import {BaseUiStyles} from "../ui/BaseUi";
 
 interface IColorModalProps {
     visible: boolean;
@@ -37,8 +37,8 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
         >
             <View style={styles.centeredView}>
                 { visible &&
-                <SafeAreaView style={styless.container}>
-                    <ScrollView style={styless.scrollView}>
+                <SafeAreaView style={BaseUiStyles.container}>
+                    <ScrollView style={BaseUiStyles.scrollView}>
                     <View style={styles.modalView}>
                         <ColorPicker
                             color={RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b)}

@@ -1,129 +1,160 @@
-import {LightState} from "../../model/Light";
-import {IoAction, IoState, IoType} from "../../model/Action";
+import {GroupLightState, LightState} from "../../model/Light";
+import {
+    BlindCheckedUpdate,
+    BrightnessUpdate,
+    IoAction,
+    IoActionType,
+    ZoneActionsUpdate,
+    ZoneActionUpdate
+} from "../../model/Action";
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, post} from "../../constants/Api";
+import {initialState} from "../../model/InitialState";
+import {HomeState, IChangeScene} from "../../model/State";
 
-interface HomeState {
-    lights: LightState[]
+
+function updateActionState(existingState: LightState | GroupLightState, action: IoActionType) {
+    const {brightness, color, animationId, speed, time, stepTime} = action;
+
+    existingState.brightness = brightness;
+    existingState.animationId = animationId;
+    existingState.color = color;
+    existingState.speed = speed;
+    existingState.time = time;
+    existingState.stepTime = stepTime;
 }
-
-// const dispatch = useDispatch();
-
-const initialState: HomeState = {
-    lights: [{
-        ioId: 'rgbw-tv',
-        ioType: IoType.RGBW,
-        name: 'TV',
-        brightness: 0,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }, {
-        ioId: 'rgbw-dinner',
-        ioType: IoType.RGBW,
-        name: 'Jadalnia',
-        brightness: 0,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }, {
-        ioId: 'rgbw-kitchen',
-        ioType: IoType.RGBW,
-        name: 'Jadalnia 2',
-        brightness: 0,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }, {
-        ioId: 'neo-kitchen',
-        ioType: IoType.NEO,
-        name: 'Kuchnia',
-        brightness: 0,
-        animationId: 0,
-        speed: 1,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }, {
-        ioId: 'neo-test',
-        ioType: IoType.NEO,
-        name: 'Test',
-        brightness: 0,
-        animationId: 0,
-        speed: 1,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }, {
-        ioId: 'rgbw-office',
-        ioType: IoType.RGBW,
-        name: 'Biuro',
-        brightness: 0,
-        color: {
-            r: 0, g: 0, b: 0, w: 255
-        }
-    }
-
-    ]
-};
-
 
 export const homeSlice = createSlice({
     name: 'home',
     initialState,
     reducers: {
-        updateState: (state, actions: PayloadAction<LightState[]>) => {
-            return {
-                ...state,
-                lights: [
-                    ...state.lights,
-                    ...actions.payload
-                ]
+        updateScene: (state, action: PayloadAction<IChangeScene>) => {
+            const { zoneId, sceneId } = action.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+
+            if (zone) {
+                const scene = zone.scenes.find(s => s.id === sceneId);
+                if (scene) zone.activeScene = { ...scene };
             }
         },
-        // @ts-ignore
-        sendAction: (state, action: PayloadAction<IoAction>) => {
-            const {ioId, brightness, color, animationId} = action.payload;
-            const existingState = state.lights.find(l => l.ioId === ioId);
-            // @ts-ignore
-            existingState.brightness = brightness;
-            // @ts-ignore
-            existingState.animationId = animationId;
-            // @ts-ignore
-            existingState.color = color;
-            // return {
-            //     lights: state.lights.map((light, i) => light.ioId === ioId ? {...light, brightness, color} : light)
-            // }
+        updateState: (state, a: PayloadAction<ZoneActionUpdate>) => {
+            const {zoneId, action} = a.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+            if (!zone) {
+                return;
+            }
+
+            const existingState = zone.activeScene.lights.find(l => l.ioId === action.ioId);
+            if (existingState) {
+                updateActionState(existingState, action);
+            }
         },
+        updateStates: (state, a: PayloadAction<ZoneActionsUpdate>) => {
+            const {zoneId, actions, groupAction} = a.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+            if (!zone) {
+                return;
+            }
+
+            const existingGroup = zone.activeScene.groups && zone.activeScene.groups.find(l => l.ioId === groupAction.ioId);
+            if (existingGroup) {
+                updateActionState(existingGroup, groupAction);
+            }
+
+
+            actions.forEach(action => {
+                const existingState = zone.activeScene.lights.find(l => l.ioId === action.ioId);
+                if (existingState) {
+                    updateActionState(existingState, action);
+                }
+            })
+        },
+        updateBrightness: (state, a: PayloadAction<BrightnessUpdate>) => {
+            const {zoneId, ioId, brightness} = a.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+            if (!zone) {
+                return;
+            }
+
+            const existingState = zone.activeScene.lights.find(l => l.ioId === ioId);
+            if (existingState) {
+                existingState.brightness = brightness;
+            }
+        },
+        updateGroupBrightness: (state, a: PayloadAction<BrightnessUpdate>) => {
+            const {zoneId, ioId, brightness} = a.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+            if (!zone) {
+                return;
+            }
+
+            const existingGroup = zone.activeScene.groups && zone.activeScene.groups.find(l => l.ioId === ioId);
+            if (existingGroup) {
+                existingGroup.brightness = brightness;
+
+                existingGroup.lightIds.forEach(lightId => {
+                    const existingState = zone.activeScene.lights.find(l => l.ioId === lightId);
+                    if (existingState) {
+                        existingState.brightness = brightness;
+                    }
+                })
+            }
+        },
+        updateBlindChecked: (state, a: PayloadAction<BlindCheckedUpdate>) => {
+            const {zoneId, ioId, checked} = a.payload;
+            const zone = state.zones.find(z => z.id === zoneId);
+            if (!zone) {
+                return;
+            }
+            const existingBlind = zone.blinds?.find(b => b.ioId === ioId);
+            if (existingBlind) existingBlind.checked = checked;
+        }
     }, extraReducers(builder) {
         builder
-            .addCase(pushAction.pending, (state, action) => {
-
-                // state.status = 'loading'
-            })
-            .addCase(pushAction.fulfilled, (state, action) => {
-                // debugger
-                // state.status = 'succeeded'
-                // // Add any fetched posts to the array
-                // state.posts = state.posts.concat(action.payload)
-            })
-            .addCase(pushAction.rejected, (state, action) => {
-                // state.status = 'failed'
-                // state.error = action.error.message
-            })
+            .addCase(pushActions.pending, (state, action) => {})
+            .addCase(pushActions.fulfilled, (state, action) => {})
+            .addCase(pushActions.rejected, (state, action) => {})
     }
 })
 
-export const pushAction = createAsyncThunk('action/push', async (action: IoAction | undefined) => {
+export const pushActions = createAsyncThunk('action/push', async (actions: IoAction[] | undefined) => {
     const {baseUrl, apiPath, ioActions} = API;
     const URL = `${baseUrl}/${apiPath}/${ioActions}`;
     const req = {
-        actions: [action]
+        actions: actions
     };
     const response = await fetch(URL, post(req))
     return response.body;
 })
 
-export const { updateState, sendAction } = homeSlice.actions
+export const pushActiveScene = createAsyncThunk('action/push', async (zoneId: string, {getState}) => {
+    const {baseUrl, apiPath, ioActions} = API;
+    const URL = `${baseUrl}/${apiPath}/${ioActions}`;
+
+    // @ts-ignore
+    const state: HomeState =  getState().home;
+    const zone = state.zones.find(z => z.id === zoneId);
+    if (!zone) {
+        return;
+    }
+
+    const req = {
+        zoneId,
+        sceneId: zone.activeScene.id,
+        actions: [zone.activeScene.lights]
+    };
+
+    const response = await fetch(URL, post(req))
+    return response.body;
+})
+
+export const {
+    updateScene,
+    updateState,
+    updateBlindChecked,
+    updateStates,
+    updateBrightness,
+    updateGroupBrightness
+} = homeSlice.actions
 
 export default homeSlice.reducer

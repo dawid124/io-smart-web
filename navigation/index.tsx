@@ -6,16 +6,16 @@
 import {DarkTheme, DefaultTheme, NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import * as React from 'react';
-import {ColorSchemeName, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {ColorSchemeName, StyleSheet, TouchableOpacity, View, Text} from 'react-native';
 import ModalScreen from '../screens/ModalScreen';
 import NotFoundScreen from '../screens/NotFoundScreen';
-import LivingRoomScreen from '../screens/LivingRoomScreen';
-import Floor1Screen from '../screens/Floor1Screen';
 import {RootStackParamList} from '../types';
 import LinkingConfiguration from './LinkingConfiguration';
-import OfficeScreen from "../screens/OfficeScreen";
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import Animated from 'react-native-reanimated';
+import {useAppSelector} from "../redux/hooks";
+import {ZoneScreen} from "../screens/ZoneScreen";
+import {SceneScreen} from "../screens/SceneScreen";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -30,11 +30,11 @@ const styles = StyleSheet.create({
 });
 
 
-function MyTabBar({ state, descriptors, navigation, position } : any) {
+function MyTabBar({state, descriptors, navigation, position}: any) {
     return (
-        <View style={{ flexDirection: 'row', paddingTop: 20, paddingBottom: 20 }}>
+        <View style={{flexDirection: 'row', paddingTop: 20, paddingBottom: 20}}>
             {state.routes.map((route: any, index: number) => {
-                const { options } = descriptors[route.key];
+                const {options} = descriptors[route.key];
                 const label =
                     options.tabBarLabel !== undefined
                         ? options.tabBarLabel
@@ -72,13 +72,13 @@ function MyTabBar({ state, descriptors, navigation, position } : any) {
                 return (
                     <TouchableOpacity
                         accessibilityRole="button"
-                        accessibilityState={isFocused ? { selected: true } : {}}
+                        accessibilityState={isFocused ? {selected: true} : {}}
                         accessibilityLabel={options.tabBarAccessibilityLabel}
                         key={index}
                         testID={options.tabBarTestID}
                         onPress={onPress}
                         onLongPress={onLongPress}
-                        style={{ flex: 1 }}
+                        style={{flex: 1}}
                     >
                         <Animated.Text style={styles.tab}>{label}</Animated.Text>
                     </TouchableOpacity>
@@ -90,9 +90,12 @@ function MyTabBar({ state, descriptors, navigation, position } : any) {
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+
+
 function RootNavigator() {
     return (
         <Stack.Navigator>
+            <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
             <Stack.Screen name="Root" component={TabNavigator} options={{headerShown: false}}/>
             <Stack.Screen name="NotFound" component={NotFoundScreen} options={{title: 'Oops!'}}/>
             <Stack.Group screenOptions={{presentation: 'modal'}}>
@@ -102,14 +105,30 @@ function RootNavigator() {
     );
 }
 
-function TabNavigator() {
+const ZoneTabs = ({navigation, route}: any) => {
+    const zones = useAppSelector((state) => state.home.zones)
+
     return (
-        <Tab.Navigator
-            screenOptions={{swipeEnabled: true}}
-            tabBar={(props) => <MyTabBar {...props} />}>
-            <Tab.Screen name="living-room" options={{tabBarLabel: 'Salon'}} component={LivingRoomScreen} />
-            <Tab.Screen name="floor1" options={{tabBarLabel: 'Piętro'}} component={Floor1Screen} />
-            <Tab.Screen name="office" options={{tabBarLabel: 'Biuro'}} component={OfficeScreen} />
+        <Tab.Navigator>
+            {zones.map(z => (
+                <Tab.Screen name={z.id} key={z.id} options={{tabBarLabel: z.name}}
+                            component={ ZoneScreen } />
+            ))}
+        </Tab.Navigator>
+    );
+};
+
+function TabNavigator() {
+
+    return (
+        // <Stack.Screen name="Menu" component={ZoneTabs} />
+        <Tab.Navigator initialRouteName='app'
+                       screenOptions={{swipeEnabled: true}}
+                       tabBar={(props) => <MyTabBar {...props} />}>
+            <Stack.Screen name="Zone" options={{title: 'Smart Home App'}} component={ZoneTabs}/>
+            {/*<Tab.Screen name="LivingRoom" options={{tabBarLabel: 'Salon'}} component={LivingRoomScreen} />*/}
+            {/*<Tab.Screen name="floor1" options={{tabBarLabel: 'Piętro'}} component={Floor1Screen} />*/}
+            {/*<Tab.Screen name="office" options={{tabBarLabel: 'Biuro'}} component={OfficeScreen} />*/}
         </Tab.Navigator>
     )
 }
