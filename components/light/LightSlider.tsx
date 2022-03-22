@@ -13,6 +13,7 @@ import {
 } from '../../redux/home/homeSlice'
 import {EIoActionType, IoActionType, IoLedAction, IoNeoAction} from "../../model/Action";
 import {Scene} from "../../model/State";
+import {UiSlider} from "../ui/BaseUi";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -58,7 +59,7 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     const sendOnlyBrightnessStandard = (brightness: number) => {
         dispatch(updateBrightness({zoneId, ioId: initialState.ioId, brightness}))
 
-        dispatch(pushActions([{...initialState, action: EIoActionType.CHANGE}]));
+        dispatch(pushActions([{...initialState, brightness: brightness, action: EIoActionType.CHANGE}]));
     }
 
     const sendOnlyBrightnessGroup = (brightness: number) => {
@@ -68,6 +69,8 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     }
 
     const sendOnlyBrightness = (brightness: number) => {
+        console.log("sendOnlyBrightness");
+        debugger
         if (isGroup) {
             sendOnlyBrightnessGroup(brightness);
         } else {
@@ -76,6 +79,8 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     }
 
     const send = (state: LightState) => {
+        console.log("send");
+        debugger
         if (isGroup) {
             sendGroup((state as GroupLightState));
         } else {
@@ -84,6 +89,7 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     }
 
     const sendStandard = (state: LightState) => {
+        console.log("sendStandard");
         const action: IoNeoAction & IoLedAction = {
             ...state, action: EIoActionType.CHANGE
         }
@@ -95,7 +101,7 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
         pushActionTimeOut.current = setTimeout(() => {
             dispatch(pushActions([action]));
             pushActionTimeOut.current = undefined;
-        },100)
+        },500)
     }
 
     const sendGroup = (state: GroupLightState) => {
@@ -118,8 +124,10 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
         pushActionTimeOut.current = setTimeout(() => {
             dispatch(pushActiveScene(zoneId));
             pushActionTimeOut.current = undefined;
-        },100)
+        },500)
     }
+
+    console.log('rerender');
 
     return (
 
@@ -132,14 +140,18 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
                 </TouchableOpacity>
                 <div className='color-picker-icon'/>
                 <label>{initialState.name}</label>
-                <Slider
-                    valueLabelDisplay="auto"
-                    min={0}
-                    max={255}
-                    onChange={(e, v: any) => { sendOnlyBrightness(v) }}
-                    value={initialState.brightness}
-                    defaultValue={255}
-                />
+                {/*<Slider*/}
+                {/*    valueLabelDisplay="auto"*/}
+                {/*    min={0}*/}
+                {/*    max={255}*/}
+                {/*    onChange={(e, v: any) => { console.log('change: ' + v); sendOnlyBrightness(v) }}*/}
+                {/*    value={initialState.brightness}*/}
+                {/*    defaultValue={255}*/}
+                {/*/>*/}
+                <UiSlider type="range" name="volume" value={initialState.brightness}
+                       onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}
+                       step={5}
+                       min="0" max="255"/>
 
                 <ColorModal hideModal={() => setModalVisible(false)}
                             initialState={initialState}

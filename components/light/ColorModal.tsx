@@ -57,12 +57,20 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
                         />
                         <SeparatorLine/>
                         <Text>White</Text>
-                        <Slider min={0} max={255} defaultValue={255}
-                                value={initialState.color.w}
-                                onChange={(e, v: any) => {
-                                    apply({...initialState, color: {...initialState.color, w: v} })
-                                }}
-                                aria-label="Default" valueLabelDisplay="auto" />
+                        <input type="range" name="volume"
+                               value={initialState.color.w}
+                               style={{width: '100%'}}
+                               onChange={(e) => {
+                                   apply({...initialState, color: {...initialState.color, w: Number(e.target.value)} })
+                               }}
+                               step={5}
+                               min="0" max="255"/>
+                        {/*<Slider min={0} max={255} defaultValue={255}*/}
+                        {/*        value={initialState.color.w}*/}
+                        {/*        onChange={(e, v: any) => {*/}
+                        {/*            apply({...initialState, color: {...initialState.color, w: v} })*/}
+                        {/*        }}*/}
+                        {/*        aria-label="Default" valueLabelDisplay="auto" />*/}
 
                         <SeparatorLine/>
 

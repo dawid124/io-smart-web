@@ -78,11 +78,22 @@ export const initialState: HomeState = {
                     id: 'standard',
                     name: 'Standard',
                     groups: [{
-                        ioId: 'floor1-standard-group',
-                        name: 'Salon',
-                        lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen', 'neo-kitchen', 'neo-test'],
+                        ioId: 'floor1-standard-led-group',
+                        name: 'Led',
+                        lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen'],
                         ioType: IoType.RGBW,
                         brightness: 255,
+                        animationId: 0,
+                        speed: 10000,
+                        color: {
+                            r: 0, g: 0, b: 0, w: 255
+                        }
+                    },{
+                        ioId: 'floor1-standard-neo-group',
+                        name: 'Led',
+                        lightIds: ['neo-kitchen', 'neo-test'],
+                        ioType: IoType.NEO,
+                        brightness: 0,
                         animationId: 0,
                         speed: 10000,
                         color: {
@@ -117,7 +128,7 @@ export const initialState: HomeState = {
                         ioId: 'neo-kitchen',
                         ioType: IoType.NEO,
                         name: 'Kuchnia',
-                        brightness: 255,
+                        brightness: 0,
                         animationId: 0,
                         speed: 1,
                         color: {
@@ -127,7 +138,7 @@ export const initialState: HomeState = {
                         ioId: 'neo-test',
                         ioType: IoType.NEO,
                         name: 'Test',
-                        brightness: 255,
+                        brightness: 0,
                         animationId: 0,
                         speed: 1,
                         color: {
@@ -139,11 +150,22 @@ export const initialState: HomeState = {
                     id: 'night',
                     name: 'Noc',
                     groups: [{
-                        ioId: 'floor1-night-group',
-                        name: 'Salon',
-                        lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen', 'neo-kitchen', 'neo-test'],
+                        ioId: 'floor1-standard-led-group',
+                        name: 'Led',
+                        lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen'],
                         ioType: IoType.RGBW,
                         brightness: 100,
+                        animationId: 0,
+                        speed: 10000,
+                        color: {
+                            r: 0, g: 0, b: 0, w: 255
+                        }
+                    },{
+                        ioId: 'floor1-standard-neo-group',
+                        name: 'Led',
+                        lightIds: ['neo-kitchen', 'neo-test'],
+                        ioType: IoType.NEO,
+                        brightness: 0,
                         animationId: 0,
                         speed: 10000,
                         color: {
@@ -162,7 +184,7 @@ export const initialState: HomeState = {
                         ioId: 'rgbw-dinner',
                         ioType: IoType.RGBW,
                         name: 'Jadalnia',
-                        brightness: 0,
+                        brightness: 100,
                         color: {
                             r: 0, g: 0, b: 0, w: 255
                         }
@@ -234,13 +256,21 @@ export const initialState: HomeState = {
             scenes: [{
                 id: 'none',
                 name: 'None',
-                lights: []
+                lights: [{
+                    ioId: 'rgbw-office',
+                    ioType: IoType.RGBW,
+                    name: 'Biuro',
+                    brightness: 0,
+                    color: {
+                        r: 0, g: 0, b: 0, w: 255
+                    }
+                }],
             }, {
                 id: 'standard',
                 name: 'Standard',
                 groups: [{
                     ioId: 'office-standard-group',
-                    name: 'Salon',
+                    name: 'Biuro',
                     lightIds: ['rgbw-office'],
                     ioType: IoType.RGBW,
                     brightness: 255,

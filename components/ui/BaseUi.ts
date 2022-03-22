@@ -1,4 +1,5 @@
 import {StyleSheet} from "react-native";
+import styled from "styled-components";
 
 export const BaseUiStyles = StyleSheet.create({
     container: {
@@ -25,3 +26,8 @@ export const BaseUiStyles = StyleSheet.create({
         display: 'flex',
     }
 });
+
+export const UiSlider = styled.input`
+    width: 100%;
+    padding: 10px 0;
+`;

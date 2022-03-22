@@ -73,3 +73,8 @@ export interface IoState extends IoInfo {
     time?: number;
     stepTime?: number;
 }
+
+export const DefaultChangeParam = {
+    time: 1400,
+    stepTime: 30,
+}
