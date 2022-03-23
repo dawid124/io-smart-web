@@ -1,17 +1,14 @@
 import {Zone} from "../model/State";
 import * as React from 'react';
-import {SafeAreaView, ScrollView, TouchableOpacity, View} from 'react-native';
+import {SafeAreaView, ScrollView, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
 import {MiddleText, SeparatorLine} from "../components/UI";
-import {Box, ButtonGroup, Checkbox, Tab, Tabs} from "@mui/material";
+import {Box, Tab, Tabs} from "@mui/material";
 import {LightGroup} from "../components/light/LightGroup";
 import {useAppDispatch, useAppSelector} from "../redux/hooks";
-import {pushActiveScene, updateBlindChecked, updateScene} from "../redux/home/homeSlice";
-import {RootTabScreenProps} from "../types";
+import {pushActiveLightScene, updateScene} from "../redux/home/homeSlice";
 import {CURRENT_SCENE_VALUE} from "./SceneScreen";
-import Button from "@mui/material/Button";
-import {initialState} from "../model/InitialState";
-import {Blind} from "../model/Blind";
+import {BlindComponent} from "../components/blind/BlindComponent";
 
 export interface IZoneComponentProps {
     // zone: Zone;
@@ -60,17 +57,13 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
 
     const handleSceneChange = (event: any, v: string) => {
         dispatch(updateScene({zoneId, sceneId: v}));
-        dispatch(pushActiveScene(zoneId))
+        dispatch(pushActiveLightScene(zoneId))
     }
 
     const handleTabClick = (id: string) => {
         if (sceneId === id) {
             navigation.navigate('Scene', {zoneId, sceneId: CURRENT_SCENE_VALUE})
         }
-    }
-
-    const handleBlindChecked = (blind: Blind, v: boolean) => {
-        dispatch(updateBlindChecked({zoneId, ioId: blind.ioId, checked: v}))
     }
 
     return (
@@ -103,52 +96,12 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
                     }
 
                     {zone.blinds &&
-                        <>
-                            <Box sx={{
-                                display: 'flex',
-                                my: 5,
-                                '& > *': {
-                                    m: 3,
-                                },
-                            }}>
-                                {zone.blinds?.map(blind => (
-                                    <Checkbox
-                                        checked={blind.checked}
-                                        key={blind.ioId}
-                                        onChange={(e) => handleBlindChecked(blind, e.target.checked)}
-                                        size="large"
-                                        inputProps={{'aria-label': 'controlled'}}
-                                    />
-                                ))}
-                            </Box>
-                            <Box sx={{
-                                display: 'flex',
-                                '& > *': {
-                                    m: 3,
-                                },
-                            }}>
-                                <ButtonGroup
-                                    orientation="vertical"
-                                    aria-label="vertical outlined button group">
-                                    <TouchableOpacity onLongPress={() => {}}>
-                                        <Button key="up">Up</Button>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onLongPress={() => {}}>
-                                        <Button key="down">Down</Button>
-                                    </TouchableOpacity>
-                                </ButtonGroup>
-                                <ButtonGroup
-                                    orientation="vertical"
-                                    aria-label="vertical outlined button group">
-                                    <TouchableOpacity onPress={() => {}} onLongPress={() => {}}>
-                                        <Button key="dimUp">Dim Up</Button>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onLongPress={() => {}}>
-                                        <Button key="dimDown">Dim Down</Button>
-                                    </TouchableOpacity>
-                                </ButtonGroup>
-                            </Box>
-                        </>
+                        <View style={BaseUiStyles.container}>
+                            {/*<SeparatorLine/>*/}
+                            <MiddleText title="Rolety"/>
+                            <SeparatorLine/>
+                            <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
+                        </View>
                     }
 
                     {/*{zone.scenes.map(scene => (*/}

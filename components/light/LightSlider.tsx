@@ -6,14 +6,14 @@ import React, {useRef, useState} from 'react';
 import {ColorModal} from "./ColorModal";
 import {useAppDispatch} from "../../redux/hooks";
 import {
-    pushActions,
-    pushActiveScene,
+    pushLightActions,
     updateBrightness,
     updateGroupBrightness, updateState, updateStates
 } from '../../redux/home/homeSlice'
-import {EIoActionType, IoActionType, IoLedAction, IoNeoAction} from "../../model/Action";
+import {EIoActionType, IoActionType} from "../../model/Action";
 import {Scene} from "../../model/State";
 import {UiSlider} from "../ui/BaseUi";
+import {EIoLightAction, IoLedAction, IoNeoAction} from "../../model/LightAction";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -56,16 +56,39 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
 
+    const delaySend = (fn: Function) => {
+        if (pushActionTimeOut.current) clearTimeout(pushActionTimeOut?.current);
+
+        pushActionTimeOut.current = setTimeout(() => {
+            fn();
+            pushActionTimeOut.current = undefined;
+        },500)
+    }
+
     const sendOnlyBrightnessStandard = (brightness: number) => {
         dispatch(updateBrightness({zoneId, ioId: initialState.ioId, brightness}))
 
-        dispatch(pushActions([{...initialState, brightness: brightness, action: EIoActionType.CHANGE}]));
+        delaySend(() => {
+            dispatch(pushLightActions([{...initialState, brightness: brightness, action: EIoLightAction.CHANGE}]))
+        })
     }
 
     const sendOnlyBrightnessGroup = (brightness: number) => {
-        dispatch(updateGroupBrightness({zoneId, ioId: initialState.ioId, brightness}))
 
-        dispatch(pushActiveScene(zoneId))
+        const action: IoActionType = {
+            ...initialState, brightness, action: EIoLightAction.CHANGE
+        }
+
+        const actions: IoActionType[] = [];
+        (initialState as GroupLightState).lightIds.forEach(id => {
+            const baseLight = scene.lights.find(bl => bl.ioId === id);
+            if (baseLight) {
+                actions.push({...baseLight, brightness, action: EIoLightAction.CHANGE})
+            }
+        })
+
+        dispatch(updateStates({zoneId, actions, groupAction: action}))
+        delaySend(() => dispatch(pushLightActions(actions)))
     }
 
     const sendOnlyBrightness = (brightness: number) => {
@@ -90,41 +113,31 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
 
     const sendStandard = (state: LightState) => {
         console.log("sendStandard");
-        const action: IoNeoAction & IoLedAction = {
-            ...state, action: EIoActionType.CHANGE
+        const action: IoActionType = {
+            ...state, action: EIoLightAction.CHANGE
         }
 
         dispatch(updateState({zoneId, action}))
 
-        if (pushActionTimeOut.current) clearTimeout(pushActionTimeOut?.current);
-
-        pushActionTimeOut.current = setTimeout(() => {
-            dispatch(pushActions([action]));
-            pushActionTimeOut.current = undefined;
-        },500)
+        delaySend(() => dispatch(pushLightActions([action])))
     }
 
     const sendGroup = (state: GroupLightState) => {
-        const action: IoNeoAction & IoLedAction = {
-            ...state, action: EIoActionType.CHANGE
+        const action: IoActionType = {
+            ...state, action: EIoLightAction.CHANGE
         }
 
         const actions: IoActionType[] = [];
         state.lightIds.forEach(id => {
             const baseLight = scene.lights.find(bl => bl.ioId === id);
             if (baseLight) {
-                actions.push({...state, ioType: baseLight.ioType, ioId: id, action: EIoActionType.CHANGE})
+                actions.push({...state, ioType: baseLight.ioType, ioId: id, action: EIoLightAction.CHANGE})
             }
         })
 
         dispatch(updateStates({zoneId, actions, groupAction: action}))
 
-        if (pushActionTimeOut.current) clearTimeout(pushActionTimeOut?.current);
-
-        pushActionTimeOut.current = setTimeout(() => {
-            dispatch(pushActiveScene(zoneId));
-            pushActionTimeOut.current = undefined;
-        },500)
+        delaySend(() => dispatch(pushLightActions(actions)))
     }
 
     console.log('rerender');

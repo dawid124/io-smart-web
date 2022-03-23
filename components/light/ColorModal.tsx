@@ -10,6 +10,7 @@ import {FormControl, InputLabel, MenuItem, Select} from "@mui/material";
 import {AnimationId, AnimationIdList, AnimationList} from "../../model/Neo";
 import * as React from "react";
 import {BaseUiStyles} from "../ui/BaseUi";
+import {IoLightType} from "../../model/LightAction";
 
 interface IColorModalProps {
     visible: boolean;
@@ -74,7 +75,7 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
 
                         <SeparatorLine/>
 
-                        {initialState.ioType === IoType.NEO &&
+                        {initialState.ioType === IoLightType.NEO &&
                             <View style={styles.w100}>
                                 <Picker
                                     selectedValue={initialState.animationId + ''}

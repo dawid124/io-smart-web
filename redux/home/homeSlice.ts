@@ -1,7 +1,6 @@
 import {GroupLightState, LightState} from "../../model/Light";
 import {
-    BlindCheckedUpdate,
-    BrightnessUpdate, DefaultChangeParam, EIoActionType,
+    DefaultChangeParam, EIoActionType,
     IoAction,
     IoActionType,
     ZoneActionsUpdate,
@@ -11,9 +10,12 @@ import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, post} from "../../constants/Api";
 import {initialState} from "../../model/InitialState";
 import {HomeState, IChangeScene} from "../../model/State";
+import {BrightnessUpdate, EIoLightAction, IoLightActionType} from "../../model/LightAction";
+import {BlindCheckedUpdate} from "../../model/Blind";
 
 
 function updateActionState(existingState: LightState | GroupLightState, action: IoActionType) {
+    // @ts-ignore
     const {brightness, color, animationId, speed, time, stepTime} = action;
 
     existingState.brightness = brightness;
@@ -111,14 +113,15 @@ export const homeSlice = createSlice({
         }
     }, extraReducers(builder) {
         builder
-            .addCase(pushActions.pending, (state, action) => {})
-            .addCase(pushActions.fulfilled, (state, action) => {})
-            .addCase(pushActions.rejected, (state, action) => {})
+            .addCase(pushLightActions.pending, (state, action) => {})
+            .addCase(pushLightActions.fulfilled, (state, action) => {})
+            .addCase(pushLightActions.rejected, (state, action) => {})
     }
 })
 
-export const pushActions = createAsyncThunk('action/pushActions', async (actions: IoActionType[] | undefined) => {
-    debugger
+export const pushLightActions = createAsyncThunk('action/pushLightActions',
+    async (actions: IoActionType[] | undefined) => {
+
     console.log("action/pushActions");
     const {baseUrl, apiPath, ioActions} = API;
     const URL = `${baseUrl}/${apiPath}/${ioActions}`;
@@ -129,7 +132,9 @@ export const pushActions = createAsyncThunk('action/pushActions', async (actions
     return response.body;
 })
 
-export const pushActiveScene = createAsyncThunk('action/pushActiveScene', async (zoneId: string, {getState}) => {
+export const pushActiveLightScene = createAsyncThunk('action/pushActiveLightScene',
+    async (zoneId: string, {getState}) => {
+
     const {baseUrl, apiPath, ioActions} = API;
     const URL = `${baseUrl}/${apiPath}/${ioActions}`;
 
@@ -140,15 +145,25 @@ export const pushActiveScene = createAsyncThunk('action/pushActiveScene', async 
         return;
     }
 
-
-
     const req = {
         zoneId,
         sceneId: zone.activeScene.id,
-        actions: zone.activeScene.lights.map(l => { return { ...l, ...DefaultChangeParam, action: EIoActionType.CHANGE }})
+        actions: zone.activeScene.lights.map(l => { return { ...l, ...DefaultChangeParam, action: EIoLightAction.CHANGE }})
     };
 
     const response = await fetch(URL, post(req));
+    return response.body;
+})
+
+export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
+    async (actions: IoActionType[] | undefined, {getState}) => {
+
+    const {baseUrl, apiPath, ioBlinds} = API;
+    const URL = `${baseUrl}/${apiPath}/${ioBlinds}`;
+    const req = {
+        actions: actions
+    };
+    const response = await fetch(URL, post(req))
     return response.body;
 })
 

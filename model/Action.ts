@@ -1,21 +1,25 @@
 import {LightColor} from "./Light";
+import {EIoLightAction, IoLedAction, IoLightActionType, IoLightType, IoNeoAction} from "./LightAction";
+import {EIoBlindAction, IoBlindAction, IoBlindType} from "./Blind";
 
-export enum EIoActionType {
-    ON = 'ON', OFF = 'OFF', CHANGE= 'CHANGE'
-}
+export type EIoActionType = EIoLightAction | EIoBlindAction;
 
 export enum EIoState {
     ON = 'ON', OFF = 'OFF', N_A = 'N_A'
 }
 
-export enum IoType {
-    LED = 'LED', CCT = 'CCT', RGB = 'RGB', RGBW = 'RGBW', RGBWW = 'RGBWW', NEO = 'NEO', BLIND = 'BLIND'
-}
+export type IoType =
+    IoLightType |
+    IoBlindType;
+
+export type IoActionType =
+    IoLightActionType |
+    IoBlindAction;
 
 export interface IoInfo {
     ioId: string;
     ioType: IoType;
-    name: string,
+    name?: string,
 }
 
 export interface ZoneActionUpdate {
@@ -27,37 +31,6 @@ export interface ZoneActionsUpdate {
     zoneId: string;
     groupAction: IoActionType;
     actions: IoActionType[];
-}
-
-export interface BrightnessUpdate {
-    zoneId: string;
-    ioId: string;
-    brightness: number;
-}
-
-export interface BlindCheckedUpdate {
-    zoneId: string;
-    ioId: string;
-    checked: boolean;
-}
-
-export type IoActionType =
-    IoLedAction &
-    IoNeoAction &
-    IoAction;
-
-export interface IoLedAction extends IoAction  {
-    color: LightColor;
-    brightness: number;
-    time?: number;
-    stepTime?: number;
-}
-
-export interface IoNeoAction extends IoAction {
-    color: LightColor;
-    brightness: number;
-    animationId?: number;
-    speed?: number;
 }
 
 export interface IoAction extends IoInfo {

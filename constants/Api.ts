@@ -11,6 +11,8 @@ export const API = {
 
   ioActions: 'io-actions',
 
+  ioBlinds: 'io-blind',
+
   version: 'v1',
 
   apiPrefix: 'rest',

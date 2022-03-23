@@ -1,5 +1,6 @@
-import {IoType} from "./Action";
 import {HomeState} from "./State";
+import {IoLightType} from "./LightAction";
+import {IoBlindType} from "./Blind";
 
 export const initialState: HomeState = {
     zones: [
@@ -13,15 +14,19 @@ export const initialState: HomeState = {
             },
             blinds: [{
                 ioId: 'hs-1',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
                 ioId: 'hs-2',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
                 ioId: '360-1',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
                 ioId: '360-2',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }],
             scenes: [
@@ -30,7 +35,7 @@ export const initialState: HomeState = {
                     name: 'None',
                     lights: [{
                         ioId: 'rgbw-tv',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'TV',
                         brightness: 0,
                         color: {
@@ -38,7 +43,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-dinner',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia',
                         brightness: 0,
                         color: {
@@ -46,7 +51,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-kitchen',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia 2',
                         brightness: 0,
                         color: {
@@ -54,7 +59,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-kitchen',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Kuchnia',
                         brightness: 0,
                         animationId: 0,
@@ -64,7 +69,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-test',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 0,
                         animationId: 0,
@@ -81,7 +86,7 @@ export const initialState: HomeState = {
                         ioId: 'floor1-standard-led-group',
                         name: 'Led',
                         lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen'],
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         brightness: 255,
                         animationId: 0,
                         speed: 10000,
@@ -92,7 +97,7 @@ export const initialState: HomeState = {
                         ioId: 'floor1-standard-neo-group',
                         name: 'Led',
                         lightIds: ['neo-kitchen', 'neo-test'],
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         brightness: 0,
                         animationId: 0,
                         speed: 10000,
@@ -102,7 +107,7 @@ export const initialState: HomeState = {
                     }],
                     lights: [{
                         ioId: 'rgbw-tv',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'TV',
                         brightness: 255,
                         color: {
@@ -110,7 +115,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-dinner',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia',
                         brightness: 255,
                         color: {
@@ -118,7 +123,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-kitchen',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia 2',
                         brightness: 255,
                         color: {
@@ -126,7 +131,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-kitchen',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Kuchnia',
                         brightness: 0,
                         animationId: 0,
@@ -136,7 +141,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-test',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 0,
                         animationId: 0,
@@ -153,7 +158,7 @@ export const initialState: HomeState = {
                         ioId: 'floor1-standard-led-group',
                         name: 'Led',
                         lightIds: ['rgbw-tv', 'rgbw-dinner', 'rgbw-kitchen'],
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         brightness: 100,
                         animationId: 0,
                         speed: 10000,
@@ -164,7 +169,7 @@ export const initialState: HomeState = {
                         ioId: 'floor1-standard-neo-group',
                         name: 'Led',
                         lightIds: ['neo-kitchen', 'neo-test'],
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         brightness: 0,
                         animationId: 0,
                         speed: 10000,
@@ -174,7 +179,7 @@ export const initialState: HomeState = {
                     }],
                     lights: [{
                         ioId: 'rgbw-tv',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'TV',
                         brightness: 100,
                         color: {
@@ -182,7 +187,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-dinner',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia',
                         brightness: 100,
                         color: {
@@ -190,7 +195,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'rgbw-kitchen',
-                        ioType: IoType.RGBW,
+                        ioType: IoLightType.RGBW,
                         name: 'Jadalnia 2',
                         brightness: 100,
                         color: {
@@ -198,7 +203,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-kitchen',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Kuchnia',
                         brightness: 50,
                         animationId: 0,
@@ -208,7 +213,7 @@ export const initialState: HomeState = {
                         }
                     }, {
                         ioId: 'neo-test',
-                        ioType: IoType.NEO,
+                        ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 50,
                         animationId: 0,
@@ -248,9 +253,11 @@ export const initialState: HomeState = {
             },
             blinds: [{
                 ioId: 'office-1',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
                 ioId: 'office-2',
+                ioType: IoBlindType.BLIND,
                 checked: true,
             }],
             scenes: [{
@@ -258,7 +265,7 @@ export const initialState: HomeState = {
                 name: 'None',
                 lights: [{
                     ioId: 'rgbw-office',
-                    ioType: IoType.RGBW,
+                    ioType: IoLightType.RGBW,
                     name: 'Biuro',
                     brightness: 0,
                     color: {
@@ -272,7 +279,7 @@ export const initialState: HomeState = {
                     ioId: 'office-standard-group',
                     name: 'Biuro',
                     lightIds: ['rgbw-office'],
-                    ioType: IoType.RGBW,
+                    ioType: IoLightType.RGBW,
                     brightness: 255,
                     animationId: 0,
                     speed: 10000,
@@ -282,7 +289,7 @@ export const initialState: HomeState = {
                 }],
                 lights: [{
                     ioId: 'rgbw-office',
-                    ioType: IoType.RGBW,
+                    ioType: IoLightType.RGBW,
                     name: 'Biuro',
                     brightness: 255,
                     color: {
@@ -294,7 +301,7 @@ export const initialState: HomeState = {
     ],
     lights: [{
         ioId: 'rgbw-tv',
-        ioType: IoType.RGBW,
+        ioType: IoLightType.RGBW,
         name: 'TV',
         brightness: 0,
         color: {
@@ -302,7 +309,7 @@ export const initialState: HomeState = {
         }
     }, {
         ioId: 'rgbw-dinner',
-        ioType: IoType.RGBW,
+        ioType: IoLightType.RGBW,
         name: 'Jadalnia',
         brightness: 0,
         color: {
@@ -310,7 +317,7 @@ export const initialState: HomeState = {
         }
     }, {
         ioId: 'rgbw-kitchen',
-        ioType: IoType.RGBW,
+        ioType: IoLightType.RGBW,
         name: 'Jadalnia 2',
         brightness: 0,
         color: {
@@ -318,7 +325,7 @@ export const initialState: HomeState = {
         }
     }, {
         ioId: 'neo-kitchen',
-        ioType: IoType.NEO,
+        ioType: IoLightType.NEO,
         name: 'Kuchnia',
         brightness: 0,
         animationId: 0,
@@ -328,7 +335,7 @@ export const initialState: HomeState = {
         }
     }, {
         ioId: 'neo-test',
-        ioType: IoType.NEO,
+        ioType: IoLightType.NEO,
         name: 'Test',
         brightness: 0,
         animationId: 0,
@@ -338,7 +345,7 @@ export const initialState: HomeState = {
         }
     }, {
         ioId: 'rgbw-office',
-        ioType: IoType.RGBW,
+        ioType: IoLightType.RGBW,
         name: 'Biuro',
         brightness: 0,
         color: {
