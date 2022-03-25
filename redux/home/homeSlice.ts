@@ -156,10 +156,10 @@ export const pushActiveLightScene = createAsyncThunk('action/pushActiveLightScen
 })
 
 export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
-    async (actions: IoActionType[] | undefined, {getState}) => {
+    async (actions: IoActionType[] | undefined) => {
 
-    const {baseUrl, apiPath, ioBlinds} = API;
-    const URL = `${baseUrl}/${apiPath}/${ioBlinds}`;
+    const {baseUrl, apiPath, ioActions} = API;
+    const URL = `${baseUrl}/${apiPath}/${ioActions}`;
     const req = {
         actions: actions
     };

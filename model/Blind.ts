@@ -23,5 +23,4 @@ export interface BlindCheckedUpdate {
 
 export interface IoBlindAction extends IoAction  {
     percent?: number;
-    time?: number;
 }
