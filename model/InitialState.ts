@@ -13,19 +13,19 @@ export const initialState: HomeState = {
                 lights: [],
             },
             blinds: [{
-                ioId: 'hs-1',
+                ioId: 'f1-fix-360',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
-                ioId: 'hs-2',
+                ioId: 'f1-fix-360-corner',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
-                ioId: '360-1',
+                ioId: 'f1-hs-corner',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
-                ioId: '360-2',
+                ioId: 'f1-hs',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }],
@@ -252,11 +252,11 @@ export const initialState: HomeState = {
                 lights: [],
             },
             blinds: [{
-                ioId: 'office-1',
+                ioId: 'office-left',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }, {
-                ioId: 'office-2',
+                ioId: 'office-right',
                 ioType: IoBlindType.BLIND,
                 checked: true,
             }],

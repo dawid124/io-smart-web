@@ -82,7 +82,7 @@ export const BlindComponent = ({blindStates, zoneId}: IBlindComponent) => {
                         <Button key="dimUp">Dim Up</Button>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={ () => handleBlindFullAction(EIoBlindAction.DIM_DOWN, DIM_PERCENT) }
-                                      onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_DOWN, 0) }>
+                                      onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_DOWN, 100) }>
                         <Button key="dimDown">Dim Down</Button>
                     </TouchableOpacity>
                 </ButtonGroup>
