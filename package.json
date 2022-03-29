@@ -63,5 +63,5 @@
     "typescript": "~4.3.5"
   },
   "private": true,
-  "homepage": "/app"
+  "homepage": "/"
 }

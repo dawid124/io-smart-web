@@ -10,13 +10,14 @@ import * as Linking from 'expo-linking';
 import {RootStackParamList} from '../types';
 
 const linking: LinkingOptions<RootStackParamList> = {
-  prefixes: [Linking.makeUrl('/')],
+  prefixes: [],
   config: {
     screens: {
       Root: {
+        path: "",
         screens: {
           Zone: {
-            path: "/app/zone",
+            path: "/zone",
             screens: {
               floor1: "floor1",
               floor2: "floor2",
@@ -27,7 +28,7 @@ const linking: LinkingOptions<RootStackParamList> = {
       },
       Modal: 'modal',
       Scene: {
-        path: "/app/zone/:zoneId/:sceneId",
+        path: "/zone/:zoneId/:sceneId",
       },
       NotFound: '*',
     },

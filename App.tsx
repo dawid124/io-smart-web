@@ -16,7 +16,6 @@ import {fetchZonesState} from "./redux/zone/zoneSlice";
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
     useEffect( () => {
-        debugger
         dispatch(fetchZonesState());
     }, []);
 

@@ -8,7 +8,7 @@ export const initialState: HomeState = {
             id: 'floor1',
             name: 'Salon',
             activeScene: {
-                id: 'none',
+                id: 'auto',
                 name: '',
                 lights: [],
             },
@@ -31,8 +31,8 @@ export const initialState: HomeState = {
             }],
             scenes: [
                 {
-                    id: 'none',
-                    name: 'None',
+                    id: 'auto',
+                    name: 'Auto',
                     lights: [{
                         ioId: 'rgbw-tv',
                         ioType: IoLightType.RGBW,
@@ -228,14 +228,14 @@ export const initialState: HomeState = {
             id: 'floor2',
             name: 'Góra',
             activeScene: {
-                id: 'none',
+                id: 'auto',
                 name: '',
                 lights: [],
             },
             scenes: [
                 {
-                    id: 'none',
-                    name: 'None',
+                    id: 'auto',
+                    name: 'Auto',
                     lights: []
                 }, {
                     id: 'standard',
@@ -247,7 +247,7 @@ export const initialState: HomeState = {
             id: 'office',
             name: 'Biuro',
             activeScene: {
-                id: 'none',
+                id: 'auto',
                 name: '',
                 lights: [],
             },
@@ -261,12 +261,20 @@ export const initialState: HomeState = {
                 checked: true,
             }],
             scenes: [{
-                id: 'none',
-                name: 'None',
+                id: 'auto',
+                name: 'Auto',
                 lights: [{
                     ioId: 'rgbw-office',
                     ioType: IoLightType.RGBW,
                     name: 'Biuro',
+                    brightness: 0,
+                    color: {
+                        r: 0, g: 0, b: 0, w: 255
+                    }
+                },{
+                    ioId: 'rgbw-lobby',
+                    ioType: IoLightType.RGBW,
+                    name: 'Korytarz',
                     brightness: 0,
                     color: {
                         r: 0, g: 0, b: 0, w: 255
@@ -291,6 +299,14 @@ export const initialState: HomeState = {
                     ioId: 'rgbw-office',
                     ioType: IoLightType.RGBW,
                     name: 'Biuro',
+                    brightness: 255,
+                    color: {
+                        r: 0, g: 0, b: 0, w: 255
+                    }
+                },{
+                    ioId: 'rgbw-lobby',
+                    ioType: IoLightType.RGBW,
+                    name: 'Korytarz',
                     brightness: 255,
                     color: {
                         r: 0, g: 0, b: 0, w: 255

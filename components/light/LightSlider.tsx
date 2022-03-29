@@ -92,8 +92,6 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     }
 
     const sendOnlyBrightness = (brightness: number) => {
-        console.log("sendOnlyBrightness");
-        debugger
         if (isGroup) {
             sendOnlyBrightnessGroup(brightness);
         } else {
@@ -102,8 +100,6 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
     }
 
     const send = (state: LightState) => {
-        console.log("send");
-        debugger
         if (isGroup) {
             sendGroup((state as GroupLightState));
         } else {

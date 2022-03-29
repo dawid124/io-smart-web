@@ -95,8 +95,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 function RootNavigator() {
     return (
         <Stack.Navigator>
-            <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
             <Stack.Screen name="Root" component={TabNavigator} options={{headerShown: false}}/>
+            <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
             <Stack.Screen name="NotFound" component={NotFoundScreen} options={{title: 'Oops!'}}/>
             <Stack.Group screenOptions={{presentation: 'modal'}}>
                 <Stack.Screen name="Modal" component={ModalScreen}/>
@@ -106,8 +106,12 @@ function RootNavigator() {
 }
 
 const ZoneTabs = ({navigation, route}: any) => {
+    const zonesState = useAppSelector((state) => state.zone)
     const zones = useAppSelector((state) => state.home.zones)
 
+    if (!zonesState.loaded) {
+        return <></>
+    }
     return (
         <Tab.Navigator>
             {zones.map(z => (
@@ -119,10 +123,9 @@ const ZoneTabs = ({navigation, route}: any) => {
 };
 
 function TabNavigator() {
-
     return (
         // <Stack.Screen name="Menu" component={ZoneTabs} />
-        <Tab.Navigator initialRouteName='app'
+        <Tab.Navigator initialRouteName='Zone'
                        screenOptions={{swipeEnabled: true}}
                        tabBar={(props) => <MyTabBar {...props} />}>
             <Stack.Screen name="Zone" options={{title: 'Smart Home App'}} component={ZoneTabs}/>

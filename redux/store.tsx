@@ -9,6 +9,11 @@ export const store = configureStore({
         home: home,
         counter: counter,
     },
+    middleware: (getDefaultMiddleware) => {
+       return  getDefaultMiddleware({
+            serializableCheck: false
+        })
+    },
 })
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

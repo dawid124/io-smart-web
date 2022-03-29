@@ -9,6 +9,7 @@ import {useAppDispatch, useAppSelector} from "../redux/hooks";
 import {pushActiveLightScene, updateScene} from "../redux/home/homeSlice";
 import {CURRENT_SCENE_VALUE} from "./SceneScreen";
 import {BlindComponent} from "../components/blind/BlindComponent";
+import {pushScene} from "../redux/zone/zoneSlice";
 
 export interface IZoneComponentProps {
     // zone: Zone;
@@ -48,14 +49,19 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
     const zoneId = route.name;
     const zones = useAppSelector((state) => state.home.zones)
 
+    const zonesState = useAppSelector((state) => state.zone.zones)
+
+    debugger;
+
     // @ts-ignore
     const zone: Zone = zones.find(z => z.id === zoneId);
     if (!zone) navigation.navigate("NotFound")
 
-    const sceneId = zone?.activeScene?.id;
+    const sceneId = zonesState[zoneId].activeScene;
     const dispatch = useAppDispatch();
 
     const handleSceneChange = (event: any, v: string) => {
+        dispatch(pushScene({zoneId, sceneId: v}))
         dispatch(updateScene({zoneId, sceneId: v}));
         dispatch(pushActiveLightScene(zoneId))
     }

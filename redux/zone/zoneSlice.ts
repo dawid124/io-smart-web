@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {homeSlice, pushLightActions} from "../home/homeSlice";
+import {homeSlice, pushActiveLightScene, pushLightActions} from "../home/homeSlice";
 import {IChangeScene} from "../../model/State";
 import {DefaultChangeParam, IoActionType} from "../../model/Action";
 import {API, get, post} from "../../constants/Api";
@@ -14,10 +14,12 @@ interface ZoneMapType {
 }
 
 export interface ZoneState {
+    loaded: boolean;
     zones: ZoneMapType;
 }
 
 const initialState: ZoneState = {
+    loaded: false,
     zones: {}
 }
 
@@ -39,10 +41,17 @@ export const zoneSlice = createSlice({
     }, extraReducers(builder) {
         builder
             .addCase(fetchZonesState.fulfilled, (state, action) => {
-                debugger
+               const resp = action.payload;
+               state.zones = resp.zones;
+               state.loaded = true;
             })
             .addCase(pushScene.fulfilled, (state, action) => {
+                const resp = action.payload;
                 debugger
+                const zone = state.zones[resp.zoneId];
+                if (zone) {
+                    zone.activeScene = resp.sceneId;
+                }
             })
     }
 })
@@ -53,7 +62,7 @@ export const fetchZonesState = createAsyncThunk('action/fetchZonesState',
         const {baseUrl, apiPath, zones} = API;
         const URL = `${baseUrl}/${apiPath}/${zones}`;
         const response = await fetch(URL, get())
-        return response.body;
+        return response.json();
     })
 
 export const pushScene = createAsyncThunk('action/pushScene',
@@ -62,7 +71,7 @@ export const pushScene = createAsyncThunk('action/pushScene',
         const {baseUrl, apiPath, zone} = API;
         const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}`;
         const response = await fetch(URL, post({}))
-        return response.body;
+        return response.json();
     })
 
 export const {
