@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import counter from './counter/counterSlice';
 import home from './home/homeSlice';
-import action from './action/actionSlice';
+import zone from './zone/zoneSlice';
 
 export const store = configureStore({
     reducer: {
-        action: action,
+        zone: zone,
         home: home,
         counter: counter,
     },

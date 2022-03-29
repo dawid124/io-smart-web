@@ -12,6 +12,9 @@ export const API = {
 
   ioActions: 'actions',
 
+  zone: 'zone',
+  zones: 'zones',
+
   ioBlinds: 'blinds',
 
   version: 'v1',

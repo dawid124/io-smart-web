@@ -7,17 +7,30 @@ import {Provider} from "react-redux";
 import { store } from './redux/store';
 import Button from "@mui/material/Button";
 import {SwipeableDrawer} from "@mui/material";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {QuickLeftMenu} from "./components/menu/QuickLeftMenu";
 import {QuickBottomMenu} from "./components/menu/QuickBottomMenu";
+import {useAppDispatch} from "./redux/hooks";
+import {fetchZonesState} from "./redux/zone/zoneSlice";
+
+const ReduxInitializer = () => {
+    const dispatch = useAppDispatch();
+    useEffect( () => {
+        debugger
+        dispatch(fetchZonesState());
+    }, []);
+
+    return <></>
+}
 
 export default function App() {
     const isLoadingComplete = useCachedResources();
     const colorScheme = useColorScheme();
 
-
     const [leftMenu, setLeftMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
+
+
 
     const toggleDrawer = (open: boolean, direction: string) => (event: any) => {
         if (
@@ -37,6 +50,7 @@ export default function App() {
     } else {
         return (
             <Provider store={store}>
+                <ReduxInitializer/>
                 <SwipeableDrawer
                     anchor="right"
                     open={leftMenu}
