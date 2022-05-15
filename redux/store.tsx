@@ -1,12 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import counter from './counter/counterSlice';
 import home from './home/homeSlice';
-import zone from './zone/zoneSlice';
+import zone from './zone/stateSlice';
+import structure from './structure/structureSlice';
 
 export const store = configureStore({
     reducer: {
         zone: zone,
         home: home,
+        structure: structure,
         counter: counter,
     },
     middleware: (getDefaultMiddleware) => {

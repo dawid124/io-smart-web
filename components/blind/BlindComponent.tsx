@@ -1,12 +1,12 @@
-import {Blind, EIoBlindAction, IoBlindAction} from "../../model/Blind";
+import {Blind, EIoBlindAction, IoBlindAction, IoBlindType} from "../../model/Blind";
 import {Box, ButtonGroup, Checkbox} from "@mui/material";
 import {TouchableOpacity, TouchableWithoutFeedback} from "react-native";
 import Button from "@mui/material/Button";
 import * as React from "react";
-import {pushBlindActions, updateBlindChecked} from "../../redux/home/homeSlice";
 import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
 import {SeparatorLine} from "../UI";
+import {pushBlindActions, updateBlindChecked} from "../../redux/structure/structureSlice";
 
 
 interface IBlindComponent {
@@ -41,9 +41,12 @@ export const BlindComponent = ({blindStates, zoneId}: IBlindComponent) => {
     const handleBlindFullAction= (actionType: EIoBlindAction, percent: number) => {
         const actions: IoActionType[] = [];
 
-        blindStates.filter(b => b.checked).forEach(b => actions.push({...b, action: actionType, percent}));
+        blindStates.filter(b => b.checked)
+            .forEach(b => actions.push({...b, ioType: IoBlindType.BLIND, action: actionType, percent}));
 
-        dispatch(pushBlindActions(actions));
+        dispatch(pushBlindActions({
+            actions, zoneId, sceneId: ''
+        }));
     }
 
     return (

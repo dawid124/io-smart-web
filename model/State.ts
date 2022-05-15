@@ -1,24 +1,26 @@
 import {GroupLightState, LightState} from "./Light";
 import {Blind} from "./Blind";
 
+// todo to remove
+
 export interface ModelDetails {
     id: string,
     name: string
 }
 
-export interface Scene extends ModelDetails {
+export interface SceneState extends ModelDetails {
     lights: LightState[],
     groups?: GroupLightState[]
 }
 
-export interface Zone extends ModelDetails {
-    scenes: Scene[],
-    activeScene: Scene;
+export interface ZoneState extends ModelDetails {
+    scenes: SceneState[],
+    activeScene: SceneState;
     blinds?: Blind[],
 }
 
 export interface HomeState {
-    zones: Zone[];
+    zones: ZoneState[];
     lights: LightState[]
 }
 

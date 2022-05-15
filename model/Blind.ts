@@ -3,7 +3,6 @@ import {LightColor} from "./Light";
 
 export interface Blind {
     ioId: string;
-    ioType: IoBlindType;
     checked: boolean;
 }
 

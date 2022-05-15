@@ -1,0 +1,60 @@
+import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {API, get, post} from "../../constants/Api";
+import {HomeStructure} from "./HomeStructure";
+import {BlindCheckedUpdate} from "../../model/Blind";
+import {ActionRequest} from "../../model/Action";
+
+const initialState: HomeStructure = {
+    zones: {},
+    loaded: false
+}
+
+export const structureSlice = createSlice({
+    name: 'structure',
+    initialState,
+    reducers: {
+        updateBlindChecked: (state, a: PayloadAction<BlindCheckedUpdate>) => {
+            const {zoneId, ioId, checked} = a.payload;
+            const zone = state.zones[zoneId];
+            if (!zone) {
+                return;
+            }
+            const existingBlind = zone.blinds?.find(b => b.ioId === ioId);
+            if (existingBlind) existingBlind.checked = checked;
+        }
+    }, extraReducers(builder) {
+        builder
+            .addCase(fetchStructure.fulfilled, (state, action) => {
+                const resp = action.payload;
+                state.zones = resp.zones;
+                Object.keys(state.zones).forEach(z => {
+                    const blinds = state.zones[z].blinds;
+                    if (blinds) blinds.forEach(b => b.checked = true);
+                });
+                state.loaded = true;
+            })
+    }
+});
+
+export const fetchStructure = createAsyncThunk('action/fetchStructure',
+    async () => {
+
+        const {baseUrl, apiPath, structure} = API;
+        const URL = `${baseUrl}/${apiPath}/${structure}`;
+        const response = await fetch(URL, get())
+        return response.json();
+    });
+export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
+    async (actionRequest: ActionRequest | undefined) => {
+
+        const {baseUrl, apiPath, blinds} = API;
+        const URL = `${baseUrl}/${apiPath}/${blinds}`;
+        const response = await fetch(URL, post(actionRequest))
+        return response.body;
+    })
+
+export const {
+    updateBlindChecked
+} = structureSlice.actions;
+
+export default structureSlice.reducer

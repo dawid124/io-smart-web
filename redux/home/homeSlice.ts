@@ -1,6 +1,6 @@
-import {GroupLightState, LightState} from "../../model/Light";
+import {LightState} from "../../model/Light";
 import {
-    DefaultChangeParam, EIoActionType,
+     EIoActionType,
     IoAction,
     IoActionType,
     ZoneActionsUpdate,
@@ -14,7 +14,7 @@ import {BrightnessUpdate, EIoLightAction, IoLightActionType} from "../../model/L
 import {BlindCheckedUpdate} from "../../model/Blind";
 
 
-function updateActionState(existingState: LightState | GroupLightState, action: IoActionType) {
+function updateActionState(existingState: LightState, action: IoActionType) {
     // @ts-ignore
     const {brightness, color, animationId, speed, time, stepTime} = action;
 
@@ -94,23 +94,14 @@ export const homeSlice = createSlice({
             if (existingGroup) {
                 existingGroup.brightness = brightness;
 
-                existingGroup.lightIds.forEach(lightId => {
-                    const existingState = zone.activeScene.lights.find(l => l.ioId === lightId);
-                    if (existingState) {
-                        existingState.brightness = brightness;
-                    }
-                })
+                // existingGroup.lightIds.forEach(lightId => {
+                //     const existingState = zone.activeScene.lights.find(l => l.ioId === lightId);
+                //     if (existingState) {
+                //         existingState.brightness = brightness;
+                //     }
+                // })
             }
         },
-        updateBlindChecked: (state, a: PayloadAction<BlindCheckedUpdate>) => {
-            const {zoneId, ioId, checked} = a.payload;
-            const zone = state.zones.find(z => z.id === zoneId);
-            if (!zone) {
-                return;
-            }
-            const existingBlind = zone.blinds?.find(b => b.ioId === ioId);
-            if (existingBlind) existingBlind.checked = checked;
-        }
     }, extraReducers(builder) {
         builder
             .addCase(pushLightActions.pending, (state, action) => {})
@@ -126,7 +117,7 @@ export const pushLightActions = createAsyncThunk('action/pushLightActions',
     const {baseUrl, apiPath, ioActions} = API;
     const URL = `${baseUrl}/${apiPath}/${ioActions}`;
     const req = {
-        actions: actions?.map(a => { return {...a, ...DefaultChangeParam}})
+        actions: actions?.map(a => { return {...a}})
     };
     const response = await fetch(URL, post(req))
     return response.body;
@@ -148,29 +139,18 @@ export const pushActiveLightScene = createAsyncThunk('action/pushActiveLightScen
     const req = {
         zoneId,
         sceneId: zone.activeScene.id,
-        actions: zone.activeScene.lights.map(l => { return { ...l, ...DefaultChangeParam, action: EIoLightAction.CHANGE }})
+        actions: zone.activeScene.lights.map(l => { return { ...l, action: EIoLightAction.CHANGE }})
     };
 
     const response = await fetch(URL, post(req));
     return response.body;
 })
 
-export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
-    async (actions: IoActionType[] | undefined) => {
 
-    const {baseUrl, apiPath, ioActions} = API;
-    const URL = `${baseUrl}/${apiPath}/${ioActions}`;
-    const req = {
-        actions: actions
-    };
-    const response = await fetch(URL, post(req))
-    return response.body;
-})
 
 export const {
     updateScene,
     updateState,
-    updateBlindChecked,
     updateStates,
     updateBrightness,
     updateGroupBrightness

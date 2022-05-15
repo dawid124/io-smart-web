@@ -14,8 +14,9 @@ export const API = {
 
   zone: 'zone',
   zones: 'zones',
+  structure: 'structure',
 
-  ioBlinds: 'blinds',
+  blinds: 'blinds',
 
   version: 'v1',
 

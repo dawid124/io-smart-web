@@ -1,38 +1,29 @@
 import * as React from 'react';
-import {ColorSchemeName, StyleSheet, TouchableOpacity, ScrollView, View, Text, Button} from 'react-native';
+import {Button, ScrollView, Text, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
 import {useAppSelector} from "../redux/hooks";
-import {IChangeScene, Scene} from "../model/State";
 import {Box} from "@mui/material";
 import {LightGroup} from "../components/light/LightGroup";
+import {Scene} from "../redux/structure/HomeStructure";
 
 
 export const CURRENT_SCENE_VALUE = 'current';
 
 export const SceneScreen = ({route, navigation}: any) => {
 
-    const zones = useAppSelector((state) => state.home.zones)
-    const { zoneId, sceneId } = route.params;
+    const stateZones = useAppSelector((state) => state.zone.zones);
+    const structureZones = useAppSelector((state) => state.structure.zones);
+    const { zoneId } = route.params;
     const redirectToHome = () => navigation.navigate('Root')
 
-    const zone = zones.find(z => z.id === zoneId);
-    if (!zone) {
+    const zoneState = stateZones[zoneId];
+    if (!zoneState) {
         redirectToHome();
         return <></>;
     }
 
-    const currentScene = sceneId === CURRENT_SCENE_VALUE
-    let scene: Scene
-    if (currentScene) {
-        scene = zone.activeScene;
-    } else {
-        // @ts-ignore
-        scene = zone.scenes.find(s => s.id === sceneId);
-        if (!scene) {
-            redirectToHome();
-            return <></>;
-        }
-    }
+    const sceneId = zoneState.activeScene;
+    const scene: Scene = structureZones[zoneId].scenes[sceneId];
 
     const handleBack = () => {
         if (navigation.canGoBack()) {
@@ -52,7 +43,10 @@ export const SceneScreen = ({route, navigation}: any) => {
                     </Text>
 
                     <Box sx={{p: 3}}>
-                        <LightGroup zoneId={zoneId} scene={scene} initialState={scene.lights}/>
+                        <LightGroup zoneId={zoneId}
+                                    sceneId={sceneId}
+                                    isGroup={false}
+                                    initialState={zoneState.deviceState}/>
                     </Box>
                 </View>
             </ScrollView>

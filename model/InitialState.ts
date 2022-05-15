@@ -68,7 +68,7 @@ export const initialState: HomeState = {
                             r: 0, g: 0, b: 0, w: 255
                         }
                     }, {
-                        ioId: 'neo-test',
+                        ioId: 'neo-celling',
                         ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 0,
@@ -96,7 +96,7 @@ export const initialState: HomeState = {
                     },{
                         ioId: 'floor1-standard-neo-group',
                         name: 'Led',
-                        lightIds: ['neo-kitchen', 'neo-test'],
+                        lightIds: ['neo-kitchen', 'neo-celling'],
                         ioType: IoLightType.NEO,
                         brightness: 0,
                         animationId: 0,
@@ -140,7 +140,7 @@ export const initialState: HomeState = {
                             r: 0, g: 0, b: 0, w: 255
                         }
                     }, {
-                        ioId: 'neo-test',
+                        ioId: 'neo-celling',
                         ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 0,
@@ -168,7 +168,7 @@ export const initialState: HomeState = {
                     },{
                         ioId: 'floor1-standard-neo-group',
                         name: 'Led',
-                        lightIds: ['neo-kitchen', 'neo-test'],
+                        lightIds: ['neo-kitchen', 'neo-celling'],
                         ioType: IoLightType.NEO,
                         brightness: 0,
                         animationId: 0,
@@ -212,7 +212,7 @@ export const initialState: HomeState = {
                             r: 0, g: 0, b: 0, w: 255
                         }
                     }, {
-                        ioId: 'neo-test',
+                        ioId: 'neo-celling',
                         ioType: IoLightType.NEO,
                         name: 'Test',
                         brightness: 50,
@@ -350,7 +350,7 @@ export const initialState: HomeState = {
             r: 0, g: 0, b: 0, w: 255
         }
     }, {
-        ioId: 'neo-test',
+        ioId: 'neo-celling',
         ioType: IoLightType.NEO,
         name: 'Test',
         brightness: 0,

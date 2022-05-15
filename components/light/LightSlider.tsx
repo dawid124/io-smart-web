@@ -1,19 +1,15 @@
-import {GroupLightState, LightState} from "../../model/Light";
+import {LightState} from "../../model/Light";
 import styled from "styled-components";
 import {Image, StyleSheet, TouchableOpacity} from "react-native";
-import Slider from '@mui/material/Slider';
 import React, {useRef, useState} from 'react';
 import {ColorModal} from "./ColorModal";
 import {useAppDispatch} from "../../redux/hooks";
-import {
-    pushLightActions,
-    updateBrightness,
-    updateGroupBrightness, updateState, updateStates
-} from '../../redux/home/homeSlice'
-import {EIoActionType, IoActionType} from "../../model/Action";
-import {Scene} from "../../model/State";
+import {IoActionType} from "../../model/Action";
 import {UiSlider} from "../ui/BaseUi";
-import {EIoLightAction, IoLedAction, IoNeoAction} from "../../model/LightAction";
+import {EIoLightAction} from "../../model/LightAction";
+import {Scene} from "../../redux/structure/HomeStructure";
+import {pushLightActions} from "../../redux/zone/stateSlice";
+import { updateState, updateBrightness } from "../../redux/zone/stateSlice";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -21,8 +17,9 @@ export enum ELightType {
 
 interface ILightSlider {
     zoneId: string,
-    scene: Scene,
-    initialState: LightState | GroupLightState,
+    sceneId: string,
+    initialState: LightState,
+    isGroup: boolean,
 }
 
 const SliderContainer = styled.div`
@@ -50,8 +47,7 @@ const styles = StyleSheet.create({
     },
 });
 
-export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
-    const isGroup = (initialState as GroupLightState).lightIds;
+export const LightSlider = ({initialState, sceneId, zoneId, isGroup}: ILightSlider) => {
     const [modalVisible, setModalVisible] = useState(false);
     const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
@@ -63,80 +59,38 @@ export const LightSlider = ({initialState, scene, zoneId}: ILightSlider) => {
             fn();
             pushActionTimeOut.current = undefined;
         },500)
-    }
-
-    const sendOnlyBrightnessStandard = (brightness: number) => {
-        dispatch(updateBrightness({zoneId, ioId: initialState.ioId, brightness}))
-
-        delaySend(() => {
-            dispatch(pushLightActions([{...initialState, brightness: brightness, action: EIoLightAction.CHANGE}]))
-        })
-    }
-
-    const sendOnlyBrightnessGroup = (brightness: number) => {
-
-        const action: IoActionType = {
-            ...initialState, brightness, action: EIoLightAction.CHANGE
-        }
-
-        const actions: IoActionType[] = [];
-        (initialState as GroupLightState).lightIds.forEach(id => {
-            const baseLight = scene.lights.find(bl => bl.ioId === id);
-            if (baseLight) {
-                actions.push({...baseLight, brightness, action: EIoLightAction.CHANGE})
-            }
-        })
-
-        dispatch(updateStates({zoneId, actions, groupAction: action}))
-        delaySend(() => dispatch(pushLightActions(actions)))
-    }
+    };
 
     const sendOnlyBrightness = (brightness: number) => {
-        if (isGroup) {
-            sendOnlyBrightnessGroup(brightness);
-        } else {
-            sendOnlyBrightnessStandard(brightness);
-        }
-    }
+        dispatch(updateBrightness({zoneId, ioId: initialState.ioId, brightness}));
+
+        delaySend(() => {
+            const actionRequest = {
+                zoneId,
+                sceneId,
+                actions: [{
+                    ...initialState,
+                    brightness: brightness,
+                    action: EIoLightAction.CHANGE,
+                    group: isGroup
+                }]
+            };
+            dispatch(pushLightActions(actionRequest))
+        })
+    };
 
     const send = (state: LightState) => {
-        if (isGroup) {
-            sendGroup((state as GroupLightState));
-        } else {
-            sendStandard(state);
-        }
-    }
-
-    const sendStandard = (state: LightState) => {
-        console.log("sendStandard");
         const action: IoActionType = {
-            ...state, action: EIoLightAction.CHANGE
-        }
+            ...state, action: EIoLightAction.CHANGE, group: isGroup
+        };
 
         dispatch(updateState({zoneId, action}))
 
-        delaySend(() => dispatch(pushLightActions([action])))
-    }
-
-    const sendGroup = (state: GroupLightState) => {
-        const action: IoActionType = {
-            ...state, action: EIoLightAction.CHANGE
-        }
-
-        const actions: IoActionType[] = [];
-        state.lightIds.forEach(id => {
-            const baseLight = scene.lights.find(bl => bl.ioId === id);
-            if (baseLight) {
-                actions.push({...state, ioType: baseLight.ioType, ioId: id, action: EIoLightAction.CHANGE})
-            }
+        delaySend(() => {
+            const actionRequest = { zoneId, sceneId, actions: [action] };
+            dispatch(pushLightActions(actionRequest));
         })
-
-        dispatch(updateStates({zoneId, actions, groupAction: action}))
-
-        delaySend(() => dispatch(pushLightActions(actions)))
-    }
-
-    console.log('rerender');
+    };
 
     return (
 

@@ -107,15 +107,15 @@ function RootNavigator() {
 
 const ZoneTabs = ({navigation, route}: any) => {
     const zonesState = useAppSelector((state) => state.zone)
-    const zones = useAppSelector((state) => state.home.zones)
+    const structure = useAppSelector((state) => state.structure)
 
-    if (!zonesState.loaded) {
+    if (!zonesState.loaded || !structure.loaded) {
         return <></>
     }
     return (
         <Tab.Navigator>
-            {zones.map(z => (
-                <Tab.Screen name={z.id} key={z.id} options={{tabBarLabel: z.name}}
+            {Object.keys(structure.zones).map((id) => (
+                <Tab.Screen name={id} key={id} options={{tabBarLabel: structure.zones[id].name}}
                             component={ ZoneScreen } />
             ))}
         </Tab.Navigator>

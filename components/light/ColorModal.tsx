@@ -12,6 +12,8 @@ import * as React from "react";
 import {BaseUiStyles} from "../ui/BaseUi";
 import {IoLightType} from "../../model/LightAction";
 
+import {AlphaPicker, HuePicker, MaterialPicker, SliderPicker, TwitterPicker} from 'react-color';
+
 interface IColorModalProps {
     visible: boolean;
     initialState: LightState,
@@ -29,6 +31,13 @@ const StyledSelect = styled(Select)`
 
 export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModalProps) => {
 
+    const COLORS = ['#000000', '#FFFFFF', '#fff1e0', '#ffd6aa', '#ffc58f',
+        '#ffb74c', '#FF9329', '#FF6900',
+        '#c9e2ff', '#409cff', '#d4ebff',
+        '#ff4cb7', '#a700ff', '#FF00FF', '#8B4513',
+        '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#808000', '#ADFF2FS',
+
+    ];
     return (
         <Modal
             animationType="slide"
@@ -51,18 +60,42 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
                             thumbSize={30}
                             sliderSize={20}
                             noSnap={true}
-                            row={false}
+                            row={true}
                             swatchesLast={true}
-                            swatches={true}
+                            swatches={false}
                             discrete={false}
                         />
                         <SeparatorLine/>
-                        <Text>White</Text>
+                        <HuePicker color={RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b)}
+                                   onChangeComplete={(value) => {
+                                       apply({...initialState, color: {...initialState.color, ...value.rgb}})
+                                   }}/>
+
+                        <SeparatorLine/>
+                        <TwitterPicker color={RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b)}
+                                       colors={COLORS}
+                                       triangle='hide'
+                                       onChangeComplete={(value) => {
+                                           apply({...initialState, color: {...initialState.color, ...value.rgb}})
+                                       }}/>
+
+                        <SeparatorLine/>
+                        <Text>CW</Text>
                         <input type="range" name="volume"
                                value={initialState.color.w}
                                style={{width: '100%'}}
                                onChange={(e) => {
                                    apply({...initialState, color: {...initialState.color, w: Number(e.target.value)} })
+                               }}
+                               step={5}
+                               min="0" max="255"/>
+                        <SeparatorLine/>
+                        <Text>WW</Text>
+                        <input type="range" name="volume"
+                               value={initialState.color.ww}
+                               style={{width: '100%'}}
+                               onChange={(e) => {
+                                   apply({...initialState, color: {...initialState.color, ww: Number(e.target.value)} })
                                }}
                                step={5}
                                min="0" max="255"/>
@@ -100,11 +133,14 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
                             </View>
                         }
 
-
-                        {/*<AlphaPicker />*/}
-                        {/*<HuePicker     />*/}
-                        {/*<MaterialPicker      />*/}
-                        {/*<SliderPicker         />*/}
+                        <MaterialPicker color={ RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b) }
+                                        onChangeComplete={ (value) => {
+                                            apply({...initialState, color: {...initialState.color, ...value.rgb} })
+                                        }}/>
+                        <SliderPicker color={ RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b) }
+                                      onChangeComplete={ (value) => {
+                                          apply({...initialState, color: {...initialState.color, ...value.rgb} })
+                                      }}/>
 
                         <View style={styles.bts}>
                             <Pressable

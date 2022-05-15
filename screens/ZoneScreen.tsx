@@ -1,4 +1,3 @@
-import {Zone} from "../model/State";
 import * as React from 'react';
 import {SafeAreaView, ScrollView, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
@@ -6,10 +5,9 @@ import {MiddleText, SeparatorLine} from "../components/UI";
 import {Box, Tab, Tabs} from "@mui/material";
 import {LightGroup} from "../components/light/LightGroup";
 import {useAppDispatch, useAppSelector} from "../redux/hooks";
-import {pushActiveLightScene, updateScene} from "../redux/home/homeSlice";
-import {CURRENT_SCENE_VALUE} from "./SceneScreen";
+import {pushScene} from "../redux/zone/stateSlice";
+import {Scene, Zone} from "../redux/structure/HomeStructure";
 import {BlindComponent} from "../components/blind/BlindComponent";
-import {pushScene} from "../redux/zone/zoneSlice";
 
 export interface IZoneComponentProps {
     // zone: Zone;
@@ -47,28 +45,29 @@ function ScenePanel(props: ITabProps) {
 export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
 
     const zoneId = route.name;
-    const zones = useAppSelector((state) => state.home.zones)
+    // const zones = useAppSelector((state) => state.home.zones)
 
     const zonesState = useAppSelector((state) => state.zone.zones)
-
-    debugger;
+    const zonesStructure = useAppSelector((state) => state.structure.zones)
 
     // @ts-ignore
-    const zone: Zone = zones.find(z => z.id === zoneId);
+    const zone: Zone = zonesStructure[zoneId];
     if (!zone) navigation.navigate("NotFound")
 
     const sceneId = zonesState[zoneId].activeScene;
+    const zoneState =  zonesState[zoneId];
+    const activeScene: Scene = zone.scenes[sceneId];
     const dispatch = useAppDispatch();
 
     const handleSceneChange = (event: any, v: string) => {
         dispatch(pushScene({zoneId, sceneId: v}))
-        dispatch(updateScene({zoneId, sceneId: v}));
-        dispatch(pushActiveLightScene(zoneId))
+        // dispatch(updateScene({zoneId, sceneId: v}));
+        // dispatch(pushActiveLightScene(zoneId))
     }
 
     const handleTabClick = (id: string) => {
         if (sceneId === id) {
-            navigation.navigate('Scene', {zoneId, sceneId: CURRENT_SCENE_VALUE})
+            navigation.navigate('Scene', {zoneId})
         }
     }
 
@@ -80,21 +79,23 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
                     <SeparatorLine/>
                     <Box sx={{borderBottom: 1, borderColor: 'divider'}}>
                         <Tabs value={sceneId} onChange={handleSceneChange} aria-label="basic tabs example">
-                            {zone.scenes.map(scene => (
-                                <Tab label={scene.name}
-                                     id={`scene-tab-${scene.id}`}
-                                     aria-controls={`scene-tabpanel-${scene.id}`}
-                                     onClick={() => handleTabClick(scene.id)}
-                                     key={scene.id}
-                                     value={scene.id}
+                            {Object.keys(zone.scenes).map(id => (
+                                <Tab label={zone.scenes[id].name}
+                                     id={`scene-tab-${id}`}
+                                     aria-controls={`scene-tabpanel-${id}`}
+                                     onClick={() => handleTabClick(id)}
+                                     key={id}
+                                     value={id}
                                 />
                             ))}
                         </Tabs>
                     </Box>
-                    {zone.activeScene.groups &&
+                    {activeScene.groups &&
                         <>
                             <Box sx={{p: 1, mt: 2}} width="100%">
-                                <LightGroup initialState={zone.activeScene.groups} scene={zone?.activeScene}
+                                <LightGroup initialState={zoneState.groupState}
+                                            isGroup={true}
+                                            sceneId={sceneId}
                                             zoneId={zoneId}/>
                             </Box>
                             <SeparatorLine/>

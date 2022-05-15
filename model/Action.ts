@@ -8,6 +8,12 @@ export enum EIoState {
     ON = 'ON', OFF = 'OFF', N_A = 'N_A'
 }
 
+export interface ActionRequest {
+    zoneId: string;
+    sceneId: string;
+    actions: IoActionType[];
+}
+
 export type IoType =
     IoLightType |
     IoBlindType;
@@ -35,19 +41,10 @@ export interface ZoneActionsUpdate {
 
 export interface IoAction extends IoInfo {
     action: EIoActionType;
+    group?: boolean;
 }
 
-export interface IoState extends IoInfo {
-    state: EIoState
-    color?: LightColor;
-    animationId?: number;
-    speed?: number;
-    brightness?: number;
-    time?: number;
-    stepTime?: number;
-}
-
-export const DefaultChangeParam = {
-    time: 1400,
-    stepTime: 30,
-}
+// export const DefaultChangeParam = {
+//     time: 1400,
+//     stepTime: 30,
+// }

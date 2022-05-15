@@ -11,11 +11,13 @@ import {useEffect, useState} from "react";
 import {QuickLeftMenu} from "./components/menu/QuickLeftMenu";
 import {QuickBottomMenu} from "./components/menu/QuickBottomMenu";
 import {useAppDispatch} from "./redux/hooks";
-import {fetchZonesState} from "./redux/zone/zoneSlice";
+import {fetchZonesState} from "./redux/zone/stateSlice";
+import {fetchStructure} from "./redux/structure/structureSlice";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
     useEffect( () => {
+        dispatch(fetchStructure());
         dispatch(fetchZonesState());
     }, []);
 
