@@ -16,6 +16,7 @@ import Animated from 'react-native-reanimated';
 import {useAppSelector} from "../redux/hooks";
 import {ZoneScreen} from "../screens/ZoneScreen";
 import {SceneScreen} from "../screens/SceneScreen";
+import {PanelScreen, PanelZoneTabs} from "../screens/PanelScreen";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -97,6 +98,7 @@ function RootNavigator() {
         <Stack.Navigator>
             <Stack.Screen name="Root" component={TabNavigator} options={{headerShown: false}}/>
             <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
+            <Stack.Screen name="Panel" component={PanelZoneTabs} options={{headerShown: false}}/>
             <Stack.Screen name="NotFound" component={NotFoundScreen} options={{title: 'Oops!'}}/>
             <Stack.Group screenOptions={{presentation: 'modal'}}>
                 <Stack.Screen name="Modal" component={ModalScreen}/>

@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
 
 
 export const DarkSeparatorLine = () => {
-    return <View style={styles.separator} lightColor="#aaa" darkColor="rgba(255,255,255,0.3)"/>
+    return <View style={styles.separator} lightColor="#rgb(100,100,100)" darkColor="rgb(100,100,100)"/>
 }
 
 export const SeparatorLine = () => {

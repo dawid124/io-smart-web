@@ -30,6 +30,14 @@ const linking: LinkingOptions<RootStackParamList> = {
       Scene: {
         path: "/zone/:zoneId/:sceneId",
       },
+      Panel: {
+        path: "/panel",
+        screens: {
+          floor1: "floor1",
+          floor2: "floor2",
+          office: "office",
+        },
+      },
       NotFound: '*',
     },
   },

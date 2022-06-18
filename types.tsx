@@ -18,6 +18,7 @@ export type RootStackParamList = {
   Modal: undefined;
   NotFound: undefined;
   Zone: undefined;
+  Panel: undefined;
   Scene: undefined;
 };
 

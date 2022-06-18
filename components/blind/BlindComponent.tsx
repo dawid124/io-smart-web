@@ -5,18 +5,19 @@ import Button from "@mui/material/Button";
 import * as React from "react";
 import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
-import {SeparatorLine} from "../UI";
+import {DarkSeparatorLine, SeparatorLine} from "../UI";
 import {pushBlindActions, updateBlindChecked} from "../../redux/structure/structureSlice";
 
 
 interface IBlindComponent {
     zoneId: string,
+    dark?: boolean;
     blindStates: Blind[],
 }
 
 export const DIM_PERCENT = 20;
 
-export const BlindComponent = ({blindStates, zoneId}: IBlindComponent) => {
+export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => {
     const dispatch = useAppDispatch();
 
     const handleBlindChecked = (blind: Blind, v: boolean) => {
@@ -65,7 +66,7 @@ export const BlindComponent = ({blindStates, zoneId}: IBlindComponent) => {
                     </TouchableOpacity >
                 ))}
             </Box>
-            <SeparatorLine/>
+            {dark ? <DarkSeparatorLine/> : <SeparatorLine/>}
             <Box sx={boxSx}>
                 <ButtonGroup
                     orientation="vertical"
@@ -90,7 +91,7 @@ export const BlindComponent = ({blindStates, zoneId}: IBlindComponent) => {
                     </TouchableOpacity>
                 </ButtonGroup>
             </Box>
-            <SeparatorLine/>
+            {dark ? <DarkSeparatorLine/> : <SeparatorLine/>}
         </>
     )
 }

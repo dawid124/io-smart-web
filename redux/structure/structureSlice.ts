@@ -38,7 +38,6 @@ export const structureSlice = createSlice({
 
 export const fetchStructure = createAsyncThunk('action/fetchStructure',
     async () => {
-
         const {baseUrl, apiPath, structure} = API;
         const URL = `${baseUrl}/${apiPath}/${structure}`;
         const response = await fetch(URL, get())
