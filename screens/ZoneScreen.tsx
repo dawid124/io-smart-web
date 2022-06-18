@@ -91,13 +91,16 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
                         </Tabs>
                     </Box>
                     {activeScene.groups &&
-                        <>
-                            <Box sx={{p: 1, mt: 2}} width="100%">
-                                <LightGroup initialState={zoneState.groupState}
-                                            isGroup={true}
+                    <>
+                        <Box sx={{p: 1, mt: 2}} width="100%">
+                            {Object.keys(zoneState.groupState).map((id) => (
+                                <LightGroup key={id}
+                                            initialState={zoneState.groupState[id]}
                                             sceneId={sceneId}
                                             zoneId={zoneId}/>
-                            </Box>
+                            ))}
+
+                        </Box>
                             <SeparatorLine/>
                         </>
                     }

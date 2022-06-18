@@ -7,9 +7,7 @@ import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
 import {UiSlider} from "../ui/BaseUi";
 import {EIoLightAction} from "../../model/LightAction";
-import {Scene} from "../../redux/structure/HomeStructure";
-import {pushLightActions} from "../../redux/zone/stateSlice";
-import { updateState, updateBrightness } from "../../redux/zone/stateSlice";
+import {pushLightActions, toggleExpandGroup, updateBrightness, updateState} from "../../redux/zone/stateSlice";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -20,24 +18,41 @@ interface ILightSlider {
     sceneId: string,
     initialState: LightState,
     isGroup: boolean,
+    expanded?: boolean,
 }
 
 const SliderContainer = styled.div`
   display: flex;
+  font-family: "Roboto","Helvetica","Arial",sans-serif;
+  flex-direction: column;
   position: relative;
-  //flex-direction: column;
-  //justify-content: center;
   align-items: center;
+  padding-bottom: 5px;
   width: 100%;
 
-  label {
+  .name-box {
+    display: flex;
+    flex-direction: row;
     width: 100%;
-    text-align: center;
-    display: block;
-    position: absolute;
-    top: -5px;
+    margin-bottom: -6px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    .action-box {
+        width: 30%;
+    }
+    .name-label {
+        padding-left: 70px;
+        width: 70%;
+    }
   }
-`
+  .slider-box {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+  }
+`;
 
 const styles = StyleSheet.create({
     tinyLogo: {
@@ -45,9 +60,19 @@ const styles = StyleSheet.create({
         height: 28,
         marginRight: 10,
     },
+    expandedIcon: {
+        width: 12,
+        height: 16,
+        transform: [{ rotate: '180deg' }]
+    },
+    collapsedIcon: {
+        width: 12,
+        height: 16,
+    },
 });
 
-export const LightSlider = ({initialState, sceneId, zoneId, isGroup}: ILightSlider) => {
+
+export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: ILightSlider) => {
     const [modalVisible, setModalVisible] = useState(false);
     const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
@@ -92,29 +117,41 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup}: ILightSlid
         })
     };
 
+    const toggleExpand = (groupId: string) => {
+        dispatch(toggleExpandGroup({zoneId, groupId}))
+    };
+
     return (
 
             <SliderContainer>
-                <TouchableOpacity onPress={() => setModalVisible(true)}>
-                    <Image
-                        style={styles.tinyLogo}
-                        source={require('../../assets/images/color-picker.png')}
-                    />
-                </TouchableOpacity>
-                <div className='color-picker-icon'/>
-                <label>{initialState.name}</label>
-                {/*<Slider*/}
-                {/*    valueLabelDisplay="auto"*/}
-                {/*    min={0}*/}
-                {/*    max={255}*/}
-                {/*    onChange={(e, v: any) => { console.log('change: ' + v); sendOnlyBrightness(v) }}*/}
-                {/*    value={initialState.brightness}*/}
-                {/*    defaultValue={255}*/}
-                {/*/>*/}
-                <UiSlider type="range" name="volume" value={initialState.brightness}
-                       onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}
-                       step={5}
-                       min="0" max="255"/>
+
+                <div className="name-box">
+                    <div className="name-label">
+                        {initialState.name}</div>
+                    <div className="action-box">
+                        {isGroup &&
+                            <TouchableOpacity key={initialState.ioId} onPress={() => toggleExpand(initialState.ioId)}>
+                                <Image
+                                    style={expanded ? styles.expandedIcon: styles.collapsedIcon}
+                                    source={require('../../assets/images/expand.png')}
+                                />
+                            </TouchableOpacity>
+                        }
+                    </div>
+                </div>
+                <div className="slider-box">
+                    <TouchableOpacity onPress={() => setModalVisible(true)}>
+                        <Image
+                            style={styles.tinyLogo}
+                            source={require('../../assets/images/color-picker.png')}
+                        />
+                    </TouchableOpacity>
+                    <UiSlider type="range" name="volume" value={initialState.brightness}
+                              onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}
+                              step={5}
+                              min="0" max="255"/>
+                </div>
+
 
                 <ColorModal hideModal={() => setModalVisible(false)}
                             initialState={initialState}

@@ -4,8 +4,7 @@ import useCachedResources from './hooks/useCachedResources';
 import useColorScheme from './hooks/useColorScheme';
 import Navigation from './navigation';
 import {Provider} from "react-redux";
-import { store } from './redux/store';
-import Button from "@mui/material/Button";
+import {store} from './redux/store';
 import {SwipeableDrawer} from "@mui/material";
 import {useEffect, useState} from "react";
 import {QuickLeftMenu} from "./components/menu/QuickLeftMenu";
@@ -16,7 +15,7 @@ import {fetchStructure} from "./redux/structure/structureSlice";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
-    useEffect( () => {
+    useEffect(() => {
         dispatch(fetchStructure());
         dispatch(fetchZonesState());
     }, []);
@@ -30,7 +29,6 @@ export default function App() {
 
     const [leftMenu, setLeftMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
-
 
 
     const toggleDrawer = (open: boolean, direction: string) => (event: any) => {
@@ -73,6 +71,7 @@ export default function App() {
                     <StatusBar/>
                 </SafeAreaProvider>
             </Provider>
+
         );
     }
 }

@@ -1,18 +1,27 @@
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {IChangeScene} from "../../model/State";
 import {ActionRequest, IoActionType, ZoneActionUpdate} from "../../model/Action";
 import {API, get, post} from "../../constants/Api";
-import {HomeState, SceneStateResponse, ZoneState} from "./StateStructure";
+import {HomeState, SceneStateResponse} from "./StateStructure";
 import {BrightnessUpdate} from "../../model/LightAction";
 import {LightState} from "../../model/Light";
-import {BlindCheckedUpdate} from "../../model/Blind";
+import {GroupState} from "../structure/HomeStructure";
 
 
+export interface IChangeScene {
+    zoneId: string;
+    sceneId: string;
+}
+
+export interface IExpandGroupChange {
+    zoneId: string;
+    groupId: string;
+}
 
 const initialState: HomeState = {
     loaded: false,
-    zones: {}
-}
+    zones: {},
+    expandedGroups: {},
+};
 
 function updateActionState(existingState: LightState, action: IoActionType) {
     // @ts-ignore
@@ -26,6 +35,20 @@ function updateActionState(existingState: LightState, action: IoActionType) {
     existingState.stepTime = stepTime;
 }
 
+const findStateById = (parent: GroupState, ioId: string): GroupState | undefined => {
+    if (parent.state.ioId === ioId) {
+        return parent;
+    }
+
+    if (!parent.children) return undefined;
+
+    for (let child of parent.children) {
+        const foundState: GroupState | undefined = findStateById(child, ioId);
+        if (foundState != null) {
+            return foundState;
+        }
+    }
+};
 
 export const stateSlice = createSlice({
     name: 'zoneStates',
@@ -39,25 +62,36 @@ export const stateSlice = createSlice({
                 zone.activeScene = sceneId;
             }
         },
+        toggleExpandGroup(state,  action: PayloadAction<IExpandGroupChange>) {
+            const {zoneId, groupId} = action.payload;
+            state.expandedGroups[groupId] = !state.expandedGroups[groupId];
+        },
         updateBrightness: (state, a: PayloadAction<BrightnessUpdate>) => {
             const {zoneId, ioId, brightness} = a.payload;
             const zone = state.zones[zoneId];
 
-            let existingState = zone.deviceState[ioId];
-            if (!existingState) existingState = zone.groupState[ioId];
-
-            if (existingState) existingState.brightness = brightness;
+            Object.keys(zone.groupState).forEach(id => {
+                debugger;
+                const group = zone.groupState[id];
+                let existingState = findStateById(group, ioId);
+                if (existingState) {
+                    existingState.state.brightness = brightness;
+                    return;
+                }
+            })
         },
         updateState: (state, a: PayloadAction<ZoneActionUpdate>) => {
             const {zoneId, action} = a.payload;
             const zone = state.zones[zoneId];
 
-            let existingState = zone.deviceState[action.ioId];
-            if (!existingState) existingState = zone.groupState[action.ioId];
-
-            if (existingState) {
-                updateActionState(existingState, action);
-            }
+            Object.keys(zone.groupState).forEach(id => {
+                const group = zone.groupState[id];
+                let existingState = findStateById(group, action.ioId);
+                if (existingState) {
+                    updateActionState(existingState.state, action);
+                    return;
+                }
+            });
         }
     }, extraReducers(builder) {
         builder
@@ -71,22 +105,19 @@ export const stateSlice = createSlice({
                 const zone = state.zones[resp.zoneId];
                 if (zone) {
                     zone.activeScene = resp.id;
-                    zone.deviceState = resp.deviceState;
                     zone.groupState = resp.groupState;
                 }
             })
             .addCase(pushLightActions.fulfilled, (state, action) => {
                 const resp: SceneStateResponse = action.payload;
                 const zone = state.zones[resp.zoneId];
-                debugger
                 if (zone) {
                     zone.activeScene = resp.id;
-                    zone.deviceState = resp.deviceState;
                     zone.groupState = resp.groupState;
                 }
             })
     }
-})
+});
 
 export const fetchZonesState = createAsyncThunk('action/fetchZonesState',
     async () => {
@@ -120,6 +151,7 @@ export const {
     updateScene,
     updateState,
     updateBrightness,
+    toggleExpandGroup,
 } = stateSlice.actions;
 
 export default stateSlice.reducer

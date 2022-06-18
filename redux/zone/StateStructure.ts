@@ -1,5 +1,4 @@
-import {EIoState, IoInfo, IoType} from "../../model/Action";
-import {LightColor, LightState} from "../../model/Light";
+import {GroupStateMap} from "../structure/HomeStructure";
 
 export interface SceneStateResponse extends ZoneState {
     zoneId: string;
@@ -9,19 +8,18 @@ export interface ZoneMap {
     [key: string]: ZoneState;
 }
 
-export interface LightStateMap {
-    [key: string]: LightState;
-}
-
 export interface HomeState {
     loaded: boolean;
     zones: ZoneMap;
+    expandedGroups: ExpandedGroupsMap;
+}
+
+export interface ExpandedGroupsMap {
+    [key: string]: boolean;
 }
 
 export interface ZoneState {
     id: string;
     activeScene: string;
-
-    deviceState: LightStateMap;
-    groupState: LightStateMap;
+    groupState: GroupStateMap;
 }

@@ -1,5 +1,6 @@
 import {IoType} from "../../model/Action";
 import {Blind} from "../../model/Blind";
+import {LightState} from "../../model/Light";
 
 export interface ZoneMapType {
     [key: string]: Zone;
@@ -28,13 +29,16 @@ export interface Scene {
     name: string;
     order: number;
 
-    groups: LightGroup[];
+    groups: GroupState[];
 }
 
-export interface LightGroup {
-    ioId: string;
-    name: string;
-    deviceIds: string[];
-    type: IoType,
+export interface GroupState {
+    hidden: boolean;
+    state: LightState;
+    children: GroupState[];
+}
+
+export interface GroupStateMap {
+    [key: string]: GroupState;
 }
 

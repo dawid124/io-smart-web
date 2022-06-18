@@ -1,14 +1,14 @@
 import {LightSlider} from "./LightSlider";
 import * as React from "react";
 import styled from "styled-components";
-import {LightStateMap} from "../../redux/zone/StateStructure";
-
+import {GroupState} from "../../redux/structure/HomeStructure";
+import {SeparatorLine} from "../UI";
+import {useAppSelector} from "../../redux/hooks";
 
 interface ILightGroupProps {
     zoneId: string;
     sceneId: string;
-    initialState: LightStateMap;
-    isGroup: boolean;
+    initialState: GroupState;
 }
 
 const LightGroupDiv = styled.div`
@@ -17,15 +17,50 @@ const LightGroupDiv = styled.div`
   width: 100%;
 `;
 
-export const LightGroup = (props: ILightGroupProps) => {
+const NextGroupLevelDiv = styled.div`
+  margin-left: 20px;
+`;
+
+const SubGroupsDiv = styled.div`
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+`;
+
+export const LightGroup = ({zoneId, sceneId, initialState}: ILightGroupProps) => {
+
+    const children = initialState.children;
+    const itemState = initialState.state;
+    const isGroup = children && children.length > 0;
+
+    const expandedGroups = useAppSelector((state) => state.zone.expandedGroups);
+    const expanded = expandedGroups[initialState.state.ioId];
 
     return (
         <LightGroupDiv>
-            {Object.keys(props.initialState).map((ioId) => (
-                    <LightSlider key={ioId} initialState={props.initialState[ioId]}
-                                 isGroup={props.isGroup}
-                                 zoneId={props.zoneId} sceneId={props.sceneId}/>
-            ))}
+            {!initialState.hidden && <>
+                <LightSlider
+                    initialState={itemState}
+                    isGroup={isGroup}
+                    expanded={expanded}
+                    zoneId={zoneId} sceneId={sceneId}/>
+
+                {children &&
+                <>
+                    <SubGroupsDiv>
+
+                    </SubGroupsDiv>
+
+                    {expanded && children.map((child) => (
+                        <NextGroupLevelDiv key={child.state.ioId}>
+                            <LightGroup zoneId={zoneId} sceneId={sceneId} initialState={child}/>
+                        </NextGroupLevelDiv>
+                    ))}
+                    {expanded && <SeparatorLine/>}
+
+                </>}
+            </>}
         </LightGroupDiv>
     );
 }
