@@ -8,6 +8,7 @@ import {useAppDispatch, useAppSelector} from "../redux/hooks";
 import {pushScene} from "../redux/zone/stateSlice";
 import {Scene, Zone} from "../redux/structure/HomeStructure";
 import {BlindComponent} from "../components/blind/BlindComponent";
+import styled from "styled-components";
 
 export interface IZoneComponentProps {
     // zone: Zone;
@@ -41,6 +42,33 @@ function ScenePanel(props: ITabProps) {
     );
 }
 
+export const ScreenContainer = styled.div`
+  height: 100%;
+  background: black;
+  .MuiButton-outlined {
+    border-color: white;
+  }
+
+  .MuiCheckbox-colorPrimary {
+    color: white !important;
+  }
+
+  [data-testid="CheckBoxIcon"] {
+    color: white;
+  }
+
+  .MuiTab-textColorPrimary {
+    color: white;
+  }
+
+  .MuiTabs-indicator {
+    background-color: white;
+  }
+  
+  .MuiButton-outlined {
+    color: white;
+  }
+`;
 
 export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
 
@@ -55,7 +83,7 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
     if (!zone) navigation.navigate("NotFound")
 
     const sceneId = zonesState[zoneId].activeScene;
-    const zoneState =  zonesState[zoneId];
+    const zoneState = zonesState[zoneId];
     const activeScene: Scene = zone.scenes[sceneId];
     const dispatch = useAppDispatch();
 
@@ -72,55 +100,58 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
     }
 
     return (
-        <SafeAreaView style={BaseUiStyles.container}>
-            <ScrollView style={BaseUiStyles.scrollView}>
-                <View style={BaseUiStyles.container}>
-                    <MiddleText title="Sceny"/>
-                    <SeparatorLine/>
-                    <Box sx={{borderBottom: 1, borderColor: 'divider'}}>
-                        <Tabs value={sceneId} onChange={handleSceneChange} aria-label="basic tabs example">
-                            {Object.keys(zone.scenes).map(id => (
-                                <Tab label={zone.scenes[id].name}
-                                     id={`scene-tab-${id}`}
-                                     aria-controls={`scene-tabpanel-${id}`}
-                                     onClick={() => handleTabClick(id)}
-                                     key={id}
-                                     value={id}
-                                />
-                            ))}
-                        </Tabs>
-                    </Box>
-                    {activeScene.groups &&
-                    <>
-                        <Box sx={{p: 1, mt: 2}} width="100%">
-                            {Object.keys(zoneState.groupState).map((id) => (
-                                <LightGroup key={id}
-                                            initialState={zoneState.groupState[id]}
-                                            sceneId={sceneId}
-                                            zoneId={zoneId}/>
-                            ))}
-
+        <ScreenContainer>
+            <SafeAreaView style={BaseUiStyles.container}>
+                <ScrollView style={BaseUiStyles.scrollView}>
+                    <View style={BaseUiStyles.container}>
+                        <MiddleText title="Sceny"/>
+                        <SeparatorLine/>
+                        <Box sx={{borderBottom: 1, borderColor: 'divider'}}>
+                            <Tabs value={sceneId} onChange={handleSceneChange} aria-label="basic tabs example">
+                                {Object.keys(zone.scenes).map(id => (
+                                    <Tab label={zone.scenes[id].name}
+                                         id={`scene-tab-${id}`}
+                                         aria-controls={`scene-tabpanel-${id}`}
+                                         onClick={() => handleTabClick(id)}
+                                         key={id}
+                                         value={id}
+                                    />
+                                ))}
+                            </Tabs>
                         </Box>
-                            <SeparatorLine/>
-                        </>
-                    }
+                        {activeScene.groups &&
+                            <>
+                                <Box sx={{p: 1, mt: 2}} width="100%">
+                                    {Object.keys(zoneState.groupState).map((id) => (
+                                        <LightGroup key={id}
+                                                    initialState={zoneState.groupState[id]}
+                                                    sceneId={sceneId}
+                                                    zoneId={zoneId}/>
+                                    ))}
 
-                    {zone.blinds &&
-                        <View style={BaseUiStyles.container}>
-                            {/*<SeparatorLine/>*/}
-                            <MiddleText title="Rolety"/>
-                            <SeparatorLine/>
-                            <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
-                        </View>
-                    }
+                                </Box>
+                                <SeparatorLine/>
+                            </>
+                        }
 
-                    {/*{zone.scenes.map(scene => (*/}
-                    {/*    <ScenePanel value={sceneId} sceneId={scene.id} key={scene.id}>*/}
-                    {/*        {scene.name}*/}
-                    {/*    </ScenePanel>*/}
-                    {/*))}*/}
-                </View>
-            </ScrollView>
-        </SafeAreaView>
+                        {zone.blinds &&
+                            <View style={BaseUiStyles.container}>
+                                {/*<SeparatorLine/>*/}
+                                <MiddleText title="Rolety"/>
+                                <SeparatorLine/>
+                                <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
+                            </View>
+                        }
+
+                        {/*{zone.scenes.map(scene => (*/}
+                        {/*    <ScenePanel value={sceneId} sceneId={scene.id} key={scene.id}>*/}
+                        {/*        {scene.name}*/}
+                        {/*    </ScenePanel>*/}
+                        {/*))}*/}
+
+                    </View>
+                </ScrollView>
+            </SafeAreaView>
+        </ScreenContainer>
     )
 }

@@ -92,7 +92,6 @@ function MyTabBar({state, descriptors, navigation, position}: any) {
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 
-
 function RootNavigator() {
     return (
         <Stack.Navigator>
@@ -115,22 +114,44 @@ const ZoneTabs = ({navigation, route}: any) => {
         return <></>
     }
     return (
-        <Tab.Navigator>
+        <Tab.Navigator {...{ screenOptions }}>
             {Object.keys(structure.zones).map((id) => (
                 <Tab.Screen name={id} key={id} options={{tabBarLabel: structure.zones[id].name}}
-                            component={ ZoneScreen } />
+                            component={ZoneScreen}/>
             ))}
         </Tab.Navigator>
     );
 };
 
+const screenOptions = {
+    tabBarStyle:{
+        backgroundColor:'#000000',
+    },
+    // tabBarItemStyle:{
+    //     backgroundColor:'#000000',
+    // },
+    tabBarLabelStyle: {
+        color: "white"
+    },
+    navigator: {
+        backgroundColor: 'black',
+        color: 'white !important'
+    }
+};
+
 function TabNavigator() {
     return (
         // <Stack.Screen name="Menu" component={ZoneTabs} />
-        <Tab.Navigator initialRouteName='Zone'
-                       screenOptions={{swipeEnabled: true}}
-                       tabBar={(props) => <MyTabBar {...props} />}>
-            <Stack.Screen name="Zone" options={{title: 'Smart Home App'}} component={ZoneTabs}/>
+        <Tab.Navigator  initialRouteName='Zone' style={screenOptions.navigator}
+                        screenOptions={{swipeEnabled: true}}
+                        tabBar={(props) => <MyTabBar {...props} />}>
+            <Stack.Screen name="Zone" options={{
+                title: 'Smart Home App',
+                headerTintColor: '#fff',
+                headerTitleStyle: {
+                    fontWeight: 'bold',
+                }
+            }} component={ZoneTabs}/>
             {/*<Tab.Screen name="LivingRoom" options={{tabBarLabel: 'Salon'}} component={LivingRoomScreen} />*/}
             {/*<Tab.Screen name="floor1" options={{tabBarLabel: 'Piętro'}} component={Floor1Screen} />*/}
             {/*<Tab.Screen name="office" options={{tabBarLabel: 'Biuro'}} component={OfficeScreen} />*/}

@@ -28,22 +28,26 @@ const SliderContainer = styled.div`
   flex-direction: column;
   position: relative;
   align-items: center;
-  padding-bottom: 5px;
   width: 100%;
 
   .name-box {
     display: flex;
     flex-direction: row;
     width: 100%;
-    margin-bottom: -6px;
     text-align: left;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    margin: 10px 0 5px;
+    //font-weight: 400;
+    color: white;
     .action-box {
-        width: 30%;
+      width: 30%;
+      filter: brightness(0) invert(1);
+      display: flex;
+      justify-content: end;
+      margin-right: 15px;
     }
     .name-label {
-        padding-left: 70px;
+        padding-left: 10px;
         width: 70%;
     }
   }
@@ -128,10 +132,14 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
 
                 <div className="name-box">
                     <div className="name-label">
-                        {initialState.name}</div>
+                        <TouchableOpacity onPress={() => setModalVisible(true)}>
+                            <div>{initialState.name}</div>
+                        </TouchableOpacity>
+                    </div>
                     <div className="action-box">
                         {isGroup &&
                             <TouchableOpacity key={initialState.ioId} onPress={() => toggleExpand(initialState.ioId)}>
+                                <div></div>
                                 <Image
                                     style={expanded ? styles.expandedIcon: styles.collapsedIcon}
                                     source={require('../../assets/images/expand.png')}
@@ -141,14 +149,14 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
                     </div>
                 </div>
                 <div className="slider-box">
-                    <TouchableOpacity onPress={() => setModalVisible(true)}>
-                        <Image
-                            style={styles.tinyLogo}
-                            source={require('../../assets/images/color-picker.png')}
-                        />
-                    </TouchableOpacity>
+                    {/*<TouchableOpacity onPress={() => setModalVisible(true)}>*/}
+                    {/*    <Image*/}
+                    {/*        style={styles.tinyLogo}*/}
+                    {/*        source={require('../../assets/images/color-picker.png')}*/}
+                    {/*    />*/}
+                    {/*</TouchableOpacity>*/}
                     <BrightnessSlider value={initialState.brightness}
-                                      onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}/>
+                                      onChange={(v: number) => { sendOnlyBrightness(v) }}/>
 
                     {/*<UiSlider type="range" name="volume" value={initialState.brightness}*/}
                     {/*          onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}*/}
