@@ -8,6 +8,7 @@ import {IoActionType} from "../../model/Action";
 import {UiSlider} from "../ui/BaseUi";
 import {EIoLightAction} from "../../model/LightAction";
 import {pushLightActions, toggleExpandGroup, updateBrightness, updateState} from "../../redux/zone/stateSlice";
+import {BrightnessSlider} from "./BrightnessSlider";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -146,10 +147,13 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
                             source={require('../../assets/images/color-picker.png')}
                         />
                     </TouchableOpacity>
-                    <UiSlider type="range" name="volume" value={initialState.brightness}
-                              onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}
-                              step={5}
-                              min="0" max="255"/>
+                    <BrightnessSlider value={initialState.brightness}
+                                      onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}/>
+
+                    {/*<UiSlider type="range" name="volume" value={initialState.brightness}*/}
+                    {/*          onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}*/}
+                    {/*          step={5}*/}
+                    {/*          min="0" max="255"/>*/}
                 </div>
 
 
