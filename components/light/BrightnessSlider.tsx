@@ -5,7 +5,7 @@ import {Image} from "react-native";
 import LightOn from '../../assets/images/light-on.svg';
 // @ts-ignore
 import LightOff from '../../assets/images/light-off.svg';
-
+import Colors from '../../constants/Colors';
 export interface IBrightnessSlider {
     value: number;
     onChange: (v: number) => void;
@@ -19,24 +19,23 @@ const BrightnessSliderDiv = styled.div`
     width: 100%;
     outline: 0;
     border: 0;
-    border-radius: 15px;
+    border-radius: 10px;
     width: 100%;
-    max-width: 100%;
-    margin: 4px 0 10px;
+    margin: 0 0 10px;
     transition: box-shadow 0.2s ease-in-out;
     // Chrome
     @media screen and (-webkit-min-device-pixel-ratio: 0) {
       & {
         overflow: hidden;
-        height: 60px;
+        height: 40px;
         -webkit-appearance: none;
         background-color: #333;
       }
 
       &::-webkit-slider-runnable-track {
-        height: 60px;
+        height: 40px;
         -webkit-appearance: none;
-        color: #444;
+        color: ${Colors.dark.lightBackground};
         // margin-top: -1px;
         transition: box-shadow 0.2s ease-in-out;
       }
@@ -44,10 +43,10 @@ const BrightnessSliderDiv = styled.div`
       &::-webkit-slider-thumb {
         width: 0;
         -webkit-appearance: none;
-        height: 60px;
+        height: 40px;
         cursor: ew-resize;
         background: #fff;
-        box-shadow: -360px 0 0 360px #00ffbc, inset 0 0 0 40px #00ffbc;
+        box-shadow: -360px 0 0 360px ${Colors.dark.mainColor}, inset 0 0 0 40px ${Colors.dark.mainColor};
         // box-shadow: -340px 0 0 320px #1597ff, inset 0 0 0 40px #1597ff;
         // background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(255,255,255,1) 100%);
         border-radius: 0;
@@ -70,32 +69,39 @@ const BrightnessSliderDiv = styled.div`
   }
   .value-panel {
     color: #FFFFFF;
-    font-size: 18px;
+    font-size: 16px;
     position: absolute;
-    left: 48%;
-    top: 25px;
-    font-weight: 600;
+    left: 0;
+    top: 12px;
+    width: 100%;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    pointer-events: none;
+    > span {
+      
+    }
   }
   .light-on-btn, .light-off-btn  {
     cursor: pointer;
     position: absolute;
-    top: 10px;
-    width: 48px;
-    height: 48px;
+    top: 8px;
+    width: 25px;
+    height: 30px;
     display: flex;
     justify-content: center;
     align-content: center;
     img {
-      width: 30px;
-      height: 30px;
-      margin-top: 9px;
+      width: 25px;
+      height: 25px;
     }
   }
   .light-on-btn {
-    right: 10px;
+    right: 8px;
   }
   .light-off-btn {
-    left: 10px;
+    left: 8px;
   }
 `;
 
@@ -115,7 +121,7 @@ export const BrightnessSlider = ({value, onChange}: IBrightnessSlider) => {
                    onChange={handleOnChange}
                    step="5" min="0" max="255"/>
             <div className="value-panel">
-                {value}
+                <span>{value}</span>
             </div>
             <div className="light-off-btn" onClick={() => setValue(0)}>
                 <img src={LightOff}/>

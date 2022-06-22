@@ -15,16 +15,6 @@ const linking: LinkingOptions<RootStackParamList> = {
     screens: {
       Root: {
         path: "",
-        screens: {
-          Zone: {
-            path: "/zone",
-            screens: {
-              floor1: "floor1",
-              floor2: "floor2",
-              office: "office",
-            },
-          },
-        },
       },
       Modal: 'modal',
       Scene: {

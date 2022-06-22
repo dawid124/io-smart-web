@@ -7,6 +7,8 @@ import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
 import {DarkSeparatorLine, SeparatorLine} from "../UI";
 import {pushBlindActions, updateBlindChecked} from "../../redux/structure/structureSlice";
+import {MainButton} from "../button/MainButton";
+import styled from "styled-components";
 
 
 interface IBlindComponent {
@@ -16,6 +18,28 @@ interface IBlindComponent {
 }
 
 export const DIM_PERCENT = 20;
+
+const BlindStyled = styled.div`
+  .blinds {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+  .action-group {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 30px;
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      .main-button {
+        margin: 2px;
+        height: 40px;
+        width: 100px;
+      }
+    }
+  }
+`;
 
 export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => {
     const dispatch = useAppDispatch();
@@ -39,7 +63,7 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
         handleBlindFullAction(actionType, 0);
     }
 
-    const handleBlindFullAction= (actionType: EIoBlindAction, percent: number) => {
+    const handleBlindFullAction = (actionType: EIoBlindAction, percent: number) => {
         const actions: IoActionType[] = [];
 
         blindStates.filter(b => b.checked)
@@ -51,48 +75,38 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
     }
 
     return (
-        <>
-            <Box sx={{...boxSx}}>
+        <BlindStyled>
+            <div className="blinds">
                 {blindStates.map(blind => (
-                    <TouchableOpacity key={blind.ioId}
-                                      onLongPress={() => { handleBlindSelectLongClick(blind) }}>
-                        <Checkbox
-                            checked={blind.checked}
-                            onChange={(e) => handleBlindChecked(blind, e.target.checked)}
-                            // @ts-ignore
-                            size="large"
-                            inputProps={{'aria-label': 'controlled'}}
-                        />
-                    </TouchableOpacity >
+                    <MainButton key={blind.ioId}
+                                onPress={() => handleBlindChecked(blind, !blind.checked)}
+                                onLongPress={() => handleBlindSelectLongClick(blind)}
+                                label="V"
+                                checked={blind.checked}/>
                 ))}
-            </Box>
-            {dark ? <DarkSeparatorLine/> : <SeparatorLine/>}
-            <Box sx={boxSx}>
-                <ButtonGroup
-                    orientation="vertical"
-                    aria-label="vertical outlined button group">
-                    <TouchableOpacity onLongPress={() => handleBlindAction(EIoBlindAction.UP) }>
-                        <Button key="up">Up</Button>
-                    </TouchableOpacity>
-                    <TouchableOpacity onLongPress={() => handleBlindAction(EIoBlindAction.DOWN) }>
-                        <Button key="down">Down</Button>
-                    </TouchableOpacity>
-                </ButtonGroup>
-                <ButtonGroup
-                    orientation="vertical"
-                    aria-label="vertical outlined button group">
-                    <TouchableOpacity onPress={() => handleBlindFullAction(EIoBlindAction.DIM_UP, DIM_PERCENT) }
-                                      onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_UP, 100) }>
-                        <Button key="dimUp">Dim Up</Button>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={ () => handleBlindFullAction(EIoBlindAction.DIM_DOWN, DIM_PERCENT) }
-                                      onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_DOWN, 100) }>
-                        <Button key="dimDown">Dim Down</Button>
-                    </TouchableOpacity>
-                </ButtonGroup>
-            </Box>
-            {dark ? <DarkSeparatorLine/> : <SeparatorLine/>}
-        </>
+            </div>
+
+            <div className="action-group">
+                <div className="btn-group">
+                    <MainButton onLongPress={() => handleBlindAction(EIoBlindAction.UP)}
+                                label="Up"
+                                checked={false}/>
+                    <MainButton onLongPress={() => handleBlindAction(EIoBlindAction.DOWN)}
+                                label="Down"
+                                checked={false}/>
+                </div>
+                <div className="btn-group">
+                    <MainButton onPress={() => handleBlindFullAction(EIoBlindAction.DIM_UP, DIM_PERCENT)}
+                                onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_UP, 100)}
+                                label="Dim Up"
+                                checked={false}/>
+                    <MainButton onPress={() => handleBlindFullAction(EIoBlindAction.DIM_DOWN, DIM_PERCENT)}
+                                onLongPress={() => handleBlindFullAction(EIoBlindAction.DIM_DOWN, 100)}
+                                label="Dim Down"
+                                checked={false}/>
+                </div>
+            </div>
+        </BlindStyled>
     )
 }
 

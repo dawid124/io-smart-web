@@ -4,10 +4,7 @@ import styled from "styled-components";
 export const BaseUiStyles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: 'black',
         paddingTop: 20,
-        alignItems: 'center',
-        justifyContent: 'center',
     },
     scrollView: {
         width: '100%',

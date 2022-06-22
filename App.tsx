@@ -1,7 +1,5 @@
-import {StatusBar} from 'expo-status-bar';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import useCachedResources from './hooks/useCachedResources';
-import useColorScheme from './hooks/useColorScheme';
 import Navigation from './navigation';
 import {Provider} from "react-redux";
 import {store} from './redux/store';
@@ -12,6 +10,7 @@ import {QuickBottomMenu} from "./components/menu/QuickBottomMenu";
 import {useAppDispatch} from "./redux/hooks";
 import {fetchZonesState} from "./redux/zone/stateSlice";
 import {fetchStructure} from "./redux/structure/structureSlice";
+import React from 'react';
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
@@ -25,7 +24,6 @@ const ReduxInitializer = () => {
 
 export default function App() {
     const isLoadingComplete = useCachedResources();
-    const colorScheme = useColorScheme();
 
     const [leftMenu, setLeftMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
@@ -67,8 +65,7 @@ export default function App() {
                 </SwipeableDrawer>
 
                 <SafeAreaProvider>
-                    <Navigation colorScheme={colorScheme}/>
-                    <StatusBar/>
+                    <Navigation/>
                 </SafeAreaProvider>
             </Provider>
 

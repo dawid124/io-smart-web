@@ -6,30 +6,38 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 16,
         fontWeight: 'bold',
+        textAlign: "left",
+        paddingBottom: 4,
+    },
+    normal: {
+        fontSize: 14,
+        fontWeight: 'normal',
     },
     separator: {
         marginVertical: 20,
         height: 1,
-        width: '80%',
+        width: '100%',
+        backgroundColor: '#CCC'
     },
     verticalSeparator: {
-        height: '80%',
+        height: '100%',
         width: 1,
         marginHorizontal: 10,
+        backgroundColor: '#CCC'
     }
 });
 
 
 export const DarkSeparatorLine = () => {
-    return <View style={styles.separator} lightColor="#rgb(100,100,100)" darkColor="rgb(100,100,100)"/>
+    return <View style={styles.separator}/>
 }
 
 export const SeparatorLine = () => {
-    return <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)"/>
+    return <View style={styles.separator} />
 }
 
 export const VerticalSeparatorLine = () => {
-    return <View style={styles.verticalSeparator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)"/>
+    return <View style={styles.verticalSeparator}/>
 }
 
 interface ITitleTextProps {
@@ -38,4 +46,8 @@ interface ITitleTextProps {
 
 export const MiddleText = (props: ITitleTextProps) => {
     return <Text style={styles.title}>{props.title}</Text>
+}
+
+export const NormalText = (props: ITitleTextProps) => {
+    return <Text style={styles.normal}>{props.title}</Text>
 }

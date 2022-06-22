@@ -9,6 +9,7 @@ import {UiSlider} from "../ui/BaseUi";
 import {EIoLightAction} from "../../model/LightAction";
 import {pushLightActions, toggleExpandGroup, updateBrightness, updateState} from "../../redux/zone/stateSlice";
 import {BrightnessSlider} from "./BrightnessSlider";
+import {MiddleText} from "../UI";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
@@ -47,7 +48,6 @@ const SliderContainer = styled.div`
       margin-right: 15px;
     }
     .name-label {
-        padding-left: 10px;
         width: 70%;
     }
   }
@@ -133,7 +133,7 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
                 <div className="name-box">
                     <div className="name-label">
                         <TouchableOpacity onPress={() => setModalVisible(true)}>
-                            <div>{initialState.name}</div>
+                            <MiddleText title={initialState.name}/>
                         </TouchableOpacity>
                     </div>
                     <div className="action-box">
@@ -149,19 +149,8 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
                     </div>
                 </div>
                 <div className="slider-box">
-                    {/*<TouchableOpacity onPress={() => setModalVisible(true)}>*/}
-                    {/*    <Image*/}
-                    {/*        style={styles.tinyLogo}*/}
-                    {/*        source={require('../../assets/images/color-picker.png')}*/}
-                    {/*    />*/}
-                    {/*</TouchableOpacity>*/}
                     <BrightnessSlider value={initialState.brightness}
                                       onChange={(v: number) => { sendOnlyBrightness(v) }}/>
-
-                    {/*<UiSlider type="range" name="volume" value={initialState.brightness}*/}
-                    {/*          onChange={(e: any) => { sendOnlyBrightness(Number(e.target.value)) }}*/}
-                    {/*          step={5}*/}
-                    {/*          min="0" max="255"/>*/}
                 </div>
 
 

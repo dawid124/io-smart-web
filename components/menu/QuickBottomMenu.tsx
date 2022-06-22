@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import * as React from 'react';
-import {MonoText} from "../StyledText";
+import {MonoText} from "../Themed";
 import { Text, View } from '../../components/Themed';
 import {StyleSheet, TouchableOpacity} from "react-native";
 import {VerticalSeparatorLine} from "../UI";

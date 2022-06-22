@@ -1,17 +1,16 @@
 import * as React from 'react';
-import {SafeAreaView, ScrollView, View} from 'react-native';
+import {View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
-import {MiddleText, SeparatorLine} from "../components/UI";
-import {Box, Tab, Tabs} from "@mui/material";
+import {MiddleText} from "../components/UI";
 import {LightGroup} from "../components/light/LightGroup";
 import {useAppDispatch, useAppSelector} from "../redux/hooks";
 import {pushScene} from "../redux/zone/stateSlice";
 import {Scene, Zone} from "../redux/structure/HomeStructure";
 import {BlindComponent} from "../components/blind/BlindComponent";
 import styled from "styled-components";
+import {MainButton} from "../components/button/MainButton";
 
 export interface IZoneComponentProps {
-    // zone: Zone;
     route?: any;
     navigation: any;
 }
@@ -22,29 +21,20 @@ interface ITabProps {
     value: string | undefined,
 }
 
-function ScenePanel(props: ITabProps) {
-    const {children, value, sceneId, ...other} = props;
-
-    return (
-        <div
-            role="tabpanel"
-            hidden={value !== sceneId}
-            id={`scene-tabpanel-${sceneId}`}
-            aria-labelledby={`scene-tab-${sceneId}`}
-            {...other}
-        >
-            {value === sceneId && (
-                <Box sx={{p: 3}} width="100%">
-                    {children}
-                </Box>
-            )}
-        </div>
-    );
-}
-
 export const ScreenContainer = styled.div`
   height: 100%;
   background: black;
+  overflow-y: auto;
+  padding: 0 20px;
+
+  .scenes {
+    display: flex;
+  }
+
+  .boxes {
+    margin-bottom: 20px;
+  }
+
   .MuiButton-outlined {
     border-color: white;
   }
@@ -64,7 +54,7 @@ export const ScreenContainer = styled.div`
   .MuiTabs-indicator {
     background-color: white;
   }
-  
+
   .MuiButton-outlined {
     color: white;
   }
@@ -73,7 +63,6 @@ export const ScreenContainer = styled.div`
 export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
 
     const zoneId = route.name;
-    // const zones = useAppSelector((state) => state.home.zones)
 
     const zonesState = useAppSelector((state) => state.zone.zones)
     const zonesStructure = useAppSelector((state) => state.structure.zones)
@@ -87,10 +76,8 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
     const activeScene: Scene = zone.scenes[sceneId];
     const dispatch = useAppDispatch();
 
-    const handleSceneChange = (event: any, v: string) => {
+    const handleSceneChange = (v: string) => {
         dispatch(pushScene({zoneId, sceneId: v}))
-        // dispatch(updateScene({zoneId, sceneId: v}));
-        // dispatch(pushActiveLightScene(zoneId))
     }
 
     const handleTabClick = (id: string) => {
@@ -101,57 +88,39 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
 
     return (
         <ScreenContainer>
-            <SafeAreaView style={BaseUiStyles.container}>
-                <ScrollView style={BaseUiStyles.scrollView}>
-                    <View style={BaseUiStyles.container}>
-                        <MiddleText title="Sceny"/>
-                        <SeparatorLine/>
-                        <Box sx={{borderBottom: 1, borderColor: 'divider'}}>
-                            <Tabs value={sceneId} onChange={handleSceneChange} aria-label="basic tabs example">
-                                {Object.keys(zone.scenes).map(id => (
-                                    <Tab label={zone.scenes[id].name}
-                                         id={`scene-tab-${id}`}
-                                         aria-controls={`scene-tabpanel-${id}`}
-                                         onClick={() => handleTabClick(id)}
-                                         key={id}
-                                         value={id}
-                                    />
-                                ))}
-                            </Tabs>
-                        </Box>
-                        {activeScene.groups &&
-                            <>
-                                <Box sx={{p: 1, mt: 2}} width="100%">
-                                    {Object.keys(zoneState.groupState).map((id) => (
-                                        <LightGroup key={id}
-                                                    initialState={zoneState.groupState[id]}
-                                                    sceneId={sceneId}
-                                                    zoneId={zoneId}/>
-                                    ))}
+            <View style={BaseUiStyles.container}>
+                <MiddleText title="Sceny"/>
 
-                                </Box>
-                                <SeparatorLine/>
-                            </>
-                        }
+                <div className="scenes boxes">
+                    {Object.keys(zone.scenes).map(id => (
+                        <MainButton key={id}
+                                    checked={id === sceneId}
+                                    label={zone.scenes[id].name}
+                                    onPress={() => handleSceneChange(id)}/>
+                    ))}
+                </div>
 
-                        {zone.blinds &&
-                            <View style={BaseUiStyles.container}>
-                                {/*<SeparatorLine/>*/}
-                                <MiddleText title="Rolety"/>
-                                <SeparatorLine/>
-                                <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
-                            </View>
-                        }
+                {activeScene.groups &&
+                    <div className="boxes">
+                        {Object.keys(zoneState.groupState).map((id) => (
+                            <LightGroup key={id}
+                                        initialState={zoneState.groupState[id]}
+                                        sceneId={sceneId}
+                                        zoneId={zoneId}/>
+                        ))}
+                    </div>
+                }
 
-                        {/*{zone.scenes.map(scene => (*/}
-                        {/*    <ScenePanel value={sceneId} sceneId={scene.id} key={scene.id}>*/}
-                        {/*        {scene.name}*/}
-                        {/*    </ScenePanel>*/}
-                        {/*))}*/}
+                {zone.blinds &&
+                    <div className="boxes">
+                        <View style={BaseUiStyles.container}>
+                            <MiddleText title="Rolety"/>
+                            <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
+                        </View>
+                    </div>
+                }
 
-                    </View>
-                </ScrollView>
-            </SafeAreaView>
+            </View>
         </ScreenContainer>
     )
 }
