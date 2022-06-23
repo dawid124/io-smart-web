@@ -11,13 +11,25 @@ import {useAppDispatch} from "./redux/hooks";
 import {fetchZonesState} from "./redux/zone/stateSlice";
 import {fetchStructure} from "./redux/structure/structureSlice";
 import React from 'react';
-import {BackHandler} from "react-native";
+import {AppState, BackHandler} from "react-native";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
     useEffect(() => {
         dispatch(fetchStructure());
         dispatch(fetchZonesState());
+    }, []);
+
+    useEffect(() => {
+        const subscription = AppState.addEventListener("change", nextAppState => {
+
+            if (nextAppState === 'active') {
+                dispatch(fetchStructure());
+                dispatch(fetchZonesState());
+            }
+        });
+
+        return () => subscription.remove();
     }, []);
 
     return <></>
