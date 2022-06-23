@@ -11,6 +11,7 @@ import {useAppDispatch} from "./redux/hooks";
 import {fetchZonesState} from "./redux/zone/stateSlice";
 import {fetchStructure} from "./redux/structure/structureSlice";
 import React from 'react';
+import {BackHandler} from "react-native";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
@@ -27,6 +28,15 @@ export default function App() {
 
     const [leftMenu, setLeftMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
+
+    useEffect(() => {
+        const backAction = () => {
+            return true;
+        };
+
+        const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);
+        return () => backHandler.remove();
+    }, []);
 
 
     const toggleDrawer = (open: boolean, direction: string) => (event: any) => {

@@ -9,6 +9,7 @@ interface ILightGroupProps {
     zoneId: string;
     sceneId: string;
     initialState: GroupState;
+    goToLightSettings: (ioId: string) => void;
 }
 
 const LightGroupDiv = styled.div`
@@ -28,7 +29,7 @@ const SubGroupsDiv = styled.div`
    flex-direction: column;
 `;
 
-export const LightGroup = ({zoneId, sceneId, initialState}: ILightGroupProps) => {
+export const LightGroup = ({zoneId, sceneId, initialState, goToLightSettings}: ILightGroupProps) => {
 
     const children = initialState.children;
     const itemState = initialState.state;
@@ -44,6 +45,7 @@ export const LightGroup = ({zoneId, sceneId, initialState}: ILightGroupProps) =>
                     initialState={itemState}
                     isGroup={isGroup}
                     expanded={expanded}
+                    goToLightSettings={goToLightSettings}
                     zoneId={zoneId} sceneId={sceneId}/>
 
                 {children &&
@@ -54,7 +56,10 @@ export const LightGroup = ({zoneId, sceneId, initialState}: ILightGroupProps) =>
 
                     {expanded && children.map((child) => (
                         <NextGroupLevelDiv key={child.state.ioId}>
-                            <LightGroup zoneId={zoneId} sceneId={sceneId} initialState={child}/>
+                            <LightGroup zoneId={zoneId}
+                                        sceneId={sceneId}
+                                        initialState={child}
+                                        goToLightSettings={goToLightSettings}/>
                         </NextGroupLevelDiv>
                     ))}
                     {expanded && <SeparatorLine/>}

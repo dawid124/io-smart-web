@@ -2,19 +2,25 @@ import {useAppSelector} from "../redux/hooks";
 import {ZoneScreen} from "./ZoneScreen";
 import * as React from "react";
 import {createMaterialTopTabNavigator} from "@react-navigation/material-top-tabs";
+import Colors from "../constants/Colors";
 
 const Tab = createMaterialTopTabNavigator();
 
 const screenOptions = {
     tabBarStyle:{
-        backgroundColor:'#000000',
+        // backgroundColor:'#000000',
     },
     tabBarLabelStyle: {
-        color: "white"
+        // color: "white"
     },
+    // tabBarActiveTintColor: '#000',
+    // tabBarInactiveTintColor: '#000',
     navigator: {
-        backgroundColor: 'black',
-        color: 'white !important'
+        // backgroundColor: 'black',
+        // color: 'white !important'
+    },
+    tabBarIndicatorStyle: {
+        backgroundColor: Colors.dark.mainColor,
     }
 };
 

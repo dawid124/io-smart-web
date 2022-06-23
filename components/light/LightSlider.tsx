@@ -21,6 +21,7 @@ interface ILightSlider {
     initialState: LightState,
     isGroup: boolean,
     expanded?: boolean,
+    goToLightSettings: (ioId: string) => void;
 }
 
 const SliderContainer = styled.div`
@@ -77,8 +78,7 @@ const styles = StyleSheet.create({
 });
 
 
-export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: ILightSlider) => {
-    const [modalVisible, setModalVisible] = useState(false);
+export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded, goToLightSettings}: ILightSlider) => {
     const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
 
@@ -132,7 +132,7 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
 
                 <div className="name-box">
                     <div className="name-label">
-                        <TouchableOpacity onPress={() => setModalVisible(true)}>
+                        <TouchableOpacity onPress={() => goToLightSettings(initialState.ioId)}>
                             <MiddleText title={initialState.name}/>
                         </TouchableOpacity>
                     </div>
@@ -152,12 +152,6 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded}: 
                     <BrightnessSlider value={initialState.brightness}
                                       onChange={(v: number) => { sendOnlyBrightness(v) }}/>
                 </div>
-
-
-                <ColorModal hideModal={() => setModalVisible(false)}
-                            initialState={initialState}
-                            apply={(state) => { send(state) }}
-                            visible={modalVisible}/>
             </SliderContainer>
 
     )

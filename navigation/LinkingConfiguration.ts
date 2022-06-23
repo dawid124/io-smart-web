@@ -5,7 +5,6 @@
  */
 
 import {LinkingOptions} from '@react-navigation/native';
-import * as Linking from 'expo-linking';
 
 import {RootStackParamList} from '../types';
 
@@ -19,6 +18,9 @@ const linking: LinkingOptions<RootStackParamList> = {
       Modal: 'modal',
       Scene: {
         path: "/zone/:zoneId/:sceneId",
+      },
+      LightSettings: {
+        path: "/light/:zoneId/:ioId",
       },
       Panel: {
         path: "/panel",

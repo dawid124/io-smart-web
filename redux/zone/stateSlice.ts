@@ -4,7 +4,8 @@ import {API, get, post} from "../../constants/Api";
 import {HomeState, SceneStateResponse} from "./StateStructure";
 import {BrightnessUpdate} from "../../model/LightAction";
 import {LightState} from "../../model/Light";
-import {GroupState} from "../structure/HomeStructure";
+import {GroupState, GroupStateMap} from "../structure/HomeStructure";
+import {RootState} from "../store";
 
 
 export interface IChangeScene {
@@ -50,6 +51,22 @@ const findStateById = (parent: GroupState, ioId: string): GroupState | undefined
     }
 };
 
+export const selectLightById = (state: RootState, zoneId: string, ioId: string) => {
+    let zone = state.zone.zones[zoneId];
+    const groupState: GroupStateMap = zone.groupState;
+    for (let id of Object.keys(groupState)) {
+        const group = zone.groupState[id];
+        if (id === ioId) {
+            return group;
+        }
+        let existingState = findStateById(group, ioId);
+        if (existingState) {
+            return existingState;
+        }
+    }
+    return undefined;
+}
+
 export const stateSlice = createSlice({
     name: 'zoneStates',
     initialState,
@@ -71,7 +88,6 @@ export const stateSlice = createSlice({
             const zone = state.zones[zoneId];
 
             Object.keys(zone.groupState).forEach(id => {
-                debugger;
                 const group = zone.groupState[id];
                 let existingState = findStateById(group, ioId);
                 if (existingState) {

@@ -23,7 +23,7 @@ interface ITabProps {
 
 export const ScreenContainer = styled.div`
   height: 100%;
-  background: black;
+  //background: black;
   overflow-y: auto;
   padding: 0 20px;
 
@@ -80,10 +80,8 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
         dispatch(pushScene({zoneId, sceneId: v}))
     }
 
-    const handleTabClick = (id: string) => {
-        if (sceneId === id) {
-            navigation.navigate('Scene', {zoneId})
-        }
+    const goToLightSettings = (ioId: string) => {
+        navigation.navigate('LightSettings', {zoneId, sceneId, ioId})
     }
 
     return (
@@ -104,6 +102,7 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
                     <div className="boxes">
                         {Object.keys(zoneState.groupState).map((id) => (
                             <LightGroup key={id}
+                                        goToLightSettings={goToLightSettings}
                                         initialState={zoneState.groupState[id]}
                                         sceneId={sceneId}
                                         zoneId={zoneId}/>
