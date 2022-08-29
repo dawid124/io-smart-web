@@ -1,19 +1,16 @@
 import * as React from 'react';
-import {useAppDispatch, useAppSelector} from "../redux/hooks";
-import {Scene, Zone} from "../redux/structure/HomeStructure";
-import {Button, SafeAreaView, ScrollView, Text, View} from "react-native";
-import {BasePanelUiStyles, BaseUiStyles} from "../components/ui/BaseUi";
-import {Box, Tab as UiTab, Tabs} from "@mui/material";
-import {LightGroup} from "../components/light/LightGroup";
-import { fetchZonesState, pushScene } from "../redux/zone/stateSlice";
-import {MiddleText, SeparatorLine, DarkSeparatorLine} from "../components/UI";
-import {BlindComponent} from "../components/blind/BlindComponent";
-import {IZoneComponentProps, ZoneScreen} from "./ZoneScreen";
+import { useEffect, useState } from 'react';
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { fetchZonesState } from "../redux/zone/stateSlice";
+import { ZoneScreen } from "./ZoneScreen";
 import styled from "styled-components";
-import {createMaterialTopTabNavigator} from "@react-navigation/material-top-tabs";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import ReactWeather, { useOpenWeather } from 'react-open-weather';
-import { useEffect, useState } from "react";
 import { fetchStructure } from "../redux/structure/structureSlice";
+import { LightSettingsScreen, LightSettingsScreenContent } from "./LightSettingsScreen";
+import { EIoBlindAction } from "../model/Blind";
+import { MainButton } from "../components/button/MainButton";
+import { DIM_PERCENT } from "../components/blind/BlindComponent";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -28,13 +25,30 @@ export const PanelContainer = styled.div`
     padding-left: 100px;
     box-sizing: border-box;
     .panel-menu {
-        width: 500px;
+        padding-top: 100px;
+        width: 750px;
         background: black;
+        > div {
+          zoom: 150%;
+        }
+        > div::-webkit-scrollbar {
+           display: none;
+        }
+    }
+    .settings-panel { 
+        display: flex;
     }
     .weather-panel {
         display: flex;
         align-items: center;
-        height: 640px;
+        // height: 640px;
+        max-width: 640px;
+        .weather-content {
+           &.hide {
+                display: none;
+            }
+        }
+
         .rw-container {
             width: 640px;
         }
@@ -87,7 +101,7 @@ export const PanelContainer = styled.div`
     }
 `;
 
-const Weather = () => {
+const Weather = ({ className }) => {
     const { data, isLoading, errorMessage } = useOpenWeather({
         key: '16414517eca05c3557680d9d28f84a87',
         lat: '51.126145',
@@ -97,15 +111,17 @@ const Weather = () => {
     });
 
     return (
-        <ReactWeather
-            isLoading={isLoading}
-            errorMessage={errorMessage}
-            data={data}
-            lang="en"
-            locationLabel="Biała Góra"
-            unitsLabels={{ temperature: 'C', windSpeed: 'Km/h' }}
-            showForecast
-        />
+        <div className={`weather-content ${className}`}>
+            <ReactWeather
+                isLoading={isLoading}
+                errorMessage={errorMessage}
+                data={data}
+                lang="en"
+                locationLabel="Biała Góra"
+                unitsLabels={{ temperature: 'C', windSpeed: 'Km/h' }}
+                showForecast
+            />
+        </div>
     );
 };
 
@@ -124,7 +140,7 @@ const Clock = () => {
     )
 }
 
-export const PanelZoneTabs = ({navigation, route}) => {
+export const PanelZoneTabs = ({ navigation, route }) => {
     const refreshStateInterval = 60 * 1000;
     const refreshWeatherInterval = 15 * 60 * 1000;
 
@@ -133,6 +149,9 @@ export const PanelZoneTabs = ({navigation, route}) => {
     const structure = useAppSelector((state) => state.structure);
 
     const [showWeather, setShowWeather] = useState(false);
+    const [showSettings, setShowSettings] = useState(false);
+    const [selectedIoId, setSelectedIoId] = useState('');
+    const [weatherClass, setWeatherClass] = useState('');
 
     useEffect(() => reloadWeather(), []);
 
@@ -163,100 +182,39 @@ export const PanelZoneTabs = ({navigation, route}) => {
         return <></>
     }
 
+    const handleHideSettings = () => {
+        setSelectedIoId('');
+        setWeatherClass('');
+        setShowSettings(false);
+    }
+
+    const handleSettingsShow = (ioId) => {
+        setShowSettings(true);
+        setWeatherClass('hide');
+        setSelectedIoId(ioId);
+    }
+
     return (
         <PanelContainer>
             <div className="weather-panel">
-                {showWeather && <Weather/>}
+                {showWeather && <Weather className={weatherClass}/>}
+                {showSettings && <div className='settings-panel'><LightSettingsScreenContent
+                    route={{ params: { zoneId: 'floor1', ioId: selectedIoId } }}
+                    footerContent={<MainButton onPress={() => handleHideSettings()}
+                                               label="Hide"
+                                               checked={false}/>}/></div>}
             </div>
             <div className="clock-panel">
                 <Clock/>
             </div>
             <div className='panel-menu'>
-                {/*<Tab.Navigator>*/}
-                {/*    {Object.keys(structure.zones).map((id) => (*/}
-                {/*        <Tab.Screen name={id} key={id}*/}
-                {/*                    options={{tabBarLabel: structure.zones[id].name}}*/}
-                {/*                    component={PanelScreen}/>*/}
-                {/*    ))}*/}
-                {/*</Tab.Navigator>*/}
-                <PanelScreen navigation={navigation} route={route}/>
+                <ZoneScreen navigation={navigation} route={route} staticZoneId={'floor1'}
+                            goToLightSettings={handleSettingsShow}
+                            settingsFooterContent={<MainButton onLongPress={() => handleBlindAction(EIoBlindAction.UP)}
+                                                               label="Up"
+                                                               checked={false}/>}
+                />
             </div>
         </PanelContainer>
     );
 };
-
-export const PanelScreen = ({navigation, route}) => {
-
-    const zoneId = 'floor1';
-    const stateFull = useAppSelector((state) => state)
-    // const zones = useAppSelector((state) => state.home.zones)
-
-    const zonesState = useAppSelector((state) => state.zone.zones)
-    const zonesStructure = useAppSelector((state) => state.structure.zones)
-
-    // @ts-ignore
-    const zone = zonesStructure[zoneId];
-
-    const sceneId = zonesState[zoneId].activeScene;
-    const zoneState = zonesState[zoneId];
-    const activeScene = zone.scenes[sceneId];
-    const dispatch = useAppDispatch();
-
-    const handleSceneChange = (event, v) => {
-        dispatch(pushScene({zoneId, sceneId: v}))
-        // dispatch(updateScene({zoneId, sceneId: v}));
-        // dispatch(pushActiveLightScene(zoneId))
-    }
-
-    const handleTabClick = (id) => {
-        if (sceneId === id) {
-            navigation.navigate('Scene', {zoneId})
-        }
-    }
-
-    return (
-        <div className="zone-content">
-            <MiddleText title="Sceny"/>
-            <DarkSeparatorLine/>
-            <Box sx={{borderBottom: 1, borderColor: 'divider'}} style={{background: 'black'}}>
-                <Tabs value={sceneId} onChange={handleSceneChange} aria-label="basic tabs example">
-                    {Object.keys(zone.scenes).map(id => (
-                        <UiTab label={zone.scenes[id].name}
-                               id={`scene-tab-${id}`}
-                               aria-controls={`scene-tabpanel-${id}`}
-                               onClick={() => handleTabClick(id)}
-                               key={id}
-                               value={id}
-                        />
-                    ))}
-                </Tabs>
-            </Box>
-            {activeScene.groups &&
-            <>
-                <Box sx={{p: 1, mt: 2}} width="100%">
-                    <LightGroup initialState={zoneState.groupState}
-                                isGroup={true}
-                                sceneId={sceneId}
-                                zoneId={zoneId}/>
-                </Box>
-                <DarkSeparatorLine/>
-            </>
-            }
-
-            {zone.blinds &&
-            <View style={BasePanelUiStyles.container}>
-                {/*<SeparatorLine/>*/}
-                <MiddleText title="Rolety"/>
-                <DarkSeparatorLine/>
-                <BlindComponent dark={true} zoneId={zoneId} blindStates={zone.blinds}/>
-            </View>
-            }
-
-            {/*{zone.scenes.map(scene => (*/}
-            {/*    <ScenePanel value={sceneId} sceneId={scene.id} key={scene.id}>*/}
-            {/*        {scene.name}*/}
-            {/*    </ScenePanel>*/}
-            {/*))}*/}
-        </div>
-    )
-}

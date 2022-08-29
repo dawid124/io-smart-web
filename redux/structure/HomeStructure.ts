@@ -1,9 +1,18 @@
-import {IoType} from "../../model/Action";
 import {Blind} from "../../model/Blind";
 import {LightState} from "../../model/Light";
 
 export interface ZoneMapType {
     [key: string]: Zone;
+}
+
+export interface MacroMap {
+    [key: string]: MacroStructure;
+}
+
+export interface MacroStructure {
+    label: string;
+    clickMacroId?: string;
+    holdClickMacroId?: string;
 }
 
 export interface SceneMapType {
@@ -12,6 +21,7 @@ export interface SceneMapType {
 
 export interface HomeStructure {
     zones: ZoneMapType;
+    downBlindMacros: MacroMap;
     loaded: boolean;
 }
 

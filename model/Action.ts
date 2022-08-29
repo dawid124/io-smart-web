@@ -1,6 +1,7 @@
 import {LightColor} from "./Light";
 import {EIoLightAction, IoLedAction, IoLightActionType, IoLightType, IoNeoAction} from "./LightAction";
 import {EIoBlindAction, IoBlindAction, IoBlindType} from "./Blind";
+import {Scene} from "../redux/structure/HomeStructure";
 
 export type EIoActionType = EIoLightAction | EIoBlindAction;
 
@@ -12,6 +13,15 @@ export interface ActionRequest {
     zoneId: string;
     sceneId: string;
     actions: IoActionType[];
+}
+
+export interface VariablesMap {
+    [key: string]: object;
+}
+
+export interface MacroRequest {
+    id: string;
+    variable: VariablesMap;
 }
 
 export type IoType =

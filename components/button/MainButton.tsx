@@ -56,18 +56,20 @@ export interface IMainButtonProps {
 export const MainButton = ({label, icon, onPress, onLongPress, checked}: IMainButtonProps) => {
 
     return (
-        <MainButtonStyled className={`main-button ${checked ? 'active' : ''}`}>
-            <TouchableOpacity onPress={() => onPress && onPress()}
-                              onLongPress={() => onLongPress && onLongPress()}>
+        <TouchableOpacity onPress={() => onPress && onPress()}
+                          onLongPress={() => onLongPress && onLongPress()}>
+            <MainButtonStyled className={`main-button ${checked ? 'active' : ''}`}>
+
                 {icon &&
-                    <div className="icon">
-                        {icon()}
-                    </div>
+                <div className="icon">
+                    {icon()}
+                </div>
                 }
                 <div className="label">
                     <NormalText title={label}></NormalText>
                 </div>
-            </TouchableOpacity>
-        </MainButtonStyled>
+
+            </MainButtonStyled>
+        </TouchableOpacity>
     )
 }

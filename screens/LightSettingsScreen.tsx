@@ -16,6 +16,8 @@ import {AnimationList} from "../model/Neo";
 import {DropDown} from "../components/light/SelectDropdown";
 import {Button, TouchableOpacity} from "react-native";
 import {ColorModal} from "../components/light/ColorModal";
+import {EIoBlindAction} from "../model/Blind";
+import {MainButton} from "../components/button/MainButton";
 
 const COLORS = ['#000000', '#FFFFFF', '#fff1e0', '#ffd6aa', '#ffc58f',
     '#ffb74c', '#FF9329', '#FF6900',
@@ -61,6 +63,13 @@ const LightSettingsStyled = styled.div`
     flex: 0;
   }
 `;
+
+export interface ILightSettingsScreenContentProps {
+    route?: any;
+    navigation: any;
+    footerContent: React.ReactNode;
+}
+
 export const LightSettingsScreen = (param: any) => {
     const zonesState = useAppSelector((state) => state.zone);
 
@@ -71,7 +80,7 @@ export const LightSettingsScreen = (param: any) => {
     return <LightSettingsScreenContent {...param} />
 }
 
-export const LightSettingsScreenContent = ({route, navigation}: any) => {
+export const LightSettingsScreenContent = ({route, navigation, footerContent}: ILightSettingsScreenContentProps) => {
 
     const [modalVisible, setModalVisible] = useState(false);
 
@@ -202,6 +211,8 @@ export const LightSettingsScreenContent = ({route, navigation}: any) => {
                             initialState={initialState}
                             apply={(state) => { send(state) }}
                             visible={modalVisible}/>
+
+                {footerContent && footerContent}
             </div>
         </LightSettingsStyled>
     );

@@ -13,6 +13,8 @@ import {MainButton} from "../components/button/MainButton";
 export interface IZoneComponentProps {
     route?: any;
     navigation: any;
+    staticZoneId?: boolean;
+    goToLightSettings?: (ioId: string) => void;
 }
 
 interface ITabProps {
@@ -60,16 +62,15 @@ export const ScreenContainer = styled.div`
   }
 `;
 
-export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
-
-    const zoneId = route.name;
+export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}: IZoneComponentProps) => {
+    const zoneId = staticZoneId ? staticZoneId : route.name;
 
     const zonesState = useAppSelector((state) => state.zone.zones)
     const zonesStructure = useAppSelector((state) => state.structure.zones)
 
     // @ts-ignore
     const zone: Zone = zonesStructure[zoneId];
-    if (!zone) navigation.navigate("NotFound")
+    if (!zone) navigation.navigate("NotFound");
 
     const sceneId = zonesState[zoneId].activeScene;
     const zoneState = zonesState[zoneId];
@@ -80,8 +81,10 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
         dispatch(pushScene({zoneId, sceneId: v}))
     }
 
-    const goToLightSettings = (ioId: string) => {
-        navigation.navigate('LightSettings', {zoneId, sceneId, ioId})
+    if (!goToLightSettings) {
+        goToLightSettings = (ioId: string) => {
+            navigation.navigate('LightSettings', {zoneId, sceneId, ioId})
+        }
     }
 
     return (
@@ -102,6 +105,7 @@ export const ZoneScreen = ({navigation, route}: IZoneComponentProps) => {
                     <div className="boxes">
                         {Object.keys(zoneState.groupState).map((id) => (
                             <LightGroup key={id}
+                                        // @ts-ignore
                                         goToLightSettings={goToLightSettings}
                                         initialState={zoneState.groupState[id]}
                                         sceneId={sceneId}

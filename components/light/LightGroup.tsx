@@ -36,7 +36,7 @@ export const LightGroup = ({zoneId, sceneId, initialState, goToLightSettings}: I
     const isGroup = children && children.length > 0;
 
     const expandedGroups = useAppSelector((state) => state.zone.expandedGroups);
-    const expanded = expandedGroups[initialState.state.ioId];
+    const expanded = initialState ? expandedGroups[initialState.state.ioId] : false;
 
     return (
         <LightGroupDiv>

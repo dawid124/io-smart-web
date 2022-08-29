@@ -2,10 +2,11 @@ import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, get, post} from "../../constants/Api";
 import {HomeStructure} from "./HomeStructure";
 import {BlindCheckedUpdate} from "../../model/Blind";
-import {ActionRequest} from "../../model/Action";
+import {ActionRequest, MacroRequest} from "../../model/Action";
 
 const initialState: HomeStructure = {
     zones: {},
+    downBlindMacros: {},
     loaded: false
 }
 
@@ -27,6 +28,7 @@ export const structureSlice = createSlice({
             .addCase(fetchStructure.fulfilled, (state, action) => {
                 const resp = action.payload;
                 state.zones = resp.zones;
+                state.downBlindMacros = resp.downBlindMacros;
                 Object.keys(state.zones).forEach(z => {
                     const blinds = state.zones[z].blinds;
                     if (blinds) blinds.forEach(b => b.checked = true);
@@ -40,7 +42,7 @@ export const fetchStructure = createAsyncThunk('action/fetchStructure',
     async () => {
         const {baseUrl, apiPath, structure} = API;
         const URL = `${baseUrl}/${apiPath}/${structure}`;
-        const response = await fetch(URL, get())
+        const response = await fetch(URL, get());
         return response.json();
     });
 export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
@@ -48,6 +50,14 @@ export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
 
         const {baseUrl, apiPath, blinds} = API;
         const URL = `${baseUrl}/${apiPath}/${blinds}`;
+        const response = await fetch(URL, post(actionRequest))
+        return response.body;
+    });
+export const pushMacroActions = createAsyncThunk('action/pushMacroActions',
+    async (actionRequest: MacroRequest | undefined) => {
+
+        const {baseUrl, apiPath, macros} = API;
+        const URL = `${baseUrl}/${apiPath}/${macros}`;
         const response = await fetch(URL, post(actionRequest))
         return response.body;
     })

@@ -18,6 +18,8 @@ export const API = {
 
   blinds: 'blinds',
 
+  macros: 'macros',
+
   version: 'v1',
 
   apiPrefix: 'rest',

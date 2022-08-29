@@ -81,7 +81,7 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
                     <MainButton key={blind.ioId}
                                 onPress={() => handleBlindChecked(blind, !blind.checked)}
                                 onLongPress={() => handleBlindSelectLongClick(blind)}
-                                label="V"
+                                label={blind.shortName}
                                 checked={blind.checked}/>
                 ))}
             </div>

@@ -5,6 +5,9 @@ import { Text, View } from '../../components/Themed';
 import {StyleSheet, TouchableOpacity} from "react-native";
 import {VerticalSeparatorLine} from "../UI";
 import {EIoBlindAction} from "../../model/Blind";
+import {useAppDispatch, useAppSelector} from "../../redux/hooks";
+import {MacroStructure} from "../../redux/structure/HomeStructure";
+import {pushBlindActions, pushMacroActions} from "../../redux/structure/structureSlice";
 
 const ManuContainer = styled.div`
   height: 100px;
@@ -12,14 +15,19 @@ const ManuContainer = styled.div`
   align-items: center;
   padding: 10px;
   box-sizing: border-box;
+  background: #252525;
 `;
 
 const ManuItemDiv = styled.div`
   width: 60px;
   height: 60px;
   display: flex;
+  color: white;
   justify-content: center;
   align-items: center;
+  border: 1px solid white;
+  border-radius: 10px;
+  margin-right: 10px;
 `;
 
 const styles = StyleSheet.create({
@@ -31,27 +39,40 @@ const styles = StyleSheet.create({
 });
 
 interface IMenuItemProps {
-    label: string;
+    macro: MacroStructure;
 }
-const MenuItem = ({ label }: IMenuItemProps) => {
+const MenuItem = ({ macro }: IMenuItemProps) => {
+    const dispatch = useAppDispatch();
+
+    const handleClick = () => {
+        if (!macro.clickMacroId) return;
+        dispatch(pushMacroActions({
+            id: macro.clickMacroId,  variable: {}
+        }));
+    };
+    const handleHoldClick = () => {
+        if (!macro.holdClickMacroId) return;
+        dispatch(pushMacroActions({
+            id: macro.holdClickMacroId, variable: {}
+        }));
+    };
     return (
-        <TouchableOpacity onPress={() => console.log('press') }>
+        <TouchableOpacity onPress={handleClick} onLongPress={handleHoldClick}>
             <ManuItemDiv>
-                <Text style={styles.title}>{label}</Text>
+                <Text style={styles.title}>{macro.label}</Text>
             </ManuItemDiv>
         </TouchableOpacity>
     )
 }
 
 export const QuickBottomMenu = () => {
+    const structure = useAppSelector((state) => state.structure);
+
     return (
         <ManuContainer>
-            <MenuItem label="Light OFF"/>
-            <VerticalSeparatorLine/>
-            <MenuItem label="Brama"/>
-            <VerticalSeparatorLine/>
-            <MenuItem label="Furtka"/>
-            <VerticalSeparatorLine/>
+            {Object.values(structure.downBlindMacros).map((macro) =>  (
+                <MenuItem macro={macro}/>
+            ))};
         </ManuContainer>
     )
 }
