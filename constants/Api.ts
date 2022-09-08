@@ -18,6 +18,11 @@ export const API = {
 
   blinds: 'blinds',
 
+  sound: 'sound',
+  soundPreset: 'sound/preset',
+  soundDefinition: 'sound/definition',
+  soundDefinitionAllColor: 'sound/definition/all-color',
+
   macros: 'macros',
 
   version: 'v1',

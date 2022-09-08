@@ -16,6 +16,9 @@ const linking: LinkingOptions<RootStackParamList> = {
         path: "",
       },
       Modal: 'modal',
+      Sound: {
+        path: "/sound",
+      },
       Scene: {
         path: "/zone/:zoneId/:sceneId",
       },

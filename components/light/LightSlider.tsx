@@ -60,7 +60,7 @@ const SliderContainer = styled.div`
   }
 `;
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
     tinyLogo: {
         width: 28,
         height: 28,

@@ -1,6 +1,6 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import useCachedResources from './hooks/useCachedResources';
-import Navigation from './navigation';
+import Navigation, {navigate} from './navigation';
 import {Provider} from "react-redux";
 import {store} from './redux/store';
 import {SwipeableDrawer} from "@mui/material";
@@ -64,6 +64,7 @@ export default function App() {
         if (direction === 'bottom') setBottomMenu(open);
     };
 
+
     if (!isLoadingComplete) {
         return null;
     } else {
@@ -75,7 +76,7 @@ export default function App() {
                     open={leftMenu}
                     onClose={toggleDrawer(false, 'left')}
                     onOpen={toggleDrawer(true, 'left')}>
-                    <QuickLeftMenu/>
+                    <QuickLeftMenu navigate={navigate} close={() => setLeftMenu(false)}/>
                 </SwipeableDrawer>
 
                 <SwipeableDrawer
@@ -83,7 +84,7 @@ export default function App() {
                     open={bottomMenu}
                     onClose={toggleDrawer(false, 'bottom')}
                     onOpen={toggleDrawer(true, 'bottom')}>
-                    <QuickBottomMenu/>
+                    <QuickBottomMenu close={() => setBottomMenu(false)}/>
                 </SwipeableDrawer>
 
                 <SafeAreaProvider>

@@ -1,11 +1,7 @@
-import {Blind, EIoBlindAction, IoBlindAction, IoBlindType} from "../../model/Blind";
-import {Box, ButtonGroup, Checkbox} from "@mui/material";
-import {TouchableOpacity, TouchableWithoutFeedback} from "react-native";
-import Button from "@mui/material/Button";
+import {Blind, EIoBlindAction, IoBlindType} from "../../model/Blind";
 import * as React from "react";
 import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
-import {DarkSeparatorLine, SeparatorLine} from "../UI";
 import {pushBlindActions, updateBlindChecked} from "../../redux/structure/structureSlice";
 import {MainButton} from "../button/MainButton";
 import styled from "styled-components";
@@ -61,6 +57,7 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
 
     const handleBlindAction = (actionType: EIoBlindAction) => {
         handleBlindFullAction(actionType, 0);
+        window.navigator.vibrate(700);
     }
 
     const handleBlindFullAction = (actionType: EIoBlindAction, percent: number) => {
@@ -72,19 +69,27 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
         dispatch(pushBlindActions({
             actions, zoneId, sceneId: ''
         }));
+
+        if (percent > DIM_PERCENT) {
+            window.navigator.vibrate(700);
+        } else {
+            window.navigator.vibrate(100);
+        }
     }
 
     return (
         <BlindStyled>
-            <div className="blinds">
-                {blindStates.map(blind => (
-                    <MainButton key={blind.ioId}
-                                onPress={() => handleBlindChecked(blind, !blind.checked)}
-                                onLongPress={() => handleBlindSelectLongClick(blind)}
-                                label={blind.shortName}
-                                checked={blind.checked}/>
-                ))}
-            </div>
+            {blindStates.length > 1 && (
+                <div className="blinds">
+                    {blindStates.map(blind => (
+                        <MainButton key={blind.ioId}
+                                    onPress={() => handleBlindChecked(blind, !blind.checked)}
+                                    onLongPress={() => handleBlindSelectLongClick(blind)}
+                                    label={blind.shortName}
+                                    checked={blind.checked}/>
+                    ))}
+                </div>
+            )}
 
             <div className="action-group">
                 <div className="btn-group">

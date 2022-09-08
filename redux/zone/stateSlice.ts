@@ -124,6 +124,14 @@ export const stateSlice = createSlice({
                     zone.groupState = resp.groupState;
                 }
             })
+            .addCase(resetScene.fulfilled, (state, action) => {
+                const resp: SceneStateResponse = action.payload;
+                const zone = state.zones[resp.zoneId];
+                if (zone) {
+                    zone.activeScene = resp.id;
+                    zone.groupState = resp.groupState;
+                }
+            })
             .addCase(pushLightActions.fulfilled, (state, action) => {
                 const resp: SceneStateResponse = action.payload;
                 const zone = state.zones[resp.zoneId];
@@ -149,6 +157,24 @@ export const pushScene = createAsyncThunk('action/pushScene',
 
         const {baseUrl, apiPath, zone} = API;
         const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}`;
+        const response = await fetch(URL, post({}))
+        return response.json();
+    });
+
+export const pushSceneDelay = createAsyncThunk('action/pushSceneDelay',
+    async (action: IChangeScene) => {
+
+        const {baseUrl, apiPath, zone} = API;
+        const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/delay`;
+        const response = await fetch(URL, post({}));
+        return response.json();
+    });
+
+export const resetScene = createAsyncThunk('action/resetScene',
+    async (action: IChangeScene) => {
+
+        const {baseUrl, apiPath, zone} = API;
+        const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/reset`;
         const response = await fetch(URL, post({}))
         return response.json();
     });

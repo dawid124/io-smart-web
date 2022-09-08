@@ -1,10 +1,10 @@
 import * as React from 'react';
-import {View} from 'react-native';
+import {TouchableOpacity, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
 import {MiddleText} from "../components/UI";
 import {LightGroup} from "../components/light/LightGroup";
 import {useAppDispatch, useAppSelector} from "../redux/hooks";
-import {pushScene} from "../redux/zone/stateSlice";
+import {pushScene, pushSceneDelay, resetScene} from "../redux/zone/stateSlice";
 import {Scene, Zone} from "../redux/structure/HomeStructure";
 import {BlindComponent} from "../components/blind/BlindComponent";
 import styled from "styled-components";
@@ -31,8 +31,13 @@ export const ScreenContainer = styled.div`
 
   .scenes {
     display: flex;
+    flex-wrap: wrap;
   }
 
+  .scene-header {
+    display: flex;
+    justify-content: space-between;
+  }
   .boxes {
     margin-bottom: 20px;
   }
@@ -79,7 +84,18 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
 
     const handleSceneChange = (v: string) => {
         dispatch(pushScene({zoneId, sceneId: v}))
-    }
+        window.navigator.vibrate(100);
+    };
+
+    const handleSceneChangeDelay = (v: string) => {
+        dispatch(pushSceneDelay({zoneId, sceneId: v}));
+        window.navigator.vibrate(700);
+    };
+
+    const resetSceneChange = () => {
+        dispatch(resetScene({zoneId, sceneId: sceneId}))
+        window.navigator.vibrate(700);
+    };
 
     if (!goToLightSettings) {
         goToLightSettings = (ioId: string) => {
@@ -90,13 +106,19 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
     return (
         <ScreenContainer>
             <View style={BaseUiStyles.container}>
-                <MiddleText title="Sceny"/>
+                <div className="scene-header">
+                    <MiddleText title="Sceny"/>
+                    <TouchableOpacity onPress={() => resetSceneChange()}>
+                        <MiddleText title="Reset"/>
+                    </TouchableOpacity>
+                </div>
 
                 <div className="scenes boxes">
                     {Object.keys(zone.scenes).map(id => (
                         <MainButton key={id}
                                     checked={id === sceneId}
                                     label={zone.scenes[id].name}
+                                    onLongPress={() => handleSceneChangeDelay(id)}
                                     onPress={() => handleSceneChange(id)}/>
                     ))}
                 </div>

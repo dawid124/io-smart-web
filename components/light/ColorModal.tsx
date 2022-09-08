@@ -1,15 +1,15 @@
 import {Button, Modal} from "react-native";
 import ColorPicker from 'react-native-wheel-color-picker';
 import styled from "styled-components";
-import {hexToRgb, LightState, RGBToHex} from "../../model/Light";
+import {hexToRgb, LightColor, LightState, RGBToHex} from "../../model/Light";
 import * as React from "react";
 import Colors from "../../constants/Colors";
 
 interface IColorModalProps {
     visible: boolean;
-    initialState: LightState,
+    color: LightColor,
     hideModal: Function;
-    apply: (newState: LightState) => void;
+    apply: (newState: LightColor) => void;
 }
 
 const ModalContent = styled.div`
@@ -39,7 +39,7 @@ const ModalContent = styled.div`
 `;
 
 
-export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModalProps) => {
+export const ColorModal = ({visible, hideModal, apply, color}: IColorModalProps) => {
 
     return (
         <Modal
@@ -51,12 +51,12 @@ export const ColorModal = ({visible, hideModal, apply, initialState}: IColorModa
             <ModalContent>
                 <div className="content">
                     <ColorPicker
-                        color={RGBToHex(initialState.color.r, initialState.color.g, initialState.color.b)}
+                        color={RGBToHex(color.r, color.g, color.b)}
                         swatchesOnly={false}
                         onColorChange={() => {
                         }}
                         onColorChangeComplete={(value) => {
-                            apply({...initialState, color: {...initialState.color, ...hexToRgb(value)}});
+                            apply({...color, ...hexToRgb(value)});
                         }}
                         thumbSize={30}
                         sliderSize={20}

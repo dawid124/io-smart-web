@@ -19,16 +19,16 @@ import {ColorModal} from "../components/light/ColorModal";
 import {EIoBlindAction} from "../model/Blind";
 import {MainButton} from "../components/button/MainButton";
 
-const COLORS = ['#000000', '#FFFFFF', '#fff1e0', '#ffd6aa', '#ffc58f',
+export const COLORS = ['#000000', '#FFFFFF', '#fff1e0', '#ffd6aa', '#ffc58f',
     '#ffb74c', '#FF9329', '#FF6900',
     '#c9e2ff', '#409cff', '#d4ebff',
     '#ff4cb7', '#a700ff', '#FF00FF', '#8B4513',
     '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#808000',
-    '#ADFF2F',
+    '#ADFF2F',  '#FF002F', '#AD002F'
 
 ];
 
-const LightSettingsStyled = styled.div`
+export const LightSettingsStyled = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -177,6 +177,29 @@ export const LightSettingsScreenContent = ({route, navigation, footerContent}: I
                 {initialState.ioType === IoLightType.NEO &&
                     <>
                         <div className="section">
+                            <TouchableOpacity onPress={() => setModalVisible(true)}>
+                                <MiddleText title="RGB Color"/>
+                            </TouchableOpacity>
+
+                            <TwitterPicker color={RGBToHex(initialState.color2.r, initialState.color2.g, initialState.color2.b)}
+                                           colors={COLORS}
+                                           triangle='hide'
+                                           onChangeComplete={(value) => {
+                                               send({...initialState, color2: {...initialState.color2, ...value.rgb}})
+                                           }}/>
+                        </div>
+                        <div className="section">
+                            <div className="section-label">
+                                <MiddleText title="Cold White"/>
+                            </div>
+
+                            <BrightnessSlider value={initialState.color2.w}
+                                              onChange={(v: number) => {
+                                                  send({...initialState, color2: {...initialState.color2, w: Number(v)}})
+                                              }}/>
+                        </div>
+
+                        <div className="section">
                             <div className="section-label">
                                 <MiddleText title="Neo Delay"/>
                             </div>
@@ -208,8 +231,8 @@ export const LightSettingsScreenContent = ({route, navigation, footerContent}: I
                 }
 
                 <ColorModal hideModal={() => setModalVisible(false)}
-                            initialState={initialState}
-                            apply={(state) => { send(state) }}
+                            color={initialState.color}
+                            apply={(state) => { send({...initialState, color: state}) }}
                             visible={modalVisible}/>
 
                 {footerContent && footerContent}

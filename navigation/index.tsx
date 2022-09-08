@@ -13,14 +13,24 @@ import {SceneScreen} from "../screens/SceneScreen";
 import {PanelZoneTabs} from "../screens/PanelScreen";
 import {ZoneTabs} from "../screens/ZoneTabs";
 import {LightSettingsScreen} from "../screens/LightSettingsScreen";
+import {SoundScreen} from "../screens/SoundScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+
+export const navigationRef = React.createRef();
+
+export function navigate(name: string, params: any) {
+    // @ts-ignore
+    navigationRef.current?.navigate(name, params);
+}
 
 function RootNavigator() {
     return (
         <Stack.Navigator>
             <Stack.Screen name="Root" component={ZoneTabs} options={{headerShown: false}}/>
             <Stack.Screen name="Panel" component={PanelZoneTabs} options={{headerShown: false}}/>
+            <Stack.Screen name="Sound" component={SoundScreen} options={{headerShown: false}}/>
             <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
             <Stack.Screen name="LightSettings" component={LightSettingsScreen} options={{headerShown: false}}/>
             <Stack.Screen name="NotFound" component={NotFoundScreen} options={{title: 'Oops!'}}/>
@@ -31,6 +41,7 @@ function RootNavigator() {
 export default function Navigation() {
     return (
         <NavigationContainer
+            ref={navigationRef}
             linking={LinkingConfiguration}
             theme={DarkTheme}>
             <RootNavigator/>

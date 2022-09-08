@@ -8,6 +8,7 @@ import {EIoBlindAction} from "../../model/Blind";
 import {useAppDispatch, useAppSelector} from "../../redux/hooks";
 import {MacroStructure} from "../../redux/structure/HomeStructure";
 import {pushBlindActions, pushMacroActions} from "../../redux/structure/structureSlice";
+import Colors from "../../constants/Colors";
 
 const ManuContainer = styled.div`
   height: 100px;
@@ -28,6 +29,9 @@ const ManuItemDiv = styled.div`
   border: 1px solid white;
   border-radius: 10px;
   margin-right: 10px;
+  :hover {
+    border: 1px solid ${Colors.dark.mainColor};
+  }
 `;
 
 const styles = StyleSheet.create({
@@ -40,21 +44,26 @@ const styles = StyleSheet.create({
 
 interface IMenuItemProps {
     macro: MacroStructure;
+    close: Function;
 }
-const MenuItem = ({ macro }: IMenuItemProps) => {
+const MenuItem = ({ macro, close }: IMenuItemProps) => {
     const dispatch = useAppDispatch();
 
     const handleClick = () => {
         if (!macro.clickMacroId) return;
+        window.navigator.vibrate(200);
         dispatch(pushMacroActions({
             id: macro.clickMacroId,  variable: {}
         }));
+        close();
     };
     const handleHoldClick = () => {
         if (!macro.holdClickMacroId) return;
+        window.navigator.vibrate(700);
         dispatch(pushMacroActions({
             id: macro.holdClickMacroId, variable: {}
         }));
+        close();
     };
     return (
         <TouchableOpacity onPress={handleClick} onLongPress={handleHoldClick}>
@@ -65,13 +74,17 @@ const MenuItem = ({ macro }: IMenuItemProps) => {
     )
 }
 
-export const QuickBottomMenu = () => {
+interface IQuickBottomMenuProps {
+    close: Function;
+}
+
+export const QuickBottomMenu = ({close}: IQuickBottomMenuProps) => {
     const structure = useAppSelector((state) => state.structure);
 
     return (
         <ManuContainer>
             {Object.values(structure.downBlindMacros).map((macro) =>  (
-                <MenuItem macro={macro}/>
+                <MenuItem key={macro.label} macro={macro} close={close}/>
             ))};
         </ManuContainer>
     )

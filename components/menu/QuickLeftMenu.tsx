@@ -1,14 +1,27 @@
 import styled from "styled-components";
 import * as React from 'react';
+import {MainButton} from "../button/MainButton";
 
 const ManuContainer = styled.div`
     min-width: 150px;
+  background: #252525;
+  height: 100%;
 `;
 
-export const QuickLeftMenu = () => {
+interface IQuickLeftMenuProps {
+    navigate: Function;
+    close: Function;
+}
+
+export const QuickLeftMenu = ({ navigate, close } : IQuickLeftMenuProps) => {
     return (
         <ManuContainer>
-            test
+            <MainButton checked={true}
+                        label="Sound Config"
+                        onPress={() => {
+                            close();
+                            navigate('Sound', {});
+                        }}/>
         </ManuContainer>
     )
-}
+};

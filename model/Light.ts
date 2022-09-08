@@ -15,6 +15,7 @@ export interface LightState {
     name: string,
     brightness: number;
     color: LightColor;
+    color2: LightColor;
     animationId?: number;
     speed?: number;
     time?: number;

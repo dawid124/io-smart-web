@@ -8,7 +8,7 @@ import LightOff from '../../assets/images/light-off.svg';
 import Colors from '../../constants/Colors';
 
 export interface IDropdownProps {
-    value: number | undefined;
+    value: number | string | undefined;
     onChange: ChangeEventHandler<HTMLSelectElement>;
     leftIcon?: ReactElement;
 }
@@ -28,6 +28,7 @@ const DropdownStyled = styled.div`
     border: 0;
     background: ${Colors.dark.lightBackground};
     box-sizing: border-box;
+    margin: 0 0 10px;
   }
     .left-icon-btn {
       

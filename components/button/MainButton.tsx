@@ -23,7 +23,7 @@ const MainButtonStyled = styled.div`
   }
 
   .label {
-    padding: 0 7px 0 7px;
+    padding: 0 5px 0 5px;
   }
 
   .icon {
