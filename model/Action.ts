@@ -2,6 +2,7 @@ import {LightColor} from "./Light";
 import {EIoLightAction, IoLedAction, IoLightActionType, IoLightType, IoNeoAction} from "./LightAction";
 import {EIoBlindAction, IoBlindAction, IoBlindType} from "./Blind";
 import {Scene} from "../redux/structure/HomeStructure";
+import {IVariable} from "../redux/zone/StateStructure";
 
 export type EIoActionType = EIoLightAction | EIoBlindAction;
 
@@ -52,6 +53,12 @@ export interface ZoneActionsUpdate {
 export interface IoAction extends IoInfo {
     action: EIoActionType;
     group?: boolean;
+}
+
+export interface VarChangeRequest {
+    zoneId?: string;
+    name: string;
+    value: IVariable;
 }
 
 // export const DefaultChangeParam = {

@@ -1,9 +1,15 @@
 import * as React from 'react';
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {Button, Image, TouchableOpacity, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
 import {useAppDispatch, useAppSelector} from "../redux/hooks";
-import {fetchSoundDefinitions, pushNewAllColor, pushNewSoundDef, toggleExpandSoundDef} from "../redux/sound/soundSlice";
+import {
+    changePreset,
+    fetchSoundDefinitions,
+    pushNewAllColor,
+    pushNewSoundDef,
+    toggleExpandSoundDef
+} from "../redux/sound/soundSlice";
 import {MiddleText, NormalText} from "../components/UI";
 import {ScreenContainer} from "./ZoneScreen";
 import {DropDown} from "../components/light/SelectDropdown";
@@ -17,8 +23,9 @@ import {TwitterPicker} from "react-color";
 import {LightColor, RGBToHex} from "../model/Light";
 import {BrightnessSlider} from "../components/light/BrightnessSlider";
 import {COLORS, LightSettingsStyled} from "./LightSettingsScreen";
-import {useState} from "react";
 import {ColorModal} from "../components/light/ColorModal";
+import {pushVariable} from "../redux/zone/stateSlice";
+import {EVariableType} from "../redux/zone/StateStructure";
 
 
 export const CURRENT_SCENE_VALUE = 'current';
@@ -27,7 +34,8 @@ export const SoundScreen = ({route, navigation}: any) => {
     const [modalVisible, setModalVisible] = useState(false);
     const [allColors, setAllColors] = useState<LightColor>({r: 0, g: 0, b: 0, w: 0, ww: 0});
     const dispatch = useAppDispatch();
-    const soundState = useAppSelector((state) => state.sound)
+    const soundState = useAppSelector((state) => state.sound);
+    const visualizerValue = useAppSelector(state => state.zone.variables['sound-visualizer-active'].value);
 
     useEffect(() => {
         dispatch(fetchSoundDefinitions());
@@ -48,6 +56,17 @@ export const SoundScreen = ({route, navigation}: any) => {
         dispatch(pushNewAllColor(newColor));
     };
 
+    const changeVisualizerValue = () => {
+        dispatch(pushVariable({
+            name: 'sound-visualizer-active',
+            value: {type: EVariableType.BOOLEAN, value: !visualizerValue}
+        }));
+    };
+
+    const changePresetValue = (id: string | undefined) => {
+        if (id) dispatch(changePreset(id));
+    };
+
     const expandedGroups = useAppSelector((state) => state.sound.expandedGroups);
     const expandedAllColors = expandedGroups['allColors'];
 
@@ -55,9 +74,15 @@ export const SoundScreen = ({route, navigation}: any) => {
         <View style={BaseUiStyles.container}>
             {soundState.loaded && (<ScreenContainer>
                     <div className="boxes">
-                        <DropDown value={soundState.soundDefinition?.id} onChange={(e) => {
-                            // send({...initialState, animationId: Number(e.target.value)})
-                        }}>
+                        <MainButton checked={visualizerValue}
+                                    label="active"
+                                    onPress={() => changeVisualizerValue()}/>
+                    </div>
+                    <div className="boxes">
+                        <DropDown value={soundState.soundDefinition?.id}
+                                  onChange={(e) => {
+                                      changePresetValue(e.target.value)
+                                  }}>
                             {soundState.presets.map((id) => <option key={id} label={id} value={id}/>)}
                         </DropDown>
                     </div>

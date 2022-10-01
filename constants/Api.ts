@@ -15,6 +15,7 @@ export const API = {
   zone: 'zone',
   zones: 'zones',
   structure: 'structure',
+  variable: 'var',
 
   blinds: 'blinds',
 

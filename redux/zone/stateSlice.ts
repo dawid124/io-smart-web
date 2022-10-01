@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {ActionRequest, IoActionType, ZoneActionUpdate} from "../../model/Action";
+import {ActionRequest, IoActionType, VarChangeRequest, ZoneActionUpdate} from "../../model/Action";
 import {API, get, post} from "../../constants/Api";
 import {HomeState, SceneStateResponse} from "./StateStructure";
 import {BrightnessUpdate} from "../../model/LightAction";
@@ -21,6 +21,7 @@ export interface IExpandGroupChange {
 const initialState: HomeState = {
     loaded: false,
     zones: {},
+    variables: {},
     expandedGroups: {},
 };
 
@@ -114,6 +115,7 @@ export const stateSlice = createSlice({
             .addCase(fetchZonesState.fulfilled, (state, action) => {
                const resp = action.payload;
                state.zones = resp.zones;
+               state.variables = resp.variables;
                state.loaded = true;
             })
             .addCase(pushScene.fulfilled, (state, action) => {
@@ -138,6 +140,16 @@ export const stateSlice = createSlice({
                 if (zone) {
                     zone.activeScene = resp.id;
                     zone.groupState = resp.groupState;
+                }
+            })
+            .addCase(pushVariable.fulfilled, (state, action) => {
+                const resp: VarChangeRequest = action.payload;
+                debugger;
+                if (resp.zoneId) {
+                    const zone = state.zones[resp.zoneId];
+                    zone.variables[resp.name] = resp.value;
+                } else {
+                    state.variables[resp.name] = resp.value;
                 }
             })
     }
@@ -185,6 +197,16 @@ export const pushLightActions = createAsyncThunk('action/pushLightActions2',
         console.log("action/pushActions");
         const {baseUrl, apiPath, ioActions} = API;
         const URL = `${baseUrl}/${apiPath}/${ioActions}`;
+        const response = await fetch(URL, post(actionRequest));
+        return response.json();
+    });
+
+export const pushVariable = createAsyncThunk('action/pushVariable',
+    async (actionRequest: VarChangeRequest) => {
+
+        console.log("action/pushActions");
+        const {baseUrl, apiPath, variable} = API;
+        const URL = `${baseUrl}/${apiPath}/${variable}`;
         const response = await fetch(URL, post(actionRequest));
         return response.json();
     });

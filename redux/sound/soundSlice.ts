@@ -27,6 +27,12 @@ export const soundSlice = createSlice({
                 state.soundDefinition = resp.soundDefinition;
                 state.loaded = true;
             })
+            .addCase(changePreset.fulfilled, (state, action) => {
+                const resp = action.payload;
+                state.presets = resp.presets;
+                state.soundDefinition = resp.soundDefinition;
+                state.loaded = true;
+            })
             .addCase(pushNewAllColor.fulfilled, (state, action) => {
                 const resp = action.payload;
                 state.presets = resp.presets;
@@ -76,6 +82,14 @@ export const pushNewAllColor = createAsyncThunk('action/pushNewAllColor',
         const {baseUrl, apiPath, soundDefinitionAllColor} = API;
         const URL = `${baseUrl}/${apiPath}/${soundDefinitionAllColor}`;
         const response = await fetch(URL, post(color));
+        return response.json();
+    });
+export const changePreset = createAsyncThunk('action/changePreset',
+    async (presetId: string) => {
+
+        const {baseUrl, apiPath, soundPreset} = API;
+        const URL = `${baseUrl}/${apiPath}/${soundPreset}/${presetId}`;
+        const response = await fetch(URL, get());
         return response.json();
     });
 
