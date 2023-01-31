@@ -1,5 +1,6 @@
 import {Blind} from "../../model/Blind";
 import {LightState} from "../../model/Light";
+import {MotionSensorState} from "../../model/Action";
 
 export interface ZoneMapType {
     [key: string]: Zone;
@@ -29,9 +30,10 @@ export interface Zone {
     id: string;
     name: string;
     order: number;
-
     scenes: SceneMapType;
+
     blinds: Blind[];
+    sensors: SensorStateMap;
 }
 
 export interface Scene {
@@ -50,5 +52,9 @@ export interface GroupState {
 
 export interface GroupStateMap {
     [key: string]: GroupState;
+}
+
+export interface SensorStateMap {
+    [key: string]: MotionSensorState;
 }
 

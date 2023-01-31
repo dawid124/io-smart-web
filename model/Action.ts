@@ -61,6 +61,19 @@ export interface VarChangeRequest {
     value: IVariable;
 }
 
+export interface SensorLockRequest {
+    sensorId: string;
+    zoneId: string;
+    lock: boolean;
+}
+
+export interface MotionSensorState {
+    ioId: string;
+    ioType: IoType;
+    name: string;
+    lock: boolean;
+}
+
 // export const DefaultChangeParam = {
 //     time: 1400,
 //     stepTime: 30,

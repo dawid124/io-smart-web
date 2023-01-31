@@ -1,5 +1,6 @@
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import {useState} from 'react';
+import {Image, TouchableOpacity, View} from 'react-native';
 import {BaseUiStyles} from "../components/ui/BaseUi";
 import {MiddleText} from "../components/UI";
 import {LightGroup} from "../components/light/LightGroup";
@@ -9,11 +10,17 @@ import {Scene, Zone} from "../redux/structure/HomeStructure";
 import {BlindComponent} from "../components/blind/BlindComponent";
 import styled from "styled-components";
 import {MainButton} from "../components/button/MainButton";
+import {styles} from "../components/light/LightSlider";
+import {changeSensorLock} from "../redux/structure/structureSlice";
+import { useFocusEffect } from '@react-navigation/native';
+import {AnimationId} from "../model/Neo";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface IZoneComponentProps {
     route?: any;
     navigation: any;
-    staticZoneId?: boolean;
+    miniPanel?: boolean;
+    staticZoneId?: string;
     goToLightSettings?: (ioId: string) => void;
 }
 
@@ -65,13 +72,32 @@ export const ScreenContainer = styled.div`
   .MuiButton-outlined {
     color: white;
   }
+  
+  .expandable-box {
+    display: flex;
+    justify-content: space-between;
+    .action-box {
+      width: 30%;
+      filter: brightness(0) invert(1);
+      display: flex;
+      justify-content: end;
+      margin-right: 15px;
+   }
+  }
+  .flex-cols {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
 `;
 
-export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}: IZoneComponentProps) => {
+export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLightSettings}: IZoneComponentProps) => {
     const zoneId = staticZoneId ? staticZoneId : route.name;
 
     const zonesState = useAppSelector((state) => state.zone.zones)
     const zonesStructure = useAppSelector((state) => state.structure.zones)
+
+    const [sensorExpanded, setSensorExpanded] = useState(false);
 
     // @ts-ignore
     const zone: Zone = zonesStructure[zoneId];
@@ -81,6 +107,10 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
     const zoneState = zonesState[zoneId];
     const activeScene: Scene = zone.scenes[sceneId];
     const dispatch = useAppDispatch();
+
+    useFocusEffect(() => {
+        AsyncStorage.setItem('zoneId', zoneId).then(() => {});
+    });
 
     const handleSceneChange = (v: string) => {
         dispatch(pushScene({zoneId, sceneId: v}))
@@ -92,6 +122,11 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
         window.navigator.vibrate(700);
     };
 
+    const handleSensorLock = (sensorId: string, lock: boolean) => {
+        dispatch(changeSensorLock({zoneId, sensorId, lock}));
+        window.navigator.vibrate(100);
+    };
+
     const resetSceneChange = () => {
         dispatch(resetScene({zoneId, sceneId: sceneId}))
         window.navigator.vibrate(700);
@@ -99,7 +134,7 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
 
     if (!goToLightSettings) {
         goToLightSettings = (ioId: string) => {
-            navigation.navigate('LightSettings', {zoneId, sceneId, ioId})
+            navigation.navigate('LightSettings', {zoneId, sceneId, ioId, miniPanel})
         }
     }
 
@@ -116,6 +151,7 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
                 <div className="scenes boxes">
                     {Object.keys(zone.scenes).map(id => (
                         <MainButton key={id}
+                                    large={miniPanel}
                                     checked={id === sceneId}
                                     label={zone.scenes[id].name}
                                     onLongPress={() => handleSceneChangeDelay(id)}
@@ -133,6 +169,34 @@ export const ZoneScreen = ({navigation, route, staticZoneId, goToLightSettings}:
                                         sceneId={sceneId}
                                         zoneId={zoneId}/>
                         ))}
+                    </div>
+                }
+
+                {!miniPanel &&
+                    <div className="boxes">
+                        <View style={BaseUiStyles.container}>
+                            <div className="expandable-box">
+                                <MiddleText title="Czujki"/>
+                                <div className="action-box">
+                                    <TouchableOpacity onPress={() => setSensorExpanded(!sensorExpanded)}>
+                                        <Image
+                                            style={sensorExpanded ? styles.expandedIcon : styles.collapsedIcon}
+                                            source={require('../assets/images/expand.png')}
+                                        />
+                                    </TouchableOpacity>
+                                </div>
+                            </div>
+
+                            <div className="flex-cols">
+                                {sensorExpanded && Object.keys(zone.sensors).map(id => (
+                                    <MainButton key={id}
+                                                checked={!zone.sensors[id].lock}
+                                                onPress={() => handleSensorLock(zone.sensors[id].ioId, zone.sensors[id].lock)}
+                                                label={zone.sensors[id].name}/>
+                                ))}
+                            </div>
+
+                        </View>
                     </div>
                 }
 

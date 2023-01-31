@@ -46,7 +46,7 @@ interface IMenuItemProps {
     macro: MacroStructure;
     close: Function;
 }
-const MenuItem = ({ macro, close }: IMenuItemProps) => {
+export const MenuItem = ({ macro, close }: IMenuItemProps) => {
     const dispatch = useAppDispatch();
 
     const handleClick = () => {

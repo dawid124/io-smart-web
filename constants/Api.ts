@@ -18,6 +18,7 @@ export const API = {
   variable: 'var',
 
   blinds: 'blinds',
+  sensorLock: 'sensor-lock',
 
   sound: 'sound',
   soundPreset: 'sound/preset',

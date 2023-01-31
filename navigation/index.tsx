@@ -3,7 +3,7 @@
  * https://reactnavigation.org/docs/getting-started
  *
  */
-import {DarkTheme, NavigationContainer} from '@react-navigation/native';
+import {DarkTheme, NavigationContainer, useNavigation} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import * as React from 'react';
 import NotFoundScreen from '../screens/NotFoundScreen';
@@ -14,6 +14,9 @@ import {PanelZoneTabs} from "../screens/PanelScreen";
 import {ZoneTabs} from "../screens/ZoneTabs";
 import {LightSettingsScreen} from "../screens/LightSettingsScreen";
 import {SoundScreen} from "../screens/SoundScreen";
+import {MiniPanelScreen} from "../screens/MiniPanel";
+import {useEffect} from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -25,10 +28,26 @@ export function navigate(name: string, params: any) {
     navigationRef.current?.navigate(name, params);
 }
 
-function RootNavigator() {
+export function RootNavigator() {
+    const navigation = useNavigation();
+
+
+    try {
+        AsyncStorage.getItem('mode').then((mode => {
+            // @ts-ignore
+            let route = navigation.getCurrentRoute().name;
+            if (mode && mode == 'MINI') {
+                if (route !== 'MiniPanel') navigation.navigate("MiniPanel");
+            } else if (mode && mode == 'STANDARD') {
+                if (route !== 'Root') navigation.navigate("Root");
+            }
+        }));
+    } catch (e) {}
+
     return (
         <Stack.Navigator>
             <Stack.Screen name="Root" component={ZoneTabs} options={{headerShown: false}}/>
+            <Stack.Screen name="MiniPanel" component={MiniPanelScreen} options={{headerShown: false}}/>
             <Stack.Screen name="Panel" component={PanelZoneTabs} options={{headerShown: false}}/>
             <Stack.Screen name="Sound" component={SoundScreen} options={{headerShown: false}}/>
             <Stack.Screen name="Scene" component={SceneScreen} options={{headerShown: false}}/>
@@ -37,16 +56,4 @@ function RootNavigator() {
         </Stack.Navigator>
     );
 }
-
-export default function Navigation() {
-    return (
-        <NavigationContainer
-            ref={navigationRef}
-            linking={LinkingConfiguration}
-            theme={DarkTheme}>
-            <RootNavigator/>
-        </NavigationContainer>
-    );
-}
-
 

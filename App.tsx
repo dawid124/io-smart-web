@@ -1,17 +1,18 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import useCachedResources from './hooks/useCachedResources';
-import Navigation, {navigate} from './navigation';
+import Navigation, {navigate, navigationRef, RootNavigator} from './navigation';
 import {Provider} from "react-redux";
 import {store} from './redux/store';
 import {SwipeableDrawer} from "@mui/material";
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {QuickLeftMenu} from "./components/menu/QuickLeftMenu";
 import {QuickBottomMenu} from "./components/menu/QuickBottomMenu";
 import {useAppDispatch} from "./redux/hooks";
 import {fetchZonesState} from "./redux/zone/stateSlice";
 import {fetchStructure} from "./redux/structure/structureSlice";
-import React from 'react';
 import {AppState, BackHandler} from "react-native";
+import {DarkTheme, NavigationContainer} from "@react-navigation/native";
+import LinkingConfiguration from "./navigation/LinkingConfiguration";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
@@ -36,6 +37,7 @@ const ReduxInitializer = () => {
 }
 
 export default function App() {
+
     const isLoadingComplete = useCachedResources();
 
     const [leftMenu, setLeftMenu] = useState<boolean>(false);
@@ -70,25 +72,33 @@ export default function App() {
     } else {
         return (
             <Provider store={store}>
+                <meta http-equiv="refresh" content="300" />
                 <ReduxInitializer/>
-                <SwipeableDrawer
-                    anchor="right"
-                    open={leftMenu}
-                    onClose={toggleDrawer(false, 'left')}
-                    onOpen={toggleDrawer(true, 'left')}>
-                    <QuickLeftMenu navigate={navigate} close={() => setLeftMenu(false)}/>
-                </SwipeableDrawer>
-
-                <SwipeableDrawer
-                    anchor="bottom"
-                    open={bottomMenu}
-                    onClose={toggleDrawer(false, 'bottom')}
-                    onOpen={toggleDrawer(true, 'bottom')}>
-                    <QuickBottomMenu close={() => setBottomMenu(false)}/>
-                </SwipeableDrawer>
 
                 <SafeAreaProvider>
-                    <Navigation/>
+                    <NavigationContainer
+                        ref={navigationRef}
+                        linking={LinkingConfiguration}
+                        theme={DarkTheme}>
+                        <SwipeableDrawer
+                            anchor="right"
+                            open={leftMenu}
+                            onClose={toggleDrawer(false, 'left')}
+                            onOpen={toggleDrawer(true, 'left')}>
+                            <QuickLeftMenu navigate={navigate} close={() => setLeftMenu(false)}/>
+                        </SwipeableDrawer>
+
+                        <SwipeableDrawer
+                            anchor="bottom"
+                            open={bottomMenu}
+                            onClose={toggleDrawer(false, 'bottom')}
+                            onOpen={toggleDrawer(true, 'bottom')}>
+                            <QuickBottomMenu close={() => setBottomMenu(false)}/>
+                        </SwipeableDrawer>
+
+
+                        <RootNavigator/>
+                    </NavigationContainer>
                 </SafeAreaProvider>
             </Provider>
 

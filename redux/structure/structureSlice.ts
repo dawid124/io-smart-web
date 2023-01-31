@@ -2,7 +2,7 @@ import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, get, post} from "../../constants/Api";
 import {HomeStructure} from "./HomeStructure";
 import {BlindCheckedUpdate} from "../../model/Blind";
-import {ActionRequest, MacroRequest} from "../../model/Action";
+import {ActionRequest, MacroRequest, SensorLockRequest} from "../../model/Action";
 
 const initialState: HomeStructure = {
     zones: {},
@@ -35,6 +35,15 @@ export const structureSlice = createSlice({
                 });
                 state.loaded = true;
             })
+            .addCase(changeSensorLock.fulfilled, (state, action) => {
+                const resp: SensorLockRequest = action.payload;
+
+                const zone = state.zones[resp.zoneId];
+                if (zone) {
+                    const sensor = zone.sensors[resp.sensorId];
+                    if (sensor) sensor.lock = resp.lock;
+                }
+            })
     }
 });
 
@@ -60,7 +69,17 @@ export const pushMacroActions = createAsyncThunk('action/pushMacroActions',
         const URL = `${baseUrl}/${apiPath}/${macros}`;
         const response = await fetch(URL, post(actionRequest))
         return response.body;
-    })
+    });
+
+export const changeSensorLock = createAsyncThunk('action/changeSensorLock',
+    async (sensorLockRequest: SensorLockRequest) => {
+
+        console.log("action/pushActions");
+        const {baseUrl, apiPath, sensorLock} = API;
+        const URL = `${baseUrl}/${apiPath}/${sensorLock}`;
+        const response = await fetch(URL, post(sensorLockRequest));
+        return response.json();
+    });
 
 export const {
     updateBlindChecked

@@ -11,6 +11,7 @@ import { LightSettingsScreen, LightSettingsScreenContent } from "./LightSettings
 import { EIoBlindAction } from "../model/Blind";
 import { MainButton } from "../components/button/MainButton";
 import { DIM_PERCENT } from "../components/blind/BlindComponent";
+import { MenuItem } from "../components/menu/QuickBottomMenu";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -37,6 +38,11 @@ export const PanelContainer = styled.div`
     }
     .settings-panel { 
         display: flex;
+    }
+    .left-menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
     .weather-panel {
         display: flex;
@@ -99,6 +105,15 @@ export const PanelContainer = styled.div`
     .MuiButton-outlined {
         color: white;
     }
+`;
+
+const MenuContainer = styled.div`
+  zoom: 150%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
 `;
 
 const Weather = ({ className }) => {
@@ -196,13 +211,21 @@ export const PanelZoneTabs = ({ navigation, route }) => {
 
     return (
         <PanelContainer>
-            <div className="weather-panel">
-                {showWeather && <Weather className={weatherClass}/>}
-                {showSettings && <div className='settings-panel'><LightSettingsScreenContent
-                    route={{ params: { zoneId: 'floor1', ioId: selectedIoId } }}
-                    footerContent={<MainButton onPress={() => handleHideSettings()}
-                                               label="Hide"
-                                               checked={false}/>}/></div>}
+            <div className="left-menu">
+                <MenuContainer>
+                    {Object.values(structure.downBlindMacros).map((macro) =>  (
+                        <MenuItem key={macro.label} macro={macro} close={() => {}}/>
+                    ))};
+                </MenuContainer>
+
+                <div className="weather-panel">
+                    {showWeather && <Weather className={weatherClass}/>}
+                    {showSettings && <div className='settings-panel'><LightSettingsScreenContent
+                        route={{ params: { zoneId: 'floor1', ioId: selectedIoId } }}
+                        footerContent={<MainButton onPress={() => handleHideSettings()}
+                                                   label="Hide"
+                                                   checked={false}/>}/></div>}
+                </div>
             </div>
             <div className="clock-panel">
                 <Clock/>
@@ -210,9 +233,6 @@ export const PanelZoneTabs = ({ navigation, route }) => {
             <div className='panel-menu'>
                 <ZoneScreen navigation={navigation} route={route} staticZoneId={'floor1'}
                             goToLightSettings={handleSettingsShow}
-                            settingsFooterContent={<MainButton onLongPress={() => handleBlindAction(EIoBlindAction.UP)}
-                                                               label="Up"
-                                                               checked={false}/>}
                 />
             </div>
         </PanelContainer>

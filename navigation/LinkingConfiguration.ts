@@ -22,6 +22,9 @@ const linking: LinkingOptions<RootStackParamList> = {
       Scene: {
         path: "/zone/:zoneId/:sceneId",
       },
+      MiniPanel: {
+        path: "/mini",
+      },
       LightSettings: {
         path: "/light/:zoneId/:ioId",
       },

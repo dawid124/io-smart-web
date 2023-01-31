@@ -85,7 +85,7 @@ export const LightSettingsScreenContent = ({route, navigation, footerContent}: I
     const [modalVisible, setModalVisible] = useState(false);
 
     const zonesState = useAppSelector((state) => state.zone)
-    const {zoneId, ioId} = route.params;
+    const {zoneId, ioId, miniPanel} = route.params;
     const pushActionTimeOut = useRef<NodeJS.Timeout>();
     const dispatch = useAppDispatch();
 
@@ -236,6 +236,10 @@ export const LightSettingsScreenContent = ({route, navigation, footerContent}: I
                             visible={modalVisible}/>
 
                 {footerContent && footerContent}
+
+                {miniPanel && <MainButton onPress={() => handleBack()}
+                                          label="Hide"
+                                          checked={false}/>}
             </div>
         </LightSettingsStyled>
     );

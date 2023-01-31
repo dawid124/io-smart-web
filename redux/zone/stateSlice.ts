@@ -1,5 +1,5 @@
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {ActionRequest, IoActionType, VarChangeRequest, ZoneActionUpdate} from "../../model/Action";
+import {ActionRequest, IoActionType, SensorLockRequest, VarChangeRequest, ZoneActionUpdate} from "../../model/Action";
 import {API, get, post} from "../../constants/Api";
 import {HomeState, SceneStateResponse} from "./StateStructure";
 import {BrightnessUpdate} from "../../model/LightAction";
@@ -152,6 +152,7 @@ export const stateSlice = createSlice({
                     state.variables[resp.name] = resp.value;
                 }
             })
+
     }
 });
 
@@ -210,6 +211,7 @@ export const pushVariable = createAsyncThunk('action/pushVariable',
         const response = await fetch(URL, post(actionRequest));
         return response.json();
     });
+
 
 export const {
     updateScene,
