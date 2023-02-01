@@ -195,7 +195,6 @@ export const resetScene = createAsyncThunk('action/resetScene',
 export const pushLightActions = createAsyncThunk('action/pushLightActions2',
     async (actionRequest: ActionRequest | undefined) => {
 
-        console.log("action/pushActions");
         const {baseUrl, apiPath, ioActions} = API;
         const URL = `${baseUrl}/${apiPath}/${ioActions}`;
         const response = await fetch(URL, post(actionRequest));
@@ -205,7 +204,6 @@ export const pushLightActions = createAsyncThunk('action/pushLightActions2',
 export const pushVariable = createAsyncThunk('action/pushVariable',
     async (actionRequest: VarChangeRequest) => {
 
-        console.log("action/pushActions");
         const {baseUrl, apiPath, variable} = API;
         const URL = `${baseUrl}/${apiPath}/${variable}`;
         const response = await fetch(URL, post(actionRequest));

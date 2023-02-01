@@ -14,9 +14,9 @@ import {PanelZoneTabs} from "../screens/PanelScreen";
 import {ZoneTabs} from "../screens/ZoneTabs";
 import {LightSettingsScreen} from "../screens/LightSettingsScreen";
 import {SoundScreen} from "../screens/SoundScreen";
-import {MiniPanelScreen} from "../screens/MiniPanel";
 import {useEffect} from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {MiniPanelScreen} from "../screens/mini/MiniPanel";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

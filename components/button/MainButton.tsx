@@ -18,12 +18,6 @@ const MainButtonStyled = styled.div`
   border-radius: 5px;
   box-sizing: border-box;
 
-    ${props => props.large && `
-        height: 45px;
-        padding: 10px;
-        font-size: 20px;
-    `};
-
   &.active {
     border: 1px solid ${Colors.dark.mainColor};;
   }
@@ -53,19 +47,18 @@ export interface IMainButtonProps {
 
 export interface IMainButtonProps {
     label: string,
-    large?: boolean;
     onPress?: Function;
     onLongPress?: Function;
     icon?: () => React.ReactNode;
     checked?: boolean;
 }
 
-export const MainButton = ({label, icon, large, onPress, onLongPress, checked}: IMainButtonProps) => {
+export const MainButton = ({label, icon, onPress, onLongPress, checked}: IMainButtonProps) => {
 
     return (
         <TouchableOpacity onPress={() => onPress && onPress()}
                           onLongPress={() => onLongPress && onLongPress()}>
-            <MainButtonStyled large={large} className={`main-button ${checked ? 'active' : ''}`}>
+            <MainButtonStyled className={`main-button ${checked ? 'active' : ''}`}>
 
                 {icon &&
                 <div className="icon">

@@ -1,11 +1,12 @@
 {
   "name": "io-smart-web",
   "version": "1.0.0",
-  "main": "node_modules/expo/AppEntry.js",
+  "main": "./AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
+    "mini-web": "expo start --web",
     "web": "expo start --web",
     "eject": "expo eject",
     "test": "jest --watchAll"
@@ -51,6 +52,7 @@
     "react-redux": "^7.2.6",
     "redux": "^4.1.2",
     "redux-thunk": "^2.4.1",
+    "sass": "^1.57.1",
     "styled-components": "^5.3.3"
   },
   "devDependencies": {

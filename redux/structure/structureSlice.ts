@@ -74,7 +74,6 @@ export const pushMacroActions = createAsyncThunk('action/pushMacroActions',
 export const changeSensorLock = createAsyncThunk('action/changeSensorLock',
     async (sensorLockRequest: SensorLockRequest) => {
 
-        console.log("action/pushActions");
         const {baseUrl, apiPath, sensorLock} = API;
         const URL = `${baseUrl}/${apiPath}/${sensorLock}`;
         const response = await fetch(URL, post(sensorLockRequest));

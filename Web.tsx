@@ -30,13 +30,14 @@ const ReduxInitializer = () => {
             }
         });
 
+        // @ts-ignore
         return () => subscription.remove();
     }, []);
 
     return <></>
 }
 
-export default function App() {
+export default function Web() {
 
     const isLoadingComplete = useCachedResources();
 
