@@ -17,6 +17,15 @@ export const BlindTabStyled = styled.div`
     }
   }
 
+  .scenes {
+    .main-button {
+      .label {
+        font-size: 36px;
+      }
+    }
+  }
+
+
 
   .header {
     position: relative;
@@ -32,6 +41,11 @@ export const BlindTabStyled = styled.div`
       height: 64px;
       backdrop-filter: blur(43px);
       background: unset;
+      .label {
+        > div {
+          font-size: 18px;
+        }
+      }
     }
   }
 `;

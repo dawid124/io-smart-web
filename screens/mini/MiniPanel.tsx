@@ -36,7 +36,7 @@ export const MiniPanelScreen = ({navigation, route}: TabProps) => {
 
     return (
         <MiniPanelStyle>
-            <Tab.Navigator initialRouteName="blind-tab"
+            <Tab.Navigator initialRouteName="main-tab"
                            screenOptions={{ tabBarStyle:{ height: 0 } }}>
                 <Tab.Screen name="light-tab" key="light-tab" options={{tabBarLabel: 'light', tabBarShowLabel: false }}
                                 component={LightTab} initialParams={{zoneId: validZoneId}}/>

@@ -15,10 +15,10 @@ const LargeButtonStyled = styled.div<StyledButtonProps>`
   max-width: 220px;
   margin: 5px;
   background-color: ${Colors.dark.lightBackground};
-  border-radius: 5px;
+  border-radius: 8px;
   box-sizing: border-box;
   min-height: min-content;
-  
+
   > div {
     width: 100%;
     height: inherit;
@@ -31,25 +31,50 @@ const LargeButtonStyled = styled.div<StyledButtonProps>`
   &.gray-background1 {
     //background: radial-gradient(circle at 50% 50%,rgb(100,100,100) 30%,rgb(50,50,50) 95%);
     //background: radial-gradient(circle at 50% 50%,rgb(100,100,100) 0%,rgb(50,50,50) 75%);
-    
-    background-color: rgba(255,255,255,0.20);
+
+    background-color: rgba(255, 255, 255, 0.20);
     backdrop-filter: blur(15px);
   }
-  
+
   .back {
+    border-radius: 8px;
     width: 100%;
     height: 100%;
     position: absolute;
+    top: 0;
+    left: 0;
     background-image: url(${(props) => props.img});
     background-repeat: no-repeat;
     background-size: 100% auto;
     filter: blur(1px);
-    filter: brightness(0.8);
+    filter: brightness(0.9);
   }
-  
+
   &.active {
+    border: 2px solid ${Colors.dark.text};
+    // box-shadow: 0px 0px 8px ${Colors.dark.text};
     .back {
-      filter: brightness(1.2);
+      filter: brightness(1.3);
+      height: calc(100% - 4px);
+    }
+
+    .label {
+      // &:after {
+      //   content: '';
+      //   position: absolute;
+      //   display: block;
+      //   width: 100%;
+      //   height: 3px;
+      //   margin: 0px 0;
+      //   background-color: ${Colors.dark.text};
+      //   box-shadow: 2px 2px 3px ${Colors.dark.background};
+      // }
+      // &:before {
+      //   margin: -5px 0;
+      // }
+      // &:after {
+      //   margin: 5px 0;
+      // }
     }
 
     background-color: ${Colors.dark.mainColorA30};
