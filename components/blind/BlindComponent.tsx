@@ -9,7 +9,6 @@ import styled from "styled-components";
 
 interface IBlindComponent {
     zoneId: string,
-    dark?: boolean;
     blindStates: Blind[],
 }
 
@@ -37,7 +36,7 @@ const BlindStyled = styled.div`
   }
 `;
 
-export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => {
+export const useBlind = (zoneId: string, blindStates: Blind[]) => {
     const dispatch = useAppDispatch();
 
     const handleBlindChecked = (blind: Blind, v: boolean) => {
@@ -77,11 +76,18 @@ export const BlindComponent = ({blindStates, zoneId, dark}: IBlindComponent) => 
         }
     }
 
+    return {handleBlindChecked, handleBlindSelectLongClick, handleBlindAction, handleBlindFullAction}
+}
+
+export const BlindComponent = (props: IBlindComponent) => {
+    const {handleBlindChecked, handleBlindSelectLongClick, handleBlindAction, handleBlindFullAction}
+        = useBlind(props.zoneId, props.blindStates)
+
     return (
         <BlindStyled>
-            {blindStates.length > 1 && (
+            {props.blindStates.length > 1 && (
                 <div className="blinds">
-                    {blindStates.map(blind => (
+                    {props.blindStates.map(blind => (
                         <MainButton key={blind.ioId}
                                     onPress={() => handleBlindChecked(blind, !blind.checked)}
                                     onLongPress={() => handleBlindSelectLongClick(blind)}

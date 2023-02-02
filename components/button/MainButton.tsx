@@ -19,7 +19,15 @@ const MainButtonStyled = styled.div`
   box-sizing: border-box;
 
   &.active {
-    border: 1px solid ${Colors.dark.mainColor};;
+    border: 1px solid ${Colors.dark.mainColor};
+  }
+  
+  &.active-white-color.active {
+    border: 1px solid ${Colors.dark.text};
+  }
+
+  &.gray-background1 {
+    background: radial-gradient(circle at 50% 50%,rgb(100,100,100) 30%,rgb(50,50,50) 95%)
   }
 
   .label {
@@ -47,18 +55,19 @@ export interface IMainButtonProps {
 
 export interface IMainButtonProps {
     label: string,
+    className?: string,
     onPress?: Function;
     onLongPress?: Function;
     icon?: () => React.ReactNode;
     checked?: boolean;
 }
 
-export const MainButton = ({label, icon, onPress, onLongPress, checked}: IMainButtonProps) => {
+export const MainButton = ({label, icon, onPress, onLongPress, checked, className = ''}: IMainButtonProps) => {
 
     return (
         <TouchableOpacity onPress={() => onPress && onPress()}
                           onLongPress={() => onLongPress && onLongPress()}>
-            <MainButtonStyled className={`main-button ${checked ? 'active' : ''}`}>
+            <MainButtonStyled className={`main-button ${className} ${checked ? 'active' : ''}`}>
 
                 {icon &&
                 <div className="icon">

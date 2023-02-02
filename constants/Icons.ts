@@ -24,6 +24,14 @@ export const Buttons = {
     Night1: require('../assets/images/button/night1.png'),
 };
 
+export const Blinds: Record<string, any> = {
+    Blind1: require('../assets/images/blind/blind1.svg'),
+    Blind2: require('../assets/images/blind/blind2.svg'),
+    Blind3: require('../assets/images/blind/blind3.svg'),
+    Blind4: require('../assets/images/blind/blind4.svg'),
+    Background1: require('../assets/images/blind/blinds1.jpg'),
+}
+
 const ButtonsMap: Record<string, any> = {
     'Auto': Buttons.Auto3,
     // 'Auto': Buttons.Auto2,

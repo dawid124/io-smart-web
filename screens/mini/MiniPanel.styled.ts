@@ -1,122 +1,25 @@
 import styled from "styled-components";
 import Colors from "../../constants/Colors";
-import {Weather} from "../../constants/Icons";
-
-const TopBarHeight = '220px';
-const TopBarHeightPlusMargins = '250px';
 
 export const MiniPanelStyle = styled.div`
   height: 100%;
-  font-family: Verdana,serif;
+  font-family: Verdana, serif;
   color: ${Colors.dark.text};
+
   > div {
     height: 100%;
   }
-    .tab-container {
-      height: 100%;
-      color: ${Colors.dark.text};
-    }
-`;
 
-interface MainTabStyledProps {
-    img: string;
-}
+  .tab-container {
+    height: 100%;
+    color: ${Colors.dark.text};
+    //background: linear-gradient(135.8deg, rgb(26, 26, 29) 27.1%, rgb(111, 34, 50) 77.5%);
+    //background: radial-gradient(circle at 24.1% 68.8%, rgb(38, 38, 38) 0%, rgb(0, 0, 0) 99.4%);
+    //background: radial-gradient(circle at 10% 20%, rgb(0, 0, 0) 0%, rgb(38, 38, 38) 90.2%);
+    //background: linear-gradient(109.6deg, rgb(11, 16, 17) 11.2%, rgb(8, 19, 28) 51.2%, rgb(0, 0, 0) 98.6%);
+    //background: linear-gradient(48deg, rgba(0,0,0,1) 0%, rgba(16,16,16,1) 45%, rgba(24,24,24,1) 57%, rgba(37,37,37,1) 100%);
+    //background: linear-gradient(48deg, rgba(0,0,0,1) 0%, rgba(5,5,5,1) 45%, rgba(24,24,24,1) 57%, rgba(37,37,37,1) 100%);
 
-export const MainTabStyled = styled.div<MainTabStyledProps>`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  * {
-    box-sizing: border-box;
-  }
-
-  background-color: ${Colors.dark.background};
-  background-image: url(${(props) => props.img});
-  background-repeat: no-repeat;
-  background-position: top 10px right 10px;
-  //background-size: auto auto;
-  
-  .blur {
-    z-index: 0;
-    position: absolute;
-    top: 0;
-    left: -500px;
-    width: 1010px;
-    height: 1000px;
-    background-color: rgba(255,255,255,0.06);
-    //background-color: rgba(0,0,0,0.1);
-    //filter: blur(4rem) opacity(0.5);
-    backdrop-filter: blur(4px);
-    border-radius: 500px;
-  }
-  
-  .wind {
-    position: absolute;
-    top: 30px;
-    right: 0;
-    height: 200px;
-    width: 310px;
-    background-image: url(${Weather.wind});
-    background-repeat: no-repeat;
-  }
-  
-  .top-container {
-    flex: 0;
-    min-height: ${TopBarHeight};
-    max-height: ${TopBarHeight};
-    padding: 15px;
-    padding-top: 30px;
-    .weather {
-      position: relative;
-      z-index: 1;
-      color: ${Colors.dark.text3};
-      padding-left: 5px;
-      padding-top: 25px;
-      .temperature {
-        font-size: 18px;
-      }
-      .other {
-        font-size: 12px;
-        line-height: 18px;
-      }
-    }
-
-    .time {
-      position: relative;
-      z-index: 1;
-      font-size: 64px;
-    }
-    .date {
-      position: relative;
-      z-index: 1;
-      color: ${Colors.dark.text2};
-      font-size: 24px;
-      padding-left: 5px;
-    }
-  }
-
-  .bottom-container {
-    flex: 1 0 0;
-    width: 100%;
-    height: calc(100vh - ${TopBarHeightPlusMargins});
-    overflow-y: scroll;
-    display: block;
-    position: relative;
-    .bottom-container {
-      position: absolute;
-      height: unset;
-      max-height: calc(100vh - ${TopBarHeightPlusMargins});
-      bottom: 0;
-      .scenes {
-        width: 100%;
-
-        display: flex;
-        flex-wrap: wrap;
-
-        justify-content: flex-start;
-        align-items: stretch;
-      }
-    }
+    background: radial-gradient(circle at 40% 70%,rgb(10,10,10) 50%,rgb(60,60,120) 100.2%);
   }
 `;

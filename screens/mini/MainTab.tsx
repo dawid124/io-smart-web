@@ -1,11 +1,12 @@
 import React, {useEffect, useState} from 'react';
-import {MainTabStyled} from "./MiniPanel.styled";
 import {LargeImageButton} from "../../components/button/LargeImageButton";
-import {Buttons, getButtonsIcon, getWeatherIcon, Icons} from "../../constants/Icons";
+import {getButtonsIcon} from "../../constants/Icons";
 import useOpenWeather from "../../hooks/useOpenWeather";
 import {Zone} from "../../redux/structure/HomeStructure";
 import {useAppDispatch, useAppSelector} from "../../redux/hooks";
 import {pushScene, pushSceneDelay} from "../../redux/zone/stateSlice";
+import {TabProps} from "./MiniPanel";
+import {MainTabStyled} from "./MainTab.styled";
 
 const TimeDate = () => {
     const [date, setDate] = useState(new Date());
@@ -36,24 +37,31 @@ const TimeDate = () => {
     )
 }
 
-interface MainTabProps {
-    route: any;
-    navigation: any;
-}
-
-export const MainTab = ({route, navigation}: MainTabProps) => {
-    const {data, isLoading, errorMessage} = useOpenWeather({
+const useWeather = () => {
+    const {data, isLoading, errorMessage, fetchData} = useOpenWeather({
         key: '16414517eca05c3557680d9d28f84a87',
         lat: '51.126145',
         lon: '19.417705',
         lang: 'pl',
         unit: 'metric',
     });
+
+    useEffect(() => {
+        const timer = setInterval(() => fetchData(), 1000 * 60);
+
+        return () => clearTimeout(timer);
+    }, [])
+
     const weatherLoaded = !!(!isLoading && !errorMessage && data);
 
+    return {weatherLoaded, data}
+}
+
+export const MainTab = ({route, navigation}: TabProps) => {
     const dispatch = useAppDispatch();
     const zonesState = useAppSelector((state) => state.zone.zones);
     const zonesStructure = useAppSelector((state) => state.structure.zones);
+    const {weatherLoaded, data} = useWeather();
 
     const zoneId = route.params.zoneId;
     const sceneId = zonesState[zoneId].activeScene;
@@ -72,7 +80,9 @@ export const MainTab = ({route, navigation}: MainTabProps) => {
     return <MainTabStyled className="tab-container" img={data?.current?.icon}>
         <div className="top-container">
 
+            {weatherLoaded && <div className="weather-icon"/>}
             {weatherLoaded && data.current.wind > 7 && <div className="wind"/>}
+
             <div className="blur"/>
 
             <TimeDate/>
@@ -94,15 +104,12 @@ export const MainTab = ({route, navigation}: MainTabProps) => {
                 <div className="scenes">
                     {Object.keys(zone.scenes).map(id => (
                         <LargeImageButton label={zone.scenes[id].name}
+                                          key={id}
                                           checked={id === sceneId}
                                           img={getButtonsIcon(zone.scenes[id].name)}
                                           onLongPress={() => handleSceneChangeDelay(id)}
                                           onPress={() => handleSceneChange(id)}/>
                     ))}
-                    {/*<LargeImageButton label="Auto" checked={true} img={Buttons.Auto2}/>*/}
-                    {/*<LargeImageButton label="Manual" img={Buttons.Manual1}/>*/}
-                    {/*<LargeImageButton label="Eco" img={Buttons.Eco1}/>*/}
-                    {/*<LargeImageButton label="Noc" img={Buttons.Night1}/>*/}
                 </div>
             </div>
         </div>

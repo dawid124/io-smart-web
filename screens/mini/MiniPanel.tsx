@@ -7,13 +7,14 @@ import {MiniPanelStyle} from "./MiniPanel.styled";
 import {BlindTab} from "./BlindTab";
 import {LightTab} from "./LightsTab";
 import {MainTab} from "./MainTab";
+import {Zone} from "../../redux/structure/HomeStructure";
 
-export interface MiniPanelProps {
-    route?: any;
+export interface TabProps {
+    route: any;
     navigation: any;
 }
 
-export const MiniPanelScreen = ({navigation, route}: MiniPanelProps) => {
+export const MiniPanelScreen = ({navigation, route}: TabProps) => {
     const Tab = createMaterialTopTabNavigator();
 
     const [zoneId, setZoneId] = useState<string | undefined>();
@@ -31,23 +32,20 @@ export const MiniPanelScreen = ({navigation, route}: MiniPanelProps) => {
     }
 
     const validZoneId = zoneId || Object.keys(structure.zones)[0];
+    const zone: Zone = structure.zones[validZoneId];
 
     return (
         <MiniPanelStyle>
-            <Tab.Navigator initialRouteName="main-tab"
-                           screenOptions={{
-                               tabBarStyle:{
-                                   height: 0,
-                               },
-                           }}>
+            <Tab.Navigator initialRouteName="blind-tab"
+                           screenOptions={{ tabBarStyle:{ height: 0 } }}>
                 <Tab.Screen name="light-tab" key="light-tab" options={{tabBarLabel: 'light', tabBarShowLabel: false }}
-                                component={LightTab}/>
+                                component={LightTab} initialParams={{zoneId: validZoneId}}/>
                 <Tab.Screen name="main-tab" key="main-tab" options={{tabBarLabel: 'main', tabBarShowLabel: false }}
-                            component={MainTab}  initialParams={{zoneId: validZoneId}} />
-                <Tab.Screen name="blind-tab" key="blind-tab" options={{tabBarLabel: 'blind', tabBarShowLabel: false }}
-                            component={BlindTab} />
+                            component={MainTab} initialParams={{zoneId: validZoneId}} />
+                {zone.blinds && <Tab.Screen name="blind-tab" key="blind-tab" options={{tabBarLabel: 'blind', tabBarShowLabel: false }}
+                            component={BlindTab} initialParams={{zoneId: validZoneId}} />
+                }
             </Tab.Navigator>
         </MiniPanelStyle>
-        // <ZoneScreen navigation={navigation} route={route} staticZoneId={validZoneId} miniPanel={true}/>
     );
 };
