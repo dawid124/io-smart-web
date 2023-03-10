@@ -38,7 +38,7 @@ const TimeDate = () => {
 
 const useWeather = () => {
     const {data, isLoading, errorMessage, fetchData} = useOpenWeather({
-        key: '16414517eca05c3557680d9d28f84a87',
+        key: '189839828b8a59819c3f350792a5a21f',
         lat: '51.126145',
         lon: '19.417705',
         lang: 'pl',
@@ -46,7 +46,7 @@ const useWeather = () => {
     });
 
     useEffect(() => {
-        const timer = setInterval(() => fetchData(), 1000 * 60);
+        const timer = setInterval(() => fetchData(), 1000 * 60 * 10);
 
         return () => clearTimeout(timer);
     }, [])
