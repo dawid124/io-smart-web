@@ -36,6 +36,7 @@ export const MiniPanelScreen = ({navigation, route}: TabProps) => {
 
     return (
         <MiniPanelStyle>
+            <meta http-equiv="refresh" content="3600" />
             <Tab.Navigator initialRouteName="main-tab"
                            screenOptions={{ tabBarStyle:{ height: 0 } }}>
                 <Tab.Screen name="light-tab" key="light-tab" options={{tabBarLabel: 'light', tabBarShowLabel: false }}

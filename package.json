@@ -14,6 +14,10 @@
   "jest": {
     "preset": "jest-expo"
   },
+  "engines": {
+    "node": "<17",
+    "npm": "<8.2"
+  },
   "dependencies": {
     "@emotion/react": "^11.8.2",
     "@emotion/styled": "^11.8.1",
@@ -36,6 +40,7 @@
     "expo-web-browser": "~10.1.0",
     "moment": "^2.29.1",
     "node-sass": "^7.0.1",
+    "npx": "^10.2.2",
     "react": "17.0.1",
     "react-color": "^2.19.3",
     "react-dom": "17.0.1",
@@ -53,7 +58,8 @@
     "redux": "^4.1.2",
     "redux-thunk": "^2.4.1",
     "sass": "^1.57.1",
-    "styled-components": "^5.3.3"
+    "styled-components": "^5.3.3",
+    "styled-components-react-native": "^1.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",

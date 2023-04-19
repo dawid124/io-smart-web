@@ -63,7 +63,7 @@ export const soundSlice = createSlice({
 export const fetchSoundDefinitions = createAsyncThunk('action/fetchSoundDefinitions',
     async () => {
         const {baseUrl, apiPath, sound} = API;
-        const URL = `${baseUrl}/${apiPath}/${sound}`;
+        const URL = `${baseUrl()}/${apiPath}/${sound}`;
         const response = await fetch(URL, get());
         return response.json();
     });
@@ -72,7 +72,7 @@ export const pushNewSoundDef = createAsyncThunk('action/pushBlindActions',
 
     debugger;
         const {baseUrl, apiPath, soundDefinition} = API;
-        const URL = `${baseUrl}/${apiPath}/${soundDefinition}`;
+        const URL = `${baseUrl()}/${apiPath}/${soundDefinition}`;
         const response = await fetch(URL, post(definition));
         return response.json();
     });
@@ -80,7 +80,7 @@ export const pushNewAllColor = createAsyncThunk('action/pushNewAllColor',
     async (color: LightColor | undefined) => {
 
         const {baseUrl, apiPath, soundDefinitionAllColor} = API;
-        const URL = `${baseUrl}/${apiPath}/${soundDefinitionAllColor}`;
+        const URL = `${baseUrl()}/${apiPath}/${soundDefinitionAllColor}`;
         const response = await fetch(URL, post(color));
         return response.json();
     });
@@ -88,7 +88,7 @@ export const changePreset = createAsyncThunk('action/changePreset',
     async (presetId: string) => {
 
         const {baseUrl, apiPath, soundPreset} = API;
-        const URL = `${baseUrl}/${apiPath}/${soundPreset}/${presetId}`;
+        const URL = `${baseUrl()}/${apiPath}/${soundPreset}/${presetId}`;
         const response = await fetch(URL, get());
         return response.json();
     });

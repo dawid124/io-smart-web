@@ -50,7 +50,7 @@ export const structureSlice = createSlice({
 export const fetchStructure = createAsyncThunk('action/fetchStructure',
     async () => {
         const {baseUrl, apiPath, structure} = API;
-        const URL = `${baseUrl}/${apiPath}/${structure}`;
+        const URL = `${baseUrl()}/${apiPath}/${structure}`;
         const response = await fetch(URL, get());
         return response.json();
     });
@@ -58,7 +58,7 @@ export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
     async (actionRequest: ActionRequest | undefined) => {
 
         const {baseUrl, apiPath, blinds} = API;
-        const URL = `${baseUrl}/${apiPath}/${blinds}`;
+        const URL = `${baseUrl()}/${apiPath}/${blinds}`;
         const response = await fetch(URL, post(actionRequest))
         return response.body;
     });
@@ -66,7 +66,7 @@ export const pushMacroActions = createAsyncThunk('action/pushMacroActions',
     async (actionRequest: MacroRequest | undefined) => {
 
         const {baseUrl, apiPath, macros} = API;
-        const URL = `${baseUrl}/${apiPath}/${macros}`;
+        const URL = `${baseUrl()}/${apiPath}/${macros}`;
         const response = await fetch(URL, post(actionRequest))
         return response.body;
     });
@@ -75,7 +75,7 @@ export const changeSensorLock = createAsyncThunk('action/changeSensorLock',
     async (sensorLockRequest: SensorLockRequest) => {
 
         const {baseUrl, apiPath, sensorLock} = API;
-        const URL = `${baseUrl}/${apiPath}/${sensorLock}`;
+        const URL = `${baseUrl()}/${apiPath}/${sensorLock}`;
         const response = await fetch(URL, post(sensorLockRequest));
         return response.json();
     });

@@ -73,7 +73,6 @@ export default function Web() {
     } else {
         return (
             <Provider store={store}>
-                <meta http-equiv="refresh" content="3600" />
                 <ReduxInitializer/>
 
                 <SafeAreaProvider>

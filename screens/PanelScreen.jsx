@@ -1,17 +1,15 @@
 import * as React from 'react';
-import { useEffect, useState } from 'react';
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { fetchZonesState } from "../redux/zone/stateSlice";
-import { ZoneScreen } from "./ZoneScreen";
+import {useEffect, useState} from 'react';
+import {useAppDispatch, useAppSelector} from "../redux/hooks";
+import {fetchZonesState} from "../redux/zone/stateSlice";
+import {ZoneScreen} from "./ZoneScreen";
 import styled from "styled-components";
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import ReactWeather, { useOpenWeather } from 'react-open-weather';
-import { fetchStructure } from "../redux/structure/structureSlice";
-import { LightSettingsScreen, LightSettingsScreenContent } from "./LightSettingsScreen";
-import { EIoBlindAction } from "../model/Blind";
-import { MainButton } from "../components/button/MainButton";
-import { DIM_PERCENT } from "../components/blind/BlindComponent";
-import { MenuItem } from "../components/menu/QuickBottomMenu";
+import {createMaterialTopTabNavigator} from "@react-navigation/material-top-tabs";
+import ReactWeather, {useOpenWeather} from 'react-open-weather';
+import {fetchStructure} from "../redux/structure/structureSlice";
+import {LightSettingsScreenContent} from "./LightSettingsScreen";
+import {MainButton} from "../components/button/MainButton";
+import {MenuItem} from "../components/menu/QuickBottomMenu";
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -211,6 +209,7 @@ export const PanelZoneTabs = ({ navigation, route }) => {
 
     return (
         <PanelContainer>
+            <meta http-equiv="refresh" content="3600" />
             <div className="left-menu">
                 <MenuContainer>
                     {Object.values(structure.downBlindMacros).map((macro) =>  (

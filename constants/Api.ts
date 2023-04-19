@@ -1,7 +1,7 @@
 const DEV_MODE = process.env.NODE_ENV === 'development';
 
 export const API = {
-  baseUrl: 'http://192.168.0.100:8080/io-engine',
+  baseUrl: () => "http://" + document.location.host + ':8080/io-engine',
   // baseUrl: 'http://localhost:8080/io-engine',
   baseHeaders: {
     'content-type': 'application/json;charset=UTF-8',

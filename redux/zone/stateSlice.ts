@@ -160,7 +160,7 @@ export const fetchZonesState = createAsyncThunk('action/fetchZonesState',
     async () => {
 
         const {baseUrl, apiPath, zones} = API;
-        const URL = `${baseUrl}/${apiPath}/${zones}`;
+        const URL = `${baseUrl()}/${apiPath}/${zones}`;
         const response = await fetch(URL, get())
         return response.json();
     });
@@ -169,7 +169,7 @@ export const pushScene = createAsyncThunk('action/pushScene',
     async (action: IChangeScene) => {
 
         const {baseUrl, apiPath, zone} = API;
-        const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}`;
+        const URL = `${baseUrl()}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}`;
         const response = await fetch(URL, post({}))
         return response.json();
     });
@@ -178,7 +178,7 @@ export const pushSceneDelay = createAsyncThunk('action/pushSceneDelay',
     async (action: IChangeScene) => {
 
         const {baseUrl, apiPath, zone} = API;
-        const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/delay`;
+        const URL = `${baseUrl()}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/delay`;
         const response = await fetch(URL, post({}));
         return response.json();
     });
@@ -187,7 +187,7 @@ export const resetScene = createAsyncThunk('action/resetScene',
     async (action: IChangeScene) => {
 
         const {baseUrl, apiPath, zone} = API;
-        const URL = `${baseUrl}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/reset`;
+        const URL = `${baseUrl()}/${apiPath}/${zone}/${action.zoneId}/${action.sceneId}/reset`;
         const response = await fetch(URL, post({}))
         return response.json();
     });
@@ -196,7 +196,7 @@ export const pushLightActions = createAsyncThunk('action/pushLightActions2',
     async (actionRequest: ActionRequest | undefined) => {
 
         const {baseUrl, apiPath, ioActions} = API;
-        const URL = `${baseUrl}/${apiPath}/${ioActions}`;
+        const URL = `${baseUrl()}/${apiPath}/${ioActions}`;
         const response = await fetch(URL, post(actionRequest));
         return response.json();
     });
@@ -205,7 +205,7 @@ export const pushVariable = createAsyncThunk('action/pushVariable',
     async (actionRequest: VarChangeRequest) => {
 
         const {baseUrl, apiPath, variable} = API;
-        const URL = `${baseUrl}/${apiPath}/${variable}`;
+        const URL = `${baseUrl()}/${apiPath}/${variable}`;
         const response = await fetch(URL, post(actionRequest));
         return response.json();
     });

@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled from "styled-components/native";
 import {Blinds, Weather} from "../../constants/Icons";
 import Colors from "../../constants/Colors";
 
