@@ -4,6 +4,7 @@ import {API, get, post} from "../../constants/Api";
 import {ActionRequest} from "../../model/Action";
 import {IExpandGroupChange, stateSlice} from "../zone/stateSlice";
 import {LightColor} from "../../model/Light";
+import {RootState} from "../store";
 
 const initialState: SoundStructure = {
     presets: [],
@@ -96,5 +97,6 @@ export const changePreset = createAsyncThunk('action/changePreset',
 export const {
     toggleExpandSoundDef
 } = soundSlice.actions;
+
 
 export default soundSlice.reducer

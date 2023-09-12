@@ -1,9 +1,9 @@
-import styled from "styled-components/native";
+import styled from "styled-components";
 import {Blinds, Weather} from "../../constants/Icons";
 import Colors from "../../constants/Colors";
 
-const TopBarHeight = '220px';
-const TopBarHeightPlusMargins = '250px';
+const TopBarHeight = '180px';
+const TopBarHeightPlusMargins = '210px';
 
 interface MainTabStyledProps {
     img?: string;
@@ -59,7 +59,7 @@ export const MainTabStyled = styled.div<MainTabStyledProps>`
     min-height: ${TopBarHeight};
     max-height: ${TopBarHeight};
     padding: 15px;
-    padding-top: 30px;
+    //padding-top: 30px;
     .weather {
       position: relative;
       z-index: 1;

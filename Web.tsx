@@ -1,6 +1,6 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import useCachedResources from './hooks/useCachedResources';
-import Navigation, {navigate, navigationRef, RootNavigator} from './navigation';
+import {navigate, navigationRef, RootNavigator} from './navigation';
 import {Provider} from "react-redux";
 import {store} from './redux/store';
 import {SwipeableDrawer} from "@mui/material";
@@ -13,6 +13,8 @@ import {fetchStructure} from "./redux/structure/structureSlice";
 import {AppState, BackHandler} from "react-native";
 import {DarkTheme, NavigationContainer} from "@react-navigation/native";
 import LinkingConfiguration from "./navigation/LinkingConfiguration";
+import styled from "styled-components";
+import Colors from "./constants/Colors";
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
@@ -36,6 +38,14 @@ const ReduxInitializer = () => {
 
     return <></>
 }
+
+export const GlobalStyle = styled.span`
+  display: inherit;
+  font-family: ${Colors.dark.fontFamily};
+  width: 100%;
+  height: 100%;
+
+`;
 
 export default function Web() {
 
@@ -73,9 +83,12 @@ export default function Web() {
     } else {
         return (
             <Provider store={store}>
+                <link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'/>
+                <GlobalStyle>
                 <ReduxInitializer/>
 
                 <SafeAreaProvider>
+
                     <NavigationContainer
                         ref={navigationRef}
                         linking={LinkingConfiguration}
@@ -100,8 +113,10 @@ export default function Web() {
                         <RootNavigator/>
                     </NavigationContainer>
                 </SafeAreaProvider>
+                </GlobalStyle>
             </Provider>
 
-        );
+        )
+            ;
     }
 }

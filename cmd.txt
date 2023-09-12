@@ -9,4 +9,4 @@ mvn package & pscp -pw dawid124 "C:\'Moje\smart-prod\io-engine\target\io-engine-
 
 
 
-expo build:web & pscp -pw dawid124 -r "C:\'Moje\smart-prod\io-smart-web\web-build\*" pi@192.168.0.100:/var/www/html
+expo build:web; pscp -pw dawid124 -r "C:\'Moje\smart-prod\io-smart-web\web-build\*" pi@192.168.0.100:/var/www/html

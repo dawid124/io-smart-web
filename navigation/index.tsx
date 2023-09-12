@@ -15,6 +15,9 @@ import {LightSettingsScreen} from "../screens/LightSettingsScreen";
 import {SoundScreen} from "../screens/SoundScreen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {MiniPanelScreen} from "../screens/mini/MiniPanel";
+import {useAppDispatch} from "../redux/hooks";
+import {changeMode} from "../redux/settings/settingsSlice";
+import {EMode} from "../redux/settings/settingsStructure";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -28,18 +31,23 @@ export function navigate(name: string, params: any) {
 
 export function RootNavigator() {
     const navigation = useNavigation();
-
+    const dispatch = useAppDispatch();
 
     try {
         AsyncStorage.getItem('mode').then((mode => {
+            if (mode == null) mode = EMode.STANDARD.toString();
+            debugger;
+            dispatch(changeMode(EMode[mode as keyof typeof EMode]));
             // @ts-ignore
             let route = navigation.getCurrentRoute().name;
-            if (mode && mode == 'MINI') {
+            if (mode && mode == EMode.MINI) {
                 if (route !== 'MiniPanel') navigation.navigate("MiniPanel");
-            } else if (mode && mode == 'STANDARD') {
+            } else if (mode && mode == EMode.STANDARD) {
                 if (route !== 'Root') navigation.navigate("Root");
             }
-        }));
+        })).catch(() => {
+            dispatch(changeMode(EMode.STANDARD));
+        });
     } catch (e) {}
 
     return (

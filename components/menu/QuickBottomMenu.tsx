@@ -16,7 +16,7 @@ const ManuContainer = styled.div`
   align-items: center;
   padding: 10px;
   box-sizing: border-box;
-  background: #252525;
+  background: ${Colors.dark.menuBackground};
 `;
 
 const ManuItemDiv = styled.div`

@@ -3,7 +3,7 @@ import Colors from "../../constants/Colors";
 
 export const MiniPanelStyle = styled.div`
   height: 100%;
-  font-family: Verdana, serif;
+  font-family: ${Colors.dark.fontFamily};
   color: ${Colors.dark.text};
 
   > div {

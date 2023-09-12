@@ -14,5 +14,7 @@ export default {
     tint: tintColorDark,
     tabIconDefault: '#ccc',
     tabIconSelected: tintColorDark,
+    menuBackground: '#252525',
+    fontFamily: 'Roboto, serif'
   },
 };

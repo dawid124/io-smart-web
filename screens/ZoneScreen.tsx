@@ -12,9 +12,10 @@ import styled from "styled-components";
 import {MainButton} from "../components/button/MainButton";
 import {styles} from "../components/light/LightSlider";
 import {changeSensorLock} from "../redux/structure/structureSlice";
-import { useFocusEffect } from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 import {AnimationId} from "../model/Neo";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {ContainerSeparator, WrappedContainer} from "../components/ui/Containers";
 
 export interface IZoneComponentProps {
     route?: any;
@@ -36,15 +37,11 @@ export const ScreenContainer = styled.div`
   overflow-y: auto;
   padding: 0 20px;
 
-  .scenes {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
   .scene-header {
     display: flex;
     justify-content: space-between;
   }
+
   .boxes {
     margin-bottom: 20px;
   }
@@ -72,21 +69,18 @@ export const ScreenContainer = styled.div`
   .MuiButton-outlined {
     color: white;
   }
-  
+
   .expandable-box {
     display: flex;
     justify-content: space-between;
+
     .action-box {
       width: 30%;
       filter: brightness(0) invert(1);
       display: flex;
       justify-content: end;
       margin-right: 15px;
-   }
-  }
-  .flex-cols {
-    display: flex;
-    flex-wrap: wrap;
+    }
   }
 
 `;
@@ -109,7 +103,8 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
     const dispatch = useAppDispatch();
 
     useFocusEffect(() => {
-        AsyncStorage.setItem('zoneId', zoneId).then(() => {});
+        AsyncStorage.setItem('zoneId', zoneId).then(() => {
+        });
     });
 
     const handleSceneChange = (v: string) => {
@@ -148,7 +143,7 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
                     </TouchableOpacity>
                 </div>
 
-                <div className="scenes boxes">
+                <WrappedContainer>
                     {Object.keys(zone.scenes).map(id => (
                         <MainButton key={id}
                                     large={miniPanel}
@@ -157,13 +152,14 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
                                     onLongPress={() => handleSceneChangeDelay(id)}
                                     onPress={() => handleSceneChange(id)}/>
                     ))}
-                </div>
+                </WrappedContainer>
+                <ContainerSeparator/>
 
                 {activeScene.groups &&
                     <div className="boxes">
                         {Object.keys(zoneState.groupState).map((id) => (
                             <LightGroup key={id}
-                                        // @ts-ignore
+                                // @ts-ignore
                                         goToLightSettings={goToLightSettings}
                                         initialState={zoneState.groupState[id]}
                                         sceneId={sceneId}
@@ -173,7 +169,7 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
                 }
 
                 {!miniPanel &&
-                    <div className="boxes">
+                    <>
                         <View style={BaseUiStyles.container}>
                             <div className="expandable-box">
                                 <MiddleText title="Czujki"/>
@@ -187,17 +183,18 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
                                 </div>
                             </div>
 
-                            <div className="flex-cols">
+                            <WrappedContainer>
                                 {sensorExpanded && Object.keys(zone.sensors).map(id => (
                                     <MainButton key={id}
                                                 checked={!zone.sensors[id].lock}
                                                 onPress={() => handleSensorLock(zone.sensors[id].ioId, zone.sensors[id].lock)}
                                                 label={zone.sensors[id].name}/>
                                 ))}
-                            </div>
+                            </WrappedContainer>
 
                         </View>
-                    </div>
+                        <ContainerSeparator/>
+                    </>
                 }
 
                 {zone.blinds &&
