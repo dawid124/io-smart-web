@@ -1,7 +1,12 @@
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {ActionRequest, IoActionType, SensorLockRequest, VarChangeRequest, ZoneActionUpdate} from "../../model/Action";
 import {API, get, post} from "../../constants/Api";
-import {HomeState, SceneStateResponse} from "./StateStructure";
+import {
+    HomeState,
+    IUiTemperatureChangeRequest,
+    IUiTemperatureSceneChangeRequest,
+    SceneStateResponse
+} from "./StateStructure";
 import {BrightnessUpdate} from "../../model/LightAction";
 import {LightState} from "../../model/Light";
 import {GroupState, GroupStateMap} from "../structure/HomeStructure";
@@ -22,6 +27,7 @@ const initialState: HomeState = {
     loaded: false,
     zones: {},
     variables: {},
+    sensors: {},
     expandedGroups: {},
 };
 
@@ -109,6 +115,12 @@ export const stateSlice = createSlice({
                     return;
                 }
             });
+        },
+        updateTemperature: (state, a: PayloadAction<IUiTemperatureChangeRequest>) => {
+            const {zoneId, sceneId, rangeId, temperature} = a.payload;
+            const ranges = state.zones[zoneId].temperatureState[sceneId].ranges;
+            let range = ranges.find(r => r.id === rangeId);
+            if (range) range.temperature = temperature;
         }
     }, extraReducers(builder) {
         builder
@@ -116,6 +128,7 @@ export const stateSlice = createSlice({
                const resp = action.payload;
                state.zones = resp.zones;
                state.variables = resp.variables;
+               state.sensors = resp.sensors;
                state.loaded = true;
             })
             .addCase(pushScene.fulfilled, (state, action) => {
@@ -144,12 +157,18 @@ export const stateSlice = createSlice({
             })
             .addCase(pushVariable.fulfilled, (state, action) => {
                 const resp: VarChangeRequest = action.payload;
-                debugger;
                 if (resp.zoneId) {
                     const zone = state.zones[resp.zoneId];
                     zone.variables[resp.name] = resp.value;
                 } else {
                     state.variables[resp.name] = resp.value;
+                }
+            })
+            .addCase(pushTemperatureScene.fulfilled, (state, action) => {
+                const resp: IUiTemperatureSceneChangeRequest = action.payload;
+                if (resp.zoneId) {
+                    const zone = state.zones[resp.zoneId];
+                    zone.activeTemperatureScene = resp.sceneId;
                 }
             })
 
@@ -210,12 +229,35 @@ export const pushVariable = createAsyncThunk('action/pushVariable',
         return response.json();
     });
 
+export const pushTemperature = createAsyncThunk('action/pushTemperature',
+    async (actionRequest: IUiTemperatureChangeRequest) => {
+
+        const {baseUrl, apiPath, temperature} = API;
+        const URL = `${baseUrl()}/${apiPath}/${temperature}`;
+        const response = await fetch(URL, post(actionRequest));
+        return response.json();
+    });
+
+export const pushTemperatureScene = createAsyncThunk('action/pushTemperatureScene',
+    async (actionRequest: IUiTemperatureSceneChangeRequest) => {
+
+        const {baseUrl, apiPath, temperatureScene} = API;
+        const URL = `${baseUrl()}/${apiPath}/${temperatureScene}`;
+        const response = await fetch(URL, post(actionRequest));
+        return response.json();
+    });
+
 
 export const {
     updateScene,
     updateState,
     updateBrightness,
     toggleExpandGroup,
+    updateTemperature,
 } = stateSlice.actions;
+
+export const zonesStateSelector = () => (state: RootState) => state.zone.zones;
+export const sensorsStateSelector = () => (state: RootState) => state.zone.sensors;
+export const temperatureStateSelector = (zoneId: string) => (state: RootState) => state.zone.zones[zoneId].temperatureState;
 
 export default stateSlice.reducer

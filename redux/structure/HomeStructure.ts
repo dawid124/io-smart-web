@@ -1,6 +1,6 @@
 import {Blind} from "../../model/Blind";
 import {LightState} from "../../model/Light";
-import {MotionSensorState} from "../../model/Action";
+import {IDeviceState} from "../zone/StateStructure";
 
 export interface ZoneMapType {
     [key: string]: Zone;
@@ -20,6 +20,10 @@ export interface SceneMapType {
     [key: string]: Scene;
 }
 
+export interface temperatureSceneMapType {
+    [key: string]: TemperatureScene;
+}
+
 export interface HomeStructure {
     zones: ZoneMapType;
     downBlindMacros: MacroMap;
@@ -34,6 +38,27 @@ export interface Zone {
 
     blinds: Blind[];
     sensors: SensorStateMap;
+    temperature: ITemperature;
+}
+
+export interface ITemperature {
+    scenes: temperatureSceneMapType;
+}
+
+export interface TemperatureScene {
+    id: string;
+    name: string;
+    lock: boolean
+    ranges: ITemperatureRange[];
+}
+
+export interface ITemperatureRange {
+    id: string;
+    name: string;
+    allTime: boolean;
+    hourFrom: number[];
+    hourTo: number[];
+    temperature: number;
 }
 
 export interface Scene {
@@ -55,6 +80,6 @@ export interface GroupStateMap {
 }
 
 export interface SensorStateMap {
-    [key: string]: MotionSensorState;
+    [key: string]: IDeviceState;
 }
 

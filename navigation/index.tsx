@@ -34,17 +34,21 @@ export function RootNavigator() {
     const dispatch = useAppDispatch();
 
     try {
+
+
         AsyncStorage.getItem('mode').then((mode => {
             if (mode == null) mode = EMode.STANDARD.toString();
-            debugger;
             dispatch(changeMode(EMode[mode as keyof typeof EMode]));
             // @ts-ignore
             let route = navigation.getCurrentRoute().name;
-            if (mode && mode == EMode.MINI) {
-                if (route !== 'MiniPanel') navigation.navigate("MiniPanel");
-            } else if (mode && mode == EMode.STANDARD) {
-                if (route !== 'Root') navigation.navigate("Root");
+            if (route === 'MiniPanel' || route === 'Root') {
+                if (mode && mode == EMode.MINI) {
+                    if (route !== 'MiniPanel') navigation.navigate("MiniPanel");
+                } else if (mode && mode == EMode.STANDARD) {
+                    if (route !== 'Root') navigation.navigate("Root");
+                }
             }
+
         })).catch(() => {
             dispatch(changeMode(EMode.STANDARD));
         });

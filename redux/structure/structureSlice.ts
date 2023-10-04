@@ -3,6 +3,7 @@ import {API, get, post} from "../../constants/Api";
 import {HomeStructure} from "./HomeStructure";
 import {BlindCheckedUpdate} from "../../model/Blind";
 import {ActionRequest, MacroRequest, SensorLockRequest} from "../../model/Action";
+import {RootState} from "../store";
 
 const initialState: HomeStructure = {
     zones: {},
@@ -83,5 +84,8 @@ export const changeSensorLock = createAsyncThunk('action/changeSensorLock',
 export const {
     updateBlindChecked
 } = structureSlice.actions;
+
+export const zonesStructureSelector = () => (state: RootState) => state.structure.zones;
+export const temperatureStructureSelector = (zoneId: string) => (state: RootState) => state.structure.zones[zoneId].temperature;
 
 export default structureSlice.reducer

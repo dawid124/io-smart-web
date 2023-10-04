@@ -1,8 +1,8 @@
 const DEV_MODE = process.env.NODE_ENV === 'development';
 
 export const API = {
-  // baseUrl: () => "http://" + document.location.host + ':8080/io-engine',
-  baseUrl: () => 'http://192.168.0.100:8080/io-engine',
+  baseUrl: () => "http://" + document.location.host + ':8080/io-engine',
+  // baseUrl: () => 'http://192.168.0.100:8080/io-engine',
   baseHeaders: {
     'content-type': 'application/json;charset=UTF-8',
     'Access-Control-Allow-Origin': '*',
@@ -16,6 +16,8 @@ export const API = {
   zones: 'zones',
   structure: 'structure',
   variable: 'var',
+  temperature: 'temperature',
+  temperatureScene: 'temperature-scene',
 
   blinds: 'blinds',
   sensorLock: 'sensor-lock',

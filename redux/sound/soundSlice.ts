@@ -1,10 +1,7 @@
-import {SoundDefinition, SoundLightDefinition, SoundStructure} from "./soundStructure";
+import {SoundLightDefinition, SoundStructure} from "./soundStructure";
 import {createAsyncThunk, createSlice, PayloadAction} from "@reduxjs/toolkit";
 import {API, get, post} from "../../constants/Api";
-import {ActionRequest} from "../../model/Action";
-import {IExpandGroupChange, stateSlice} from "../zone/stateSlice";
 import {LightColor} from "../../model/Light";
-import {RootState} from "../store";
 
 const initialState: SoundStructure = {
     presets: [],
@@ -71,7 +68,6 @@ export const fetchSoundDefinitions = createAsyncThunk('action/fetchSoundDefiniti
 export const pushNewSoundDef = createAsyncThunk('action/pushBlindActions',
     async (definition: SoundLightDefinition | undefined) => {
 
-    debugger;
         const {baseUrl, apiPath, soundDefinition} = API;
         const URL = `${baseUrl()}/${apiPath}/${soundDefinition}`;
         const response = await fetch(URL, post(definition));
