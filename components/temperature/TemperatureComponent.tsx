@@ -42,13 +42,13 @@ export const TemperatureComponentStyle = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 150px;
-    height: 150px;
+    width: 130px;
+    height: 130px;
     border: 2px solid ${Colors.dark.mainColor};
     border-radius: 100%;
 
     > .value {
-      font-size: 2rem;
+      font-size: 1.6rem;
       padding-right: 10px;
       position: relative;
 
@@ -56,7 +56,7 @@ export const TemperatureComponentStyle = styled.div`
         position: absolute;
         top: 2px;
         right: -4px;
-        font-size: 0.9rem;
+        font-size: 0.7rem;
       }
     }
 
@@ -85,7 +85,7 @@ export const TemperatureComponentStyle = styled.div`
       display: flex;
       align-items: center;
       font-family: cursive;
-      height: 140px;
+      height: 120px;
       width: 100px;
       padding: 0 7px;
       color: ${Colors.dark.text2};

@@ -11,6 +11,7 @@ import {BrightnessUpdate} from "../../model/LightAction";
 import {LightState} from "../../model/Light";
 import {GroupState, GroupStateMap} from "../structure/HomeStructure";
 import {RootState} from "../store";
+import {changeSensorLock} from "../structure/structureSlice";
 
 
 export interface IChangeScene {
@@ -84,6 +85,15 @@ export const stateSlice = createSlice({
 
             if (zone) {
                 zone.activeScene = sceneId;
+            }
+        },
+        updateSensorLock: (state, action) => {
+            const resp: SensorLockRequest = action.payload;
+
+            debugger;
+            const sensor = state.sensors[resp.sensorId];
+            if (sensor) {
+                sensor.lock = !resp.lock;
             }
         },
         toggleExpandGroup(state,  action: PayloadAction<IExpandGroupChange>) {
@@ -253,6 +263,7 @@ export const {
     updateState,
     updateBrightness,
     toggleExpandGroup,
+    updateSensorLock,
     updateTemperature,
 } = stateSlice.actions;
 

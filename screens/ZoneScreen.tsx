@@ -28,6 +28,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ContainerSeparator, WrappedContainer} from "../components/ui/Containers";
 import {EDeviceStateType, IMqttTemperatureSensorState, MotionSensorState} from "../redux/zone/StateStructure";
 import {TemperatureComponent, TemperaturesDiv} from "../components/temperature/TemperatureComponent";
+import {Expander} from "../components/container/Expander";
+import {TemperatureSection} from "./standard/TemperatureSection";
+import {SceneSection} from "./standard/SceneSection";
+import {SensorSection} from "./standard/SensorSection";
 
 export interface IZoneComponentProps {
     route?: any;
@@ -52,10 +56,6 @@ export const ScreenContainer = styled.div`
   .scene-header {
     display: flex;
     justify-content: space-between;
-  }
-
-  .boxes {
-    margin-bottom: 20px;
   }
 
   .MuiButton-outlined {
@@ -94,6 +94,10 @@ export const ScreenContainer = styled.div`
       margin-right: 15px;
     }
   }
+  
+  .light-group {
+    margin-left: 13px;
+  }
 
 `;
 
@@ -110,70 +114,17 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
 
     const zonesState = useAppSelector(zonesStateSelector())
     const zonesStructure = useAppSelector(zonesStructureSelector())
-    const sensorsState = useAppSelector(sensorsStateSelector())
-    const temperatureStructure = useAppSelector(temperatureStructureSelector(zoneId))
-    const temperatureState = useAppSelector(temperatureStateSelector(zoneId))
-
-    const [sensorExpanded, setSensorExpanded] = useState(false);
-    const [temperatureExpanded, setTemperatureExpanded] = useState(true);
 
     // @ts-ignore
     const zone: Zone = zonesStructure[zoneId];
     if (!zone) navigation.navigate("NotFound");
 
     const sceneId = zonesState[zoneId].activeScene;
-    const temperatureSceneId = zonesState[zoneId].activeTemperatureScene;
-    const zoneState = zonesState[zoneId];
-    const activeScene: Scene = zone.scenes[sceneId];
-    const dispatch = useAppDispatch();
-    const motionSensors = Object.values(zone.sensors)
-        .filter(s => s.ioType === EDeviceStateType.MOTION_SENSOR) as MotionSensorState[];
-
-    const temperatureSensors = Object.values(zone.sensors)
-        .filter(s => s.ioType === EDeviceStateType.MQTT_TEMPERATURE_SENSOR) as IMqttTemperatureSensorState[];
-    let temperature: IMqttTemperatureSensorState;
-    if (Object.keys(zone.sensors).length > 1) {
-        temperature = {
-            ioId: 'avgTemperature',
-            ioType: EDeviceStateType.MQTT_TEMPERATURE_SENSOR,
-            name: 'Średnia',
-            battery: avg(temperatureSensors.map(t => t.battery)),
-            humidity: avg(temperatureSensors.map(t => t.humidity)),
-            temperature: avg(temperatureSensors.map(t => t.temperature)),
-        }
-    } else {
-        temperature = temperatureSensors[0];
-    }
 
     useFocusEffect(() => {
         AsyncStorage.setItem('zoneId', zoneId).then(() => {
         });
     });
-
-    const handleSceneChange = (v: string) => {
-        dispatch(pushScene({zoneId, sceneId: v}))
-        window.navigator.vibrate(100);
-    };
-
-    const handleTemperatureSceneChange = (v: string) => {
-        dispatch(pushTemperatureScene({zoneId, sceneId: v}))
-        window.navigator.vibrate(100);
-    };
-
-    const handleSceneChangeDelay = (v: string) => {
-        dispatch(pushSceneDelay({zoneId, sceneId: v}));
-        window.navigator.vibrate(700);
-    };
-
-    const handleSensorLock = (sensorId: string, lock: boolean) => {
-        dispatch(changeSensorLock({zoneId, sensorId, lock}));
-        window.navigator.vibrate(100);
-    };
-
-    const resetSceneChange = () => {
-        dispatch(resetScene({zoneId, sceneId: sceneId}))
-        window.navigator.vibrate(700);
-    };
 
     if (!goToLightSettings) {
         goToLightSettings = (ioId: string) => {
@@ -181,126 +132,21 @@ export const ZoneScreen = ({navigation, route, staticZoneId, miniPanel, goToLigh
         }
     }
 
-    let showTemperatureScenes = temperatureStructure && temperatureStructure.scenes && Object.keys(temperatureStructure.scenes).length > 1;
+
     return (
         <ScreenContainer>
             <View style={BaseUiStyles.container}>
-                <div className="scene-header">
-                    <MiddleText title="Sceny"/>
-                    <TouchableOpacity onPress={() => resetSceneChange()}>
-                        <MiddleText title="Reset"/>
-                    </TouchableOpacity>
-                </div>
 
-                <WrappedContainer>
-                    {Object.keys(zone.scenes).map(id => (
-                        <MainButton key={id}
-                                    large={miniPanel}
-                                    checked={id === sceneId}
-                                    label={zone.scenes[id].name}
-                                    onLongPress={() => handleSceneChangeDelay(id)}
-                                    onPress={() => handleSceneChange(id)}/>
-                    ))}
-                </WrappedContainer>
+                <SceneSection zoneId={zoneId} zone={zone} goToLightSettings={goToLightSettings}/>
                 <ContainerSeparator/>
 
-                {activeScene.groups &&
-                    <div className="boxes">
-                        {Object.keys(zoneState.groupState).map((id) => (
-                            <LightGroup key={id}
-                                // @ts-ignore
-                                        goToLightSettings={goToLightSettings}
-                                        initialState={zoneState.groupState[id]}
-                                        sceneId={sceneId}
-                                        zoneId={zoneId}/>
-                        ))}
-                    </div>
-                }
+                <TemperatureSection zone={zone} zoneId={zoneId}/>
+                <ContainerSeparator/>
 
-                {!miniPanel &&
-                    <>
-                        {temperatureStructure && (
-                            <>
-                                <View style={BaseUiStyles.container}>
-                                    <div className="expandable-box">
-                                        <MiddleText title="Temperatura"/>
-                                        <div className="action-box">
-                                            <TouchableOpacity
-                                                onPress={() => setTemperatureExpanded(!temperatureExpanded)}>
-                                                <Image
-                                                    style={temperatureExpanded ? styles.expandedIcon : styles.collapsedIcon}
-                                                    source={require('../assets/images/expand.png')}
-                                                />
-                                            </TouchableOpacity>
-                                        </div>
-                                    </div>
+                <SensorSection zoneId={zoneId} zone={zone}/>
+                <ContainerSeparator/>
 
-                                    {temperatureExpanded && (
-                                        <div>
-                                            {showTemperatureScenes && (
-                                                <WrappedContainer>
-                                                    {Object.values(temperatureStructure.scenes).map(scene => (
-                                                        <MainButton key={scene.id}
-                                                                    checked={scene.id === temperatureSceneId}
-                                                                    label={scene.name}
-                                                                    onPress={() => handleTemperatureSceneChange(scene.id)}/>
-                                                    ))}
-                                                </WrappedContainer>
-                                            )}
-
-                                            <ContainerSeparator/>
-                                            <WrappedContainer>
-                                                <TemperaturesDiv>
-                                                    <TemperatureComponent zoneId={zoneId}
-                                                                          sensorSate={temperature}
-                                                                          temperatureState={temperatureState[temperatureSceneId]}
-                                                    />
-                                                </TemperaturesDiv>
-                                            </WrappedContainer>
-                                        </div>
-                                    )}
-
-
-                                </View>
-                                <ContainerSeparator/>
-                            </>
-                        )}
-
-                        <View style={BaseUiStyles.container}>
-                            <div className="expandable-box">
-                                <MiddleText title="Czujki"/>
-                                <div className="action-box">
-                                    <TouchableOpacity onPress={() => setSensorExpanded(!sensorExpanded)}>
-                                        <Image
-                                            style={sensorExpanded ? styles.expandedIcon : styles.collapsedIcon}
-                                            source={require('../assets/images/expand.png')}
-                                        />
-                                    </TouchableOpacity>
-                                </div>
-                            </div>
-
-                            <WrappedContainer>
-                                {sensorExpanded && motionSensors.map(sensor => (
-                                    <MainButton key={sensor.ioId}
-                                                checked={!(sensorsState[sensor.ioId] as MotionSensorState).lock}
-                                                onPress={() => handleSensorLock(sensor.ioId, (sensorsState[sensor.ioId] as MotionSensorState).lock)}
-                                                label={sensor.name}/>
-                                ))}
-                            </WrappedContainer>
-
-                        </View>
-                        <ContainerSeparator/>
-                    </>
-                }
-
-                {zone.blinds &&
-                    <div className="boxes">
-                        <View style={BaseUiStyles.container}>
-                            <MiddleText title="Rolety"/>
-                            <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
-                        </View>
-                    </div>
-                }
+                <BlindComponent zoneId={zoneId} blindStates={zone.blinds}/>
 
             </View>
         </ScreenContainer>

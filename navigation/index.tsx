@@ -41,7 +41,7 @@ export function RootNavigator() {
             dispatch(changeMode(EMode[mode as keyof typeof EMode]));
             // @ts-ignore
             let route = navigation.getCurrentRoute().name;
-            if (route === 'MiniPanel' || route === 'Root') {
+            if (route === 'MiniPanel' || mode == EMode.MINI || route === 'Root') {
                 if (mode && mode == EMode.MINI) {
                     if (route !== 'MiniPanel') navigation.navigate("MiniPanel");
                 } else if (mode && mode == EMode.STANDARD) {

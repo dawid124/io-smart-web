@@ -1,18 +1,18 @@
 import {LightState} from "../../model/Light";
 import styled from "styled-components";
-import {Image, StyleSheet, TouchableOpacity} from "react-native";
-import React, {useRef, useState} from 'react';
-import {ColorModal} from "./ColorModal";
+import {StyleSheet, TouchableOpacity} from "react-native";
+import React, {useRef} from 'react';
 import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
-import {UiSlider} from "../ui/BaseUi";
 import {EIoLightAction} from "../../model/LightAction";
 import {pushLightActions, toggleExpandGroup, updateBrightness, updateState} from "../../redux/zone/stateSlice";
 import {BrightnessSlider} from "./BrightnessSlider";
 import {MiddleText} from "../UI";
+import {ExpandImg} from "../ui/Containers";
 
 export enum ELightType {
     LED, CCT, RGB, RGBW, RGBWW, NEO
+
 }
 
 interface ILightSlider {
@@ -140,10 +140,7 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded, g
                         {isGroup &&
                             <TouchableOpacity key={initialState.ioId} onPress={() => toggleExpand(initialState.ioId)}>
                                 <div></div>
-                                <Image
-                                    style={expanded ? styles.expandedIcon: styles.collapsedIcon}
-                                    source={require('../../assets/images/expand.png')}
-                                />
+                                <ExpandImg className={expanded ? 'expanded' : ''}/>
                             </TouchableOpacity>
                         }
                     </div>

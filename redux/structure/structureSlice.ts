@@ -36,15 +36,6 @@ export const structureSlice = createSlice({
                 });
                 state.loaded = true;
             })
-            .addCase(changeSensorLock.fulfilled, (state, action) => {
-                const resp: SensorLockRequest = action.payload;
-
-                const zone = state.zones[resp.zoneId];
-                if (zone) {
-                    const sensor = zone.sensors[resp.sensorId];
-                    if (sensor) sensor.lock = resp.lock;
-                }
-            })
     }
 });
 

@@ -99,7 +99,7 @@ export const SoundScreen = ({route, navigation}: any) => {
                                         <TouchableOpacity onPress={() => dispatch(toggleExpandSoundDef('allColors'))}>
                                             <Image
                                                 style={expandedAllColors ? styles.expandedIcon : styles.collapsedIcon}
-                                                source={require('../assets/images/expand.png')}
+                                                source={require('../assets/images/expand.svg')}
                                             />
                                         </TouchableOpacity>
                                     </div>
@@ -230,7 +230,7 @@ export const SoundLightDefinitionComponent = ({def}: ISoundLightDefinitionCompon
                             <TouchableOpacity onPress={() => toggleExpand(def.ioId)}>
                                 <Image
                                     style={expanded ? styles.expandedIcon : styles.collapsedIcon}
-                                    source={require('../assets/images/expand.png')}
+                                    source={require('../assets/images/expand.svg')}
                                 />
                             </TouchableOpacity>
                         </div>
@@ -251,7 +251,7 @@ export const SoundLightDefinitionComponent = ({def}: ISoundLightDefinitionCompon
                                 <TouchableOpacity onPress={() => toggleExpand('color')}>
                                     <Image
                                         style={expandedColor ? styles.expandedIcon : styles.collapsedIcon}
-                                        source={require('../assets/images/expand.png')}
+                                        source={require('../assets/images/expand.svg')}
                                     />
                                 </TouchableOpacity>
                             </div>
@@ -294,7 +294,7 @@ export const SoundLightDefinitionComponent = ({def}: ISoundLightDefinitionCompon
                                 <TouchableOpacity onPress={() => toggleExpand('tone')}>
                                     <Image
                                         style={expandedTones ? styles.expandedIcon : styles.collapsedIcon}
-                                        source={require('../assets/images/expand.png')}
+                                        source={require('../assets/images/expand.svg')}
                                     />
                                 </TouchableOpacity>
                             </div>
@@ -388,7 +388,7 @@ export const SoundLightDefinitionComponent = ({def}: ISoundLightDefinitionCompon
                                 <TouchableOpacity onPress={() => toggleExpand('animation')}>
                                     <Image
                                         style={expandedAnimation ? styles.expandedIcon : styles.collapsedIcon}
-                                        source={require('../assets/images/expand.png')}
+                                        source={require('../assets/images/expand.svg')}
                                     />
                                 </TouchableOpacity>
                             </div>
