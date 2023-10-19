@@ -18,6 +18,7 @@ export const API = {
   variable: 'var',
   temperature: 'temperature',
   temperatureScene: 'temperature-scene',
+  fetchLogs: 'logs/fetch',
 
   blinds: 'blinds',
   sensorLock: 'sensor-lock',

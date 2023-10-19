@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {useAppDispatch, useAppSelector} from "../../redux/hooks";
 import {temperatureStructureSelector} from "../../redux/structure/structureSlice";
 import {Expander} from "../../components/container/Expander";
@@ -19,6 +19,7 @@ import {
     ZoneState
 } from "../../redux/zone/StateStructure";
 import {Zone} from "../../redux/structure/HomeStructure";
+import {TemperatureModal} from "./TemperatureModal";
 
 interface ITemperatureSectionProps {
     zoneId: string,
@@ -27,6 +28,8 @@ interface ITemperatureSectionProps {
 
 export const TemperatureSection = ({ zoneId, zone }: ITemperatureSectionProps) => {
     const dispatch = useAppDispatch();
+
+    const [modalVisible, setModalVisible] = useState(false);
 
     const temperatureStructure = useAppSelector(temperatureStructureSelector(zoneId));
     const zonesState = useAppSelector(zonesStateSelector())
@@ -52,7 +55,8 @@ export const TemperatureSection = ({ zoneId, zone }: ITemperatureSectionProps) =
     };
 
     return (
-        <Expander id='home-temperature' title='Temperatura' zoneId={zoneId} defaultState={true}>
+        <Expander id='home-temperature' title='Temperatura' zoneId={zoneId} defaultState={true}
+                  onPress={() => setModalVisible(true)}>
             <div>
                 {showTemperatureScenes && (
                     <WrappedContainer>
@@ -74,6 +78,7 @@ export const TemperatureSection = ({ zoneId, zone }: ITemperatureSectionProps) =
                         />
                     </TemperaturesDiv>
                 </WrappedContainer>
+                <TemperatureModal  ioId={temperature.ioId} visible={modalVisible} setVisible={setModalVisible}/>
             </div>
         </Expander>
 
@@ -97,7 +102,7 @@ const calculateTemperature = (zone: Zone, devices: DeviceStateMap) => {
     if (Object.keys(zone.sensors).length > 1) {
 
         return {
-            ioId: 'avgTemperature',
+            ioId: temperatureSensors[0].ioId,
             ioType: EDeviceStateType.MQTT_TEMPERATURE_SENSOR,
             name: 'Średnia',
             battery: avg(temperatureSensors.map(t => t.battery)),

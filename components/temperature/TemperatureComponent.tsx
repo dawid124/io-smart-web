@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {IMqttTemperatureSensorState} from "../../redux/zone/StateStructure";
 import styled from "styled-components";
 import Colors from "../../constants/Colors";
@@ -7,6 +7,7 @@ import {ITemperatureRange, TemperatureScene} from "../../redux/structure/HomeStr
 import {pushTemperature, updateTemperature} from "../../redux/zone/stateSlice";
 import {useAppDispatch} from "../../redux/hooks";
 import {BatteryIcon} from "./BatteryIcon";
+import {TemperatureModal} from "../../screens/standard/TemperatureModal";
 
 export const TemperaturesDiv = styled.div`
   display: flex;

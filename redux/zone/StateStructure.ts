@@ -10,7 +10,7 @@ export interface ZoneMap {
 }
 
 export interface VariableMap {
-    [key: string]: IVariable;
+    [key: string]: StateVariable;
 }
 
 export enum EDeviceStateType {
@@ -61,6 +61,11 @@ export interface ZoneState {
     groupState: GroupStateMap;
     temperatureState: TemperatureSceneMap;
     variables: VariableMap;
+}
+
+export interface StateVariable {
+    id: string;
+    var: IVariable;
 }
 
 export interface IVariable {

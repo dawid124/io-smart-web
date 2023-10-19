@@ -90,7 +90,6 @@ export const stateSlice = createSlice({
         updateSensorLock: (state, action) => {
             const resp: SensorLockRequest = action.payload;
 
-            debugger;
             const sensor = state.sensors[resp.sensorId];
             if (sensor) {
                 sensor.lock = !resp.lock;

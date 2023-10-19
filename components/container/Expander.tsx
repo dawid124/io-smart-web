@@ -31,9 +31,10 @@ interface IExpanderProps {
     defaultState?: boolean;
     visibleBox?: React.ReactChild;
     children?: React.ReactChild;
+    onPress?: Function;
 }
 
-export const Expander = ({ id, title, zoneId, defaultState, visibleBox, children } : IExpanderProps) => {
+export const Expander = ({ id, title, zoneId, defaultState, visibleBox, children, onPress } : IExpanderProps) => {
     const [expanded, setExpanded] = useState(defaultState);
 
     useEffect(() => {
@@ -57,7 +58,10 @@ export const Expander = ({ id, title, zoneId, defaultState, visibleBox, children
     return (
         <View style={BaseUiStyles.container}>
             <ExpanderDiv>
-                <MiddleText title={title} />
+                <TouchableOpacity onPress={() => onPress && onPress()}>
+                    <MiddleText title={title} />
+                </TouchableOpacity>
+
                 <div className="action-box">
                     <TouchableOpacity
                         onPress={toggleExpanded}>
