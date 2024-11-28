@@ -62,6 +62,9 @@ export const LightSettingsStyled = styled.div`
     height: 60px;
     flex: 0;
   }
+  .footer-btns {
+    
+  }
 `;
 
 export interface ILightSettingsScreenContentProps {
@@ -235,11 +238,12 @@ export const LightSettingsScreenContent = ({route, navigation, footerContent}: I
                             apply={(state) => { send({...initialState, color: state}) }}
                             visible={modalVisible}/>
 
+            </div>
+            <div className="footer">
                 {footerContent && footerContent}
-
-                {miniPanel && <MainButton onPress={() => handleBack()}
-                                          label="Hide"
-                                          checked={false}/>}
+                <MainButton onPress={() => handleBack()}
+                            label="Hide"
+                            checked={false}/>
             </div>
         </LightSettingsStyled>
     );

@@ -4,10 +4,12 @@ import {HomeStructure} from "./HomeStructure";
 import {BlindCheckedUpdate} from "../../model/Blind";
 import {ActionRequest, MacroRequest, SensorLockRequest} from "../../model/Action";
 import {RootState} from "../store";
+import {useAppDispatch} from "../hooks";
 
 const initialState: HomeStructure = {
     zones: {},
     downBlindMacros: {},
+    rightSliderStructure: {},
     loaded: false
 }
 
@@ -36,6 +38,10 @@ export const structureSlice = createSlice({
                 });
                 state.loaded = true;
             })
+            .addCase(fetchRightSliderStructure.fulfilled, (state, action) => {
+                state.rightSliderStructure = action.payload;
+            })
+
     }
 });
 
@@ -46,6 +52,15 @@ export const fetchStructure = createAsyncThunk('action/fetchStructure',
         const response = await fetch(URL, get());
         return response.json();
     });
+
+export const fetchRightSliderStructure = createAsyncThunk('action/fetchRightSliderStructure',
+    async () => {
+        const {baseUrl, apiPath, rightSliderStructure} = API;
+        const URL = `${baseUrl()}/${apiPath}/${rightSliderStructure}`;
+        const response = await fetch(URL, get());
+        return response.json();
+    });
+
 export const pushBlindActions = createAsyncThunk('action/pushBlindActions',
     async (actionRequest: ActionRequest | undefined) => {
 
@@ -76,6 +91,7 @@ export const {
     updateBlindChecked
 } = structureSlice.actions;
 
+export const rightSliderStructureSelector = () => (state: RootState) => state.structure.rightSliderStructure;
 export const zonesStructureSelector = () => (state: RootState) => state.structure.zones;
 export const temperatureStructureSelector = (zoneId: string) => (state: RootState) => state.structure.zones[zoneId].temperature;
 

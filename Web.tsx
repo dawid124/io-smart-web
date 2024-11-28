@@ -5,7 +5,7 @@ import {Provider} from "react-redux";
 import {store} from './redux/store';
 import {SwipeableDrawer} from "@mui/material";
 import React, {useEffect, useState} from "react";
-import {QuickLeftMenu} from "./components/menu/QuickLeftMenu";
+import {QuickRightMenu} from "./components/menu/QuickRightMenu";
 import {QuickBottomMenu} from "./components/menu/QuickBottomMenu";
 import {useAppDispatch} from "./redux/hooks";
 import {fetchZonesState} from "./redux/zone/stateSlice";
@@ -50,7 +50,7 @@ export default function Web() {
 
     const isLoadingComplete = useCachedResources();
 
-    const [leftMenu, setLeftMenu] = useState<boolean>(false);
+    const [rightMenu, setRightMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
 
     useEffect(() => {
@@ -72,7 +72,7 @@ export default function Web() {
             return;
         }
 
-        if (direction === 'left') setLeftMenu(open);
+        if (direction === 'left') setRightMenu(open);
         if (direction === 'bottom') setBottomMenu(open);
     };
 
@@ -94,10 +94,10 @@ export default function Web() {
                         theme={DarkTheme}>
                         <SwipeableDrawer
                             anchor="right"
-                            open={leftMenu}
+                            open={rightMenu}
                             onClose={toggleDrawer(false, 'left')}
                             onOpen={toggleDrawer(true, 'left')}>
-                            <QuickLeftMenu navigate={navigate} close={() => setLeftMenu(false)}/>
+                            <QuickRightMenu navigate={navigate} active={rightMenu} close={() => setRightMenu(false)}/>
                         </SwipeableDrawer>
 
                         <SwipeableDrawer

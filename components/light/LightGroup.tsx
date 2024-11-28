@@ -30,7 +30,6 @@ const SubGroupsDiv = styled.div`
 `;
 
 export const LightGroup = ({zoneId, sceneId, initialState, goToLightSettings}: ILightGroupProps) => {
-
     const children = initialState.children;
     const itemState = initialState.state;
     const isGroup = children && children.length > 0;

@@ -1,9 +1,10 @@
 import styled from "styled-components";
 import Colors from "../../constants/Colors";
 
-export const LeftManuContainer = styled.div`
+export const RightManuContainer = styled.div`
   font-family: ${Colors.dark.fontFamily};
   width: 65vw;
+  border-left: 3px solid ${Colors.dark.lightBackground};
   background: ${Colors.dark.menuBackground};
   height: 100%;
   
@@ -11,7 +12,7 @@ export const LeftManuContainer = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 26px;
+    font-size: 18px;
     height: 48px;
     padding-left: 10px;
     background: ${Colors.dark.lightBackground};

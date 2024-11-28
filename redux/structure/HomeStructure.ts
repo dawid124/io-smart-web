@@ -24,9 +24,30 @@ export interface temperatureSceneMapType {
     [key: string]: TemperatureScene;
 }
 
+export interface UiMacroButton {
+    id: string;
+    label: string;
+    clickMacroId?: string;
+    holdClickMacroId?: string;
+    unClickMacroId?: string;
+    active: boolean;
+}
+
+export interface UiButtonGroup {
+    id: string;
+    label: string;
+    buttons: UiMacroButton[];
+}
+
+export interface RightSliderStructure {
+    rightBlindGroups?: UiButtonGroup[];
+}
+
 export interface HomeStructure {
     zones: ZoneMapType;
     downBlindMacros: MacroMap;
+
+    rightSliderStructure: RightSliderStructure;
     loaded: boolean;
 }
 
