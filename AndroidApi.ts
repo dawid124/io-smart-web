@@ -12,6 +12,7 @@ declare global {
         gotoLauncher: Function;
         saveWebAppUrlType: (urlType: string) => void;
         getWebAppUrlType: () => string;
+        showToast: (value: string) => void;
     }
 }
 

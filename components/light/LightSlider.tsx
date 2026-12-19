@@ -1,7 +1,7 @@
 import {LightState} from "../../model/Light";
 import styled from "styled-components";
 import {StyleSheet, TouchableOpacity} from "react-native";
-import React, {useRef} from 'react';
+import React, {useCallback, useRef} from 'react';
 import {useAppDispatch} from "../../redux/hooks";
 import {IoActionType} from "../../model/Action";
 import {EIoLightAction} from "../../model/LightAction";
@@ -147,7 +147,7 @@ export const LightSlider = ({initialState, sceneId, zoneId, isGroup, expanded, g
                 </div>
                 <div className="slider-box">
                     <BrightnessSlider value={initialState.brightness}
-                                      onChange={(v: number) => { sendOnlyBrightness(v) }}/>
+                                      onChange={sendOnlyBrightness}/>
                 </div>
             </SliderContainer>
 

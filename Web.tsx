@@ -62,7 +62,6 @@ export default function Web() {
         return () => backHandler.remove();
     }, []);
 
-
     const toggleDrawer = (open: boolean, direction: string) => (event: any) => {
         if (
             event &&
@@ -82,7 +81,7 @@ export default function Web() {
     } else {
         return (
             <Provider store={store}>
-                <link href='http://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'/>
+                <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'/>
                 <GlobalStyle>
                 <ReduxInitializer/>
 

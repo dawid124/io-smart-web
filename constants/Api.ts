@@ -1,11 +1,14 @@
 const DEV_MODE = process.env.NODE_ENV === 'development';
 
 export const API = {
-  baseUrl: () => "http://" + document.location.host + ':8080/io-engine',
+  // baseUrl: () => "https://63a7-5-173-166-15.ngrok-free.app/back/io-engine",
+  // baseUrl: () => "http://" + document.location.host + ':8080/io-engine',
+  baseUrl: () => `${window.location.protocol}//${window.location.host}/io-engine`,
   // baseUrl: () => 'http://pi-master:8080/io-engine',
   baseHeaders: {
     'content-type': 'application/json;charset=UTF-8',
     'Access-Control-Allow-Origin': '*',
+    'ngrok-skip-browser-warning': '1',
   },
 
   apiPath: 'api',

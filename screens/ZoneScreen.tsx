@@ -25,10 +25,7 @@ import {
 } from "../redux/structure/structureSlice";
 import {useFocusEffect} from '@react-navigation/native';
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {ContainerSeparator, WrappedContainer} from "../components/ui/Containers";
-import {EDeviceStateType, IMqttTemperatureSensorState, MotionSensorState} from "../redux/zone/StateStructure";
-import {TemperatureComponent, TemperaturesDiv} from "../components/temperature/TemperatureComponent";
-import {Expander} from "../components/container/Expander";
+import {ContainerSeparator} from "../components/ui/Containers";
 import {TemperatureSection} from "./standard/TemperatureSection";
 import {SceneSection} from "./standard/SceneSection";
 import {SensorSection} from "./standard/SensorSection";
@@ -52,6 +49,10 @@ export const ScreenContainer = styled.div`
   //background: black;
   overflow-y: auto;
   padding: 0 20px;
+
+    * {
+        user-select: none;
+    }
 
   .scene-header {
     display: flex;
