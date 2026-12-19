@@ -15,6 +15,10 @@ import {DarkTheme, NavigationContainer} from "@react-navigation/native";
 import LinkingConfiguration from "./navigation/LinkingConfiguration";
 import styled from "styled-components";
 import Colors from "./constants/Colors";
+import {installAuthFetch, REQUIRE_LOGIN, useAuthState} from "./services/Auth";
+import {LoginScreen} from "./components/LoginScreen";
+
+installAuthFetch();
 
 const ReduxInitializer = () => {
     const dispatch = useAppDispatch();
@@ -49,6 +53,7 @@ export const GlobalStyle = styled.span`
 export default function Web() {
 
     const isLoadingComplete = useCachedResources();
+    const authState = useAuthState();
 
     const [rightMenu, setRightMenu] = useState<boolean>(false);
     const [bottomMenu, setBottomMenu] = useState<boolean>(false);
@@ -78,6 +83,8 @@ export default function Web() {
 
     if (!isLoadingComplete) {
         return null;
+    } else if (REQUIRE_LOGIN && authState === 'loggedOut') {
+        return <LoginScreen/>;
     } else {
         return (
             <Provider store={store}>
