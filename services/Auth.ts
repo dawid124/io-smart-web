@@ -8,7 +8,7 @@ import {API} from '../constants/Api';
  */
 
 /** While false the app works without logging in (backend endpoints are still open). Flip when auth is enforced. */
-export const REQUIRE_LOGIN = false;
+export const REQUIRE_LOGIN = true;
 
 const KEY_DEVICE = 'io.deviceToken';
 const KEY_ACCESS = 'io.accessToken';
